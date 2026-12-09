@@ -1,0 +1,88 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import MyLife
+
+@MainActor
+struct SaveLoadTests {
+    let container: ModelContainer
+    let service: SaveService
+
+    init() {
+        container = PersistenceController.makeContainer(inMemory: true)
+        service = SaveService(context: container.mainContext)
+    }
+
+    private func sampleState() -> GameState {
+        var state = GameState.newGame(now: Date(timeIntervalSinceReferenceDate: 1_000))
+        state.coins = 4_321
+        state.totalXP = 777
+        state.unlockedRooms.insert(.bathroom)
+        state.flags.insert(.welcomeGiftClaimed)
+        state.settings.musicOn = false
+        state.lastPlayedAt = Date(timeIntervalSinceReferenceDate: 2_000)
+        return state
+    }
+
+    @Test func loadingWithoutASaveReturnsNil() {
+        #expect(service.load() == nil)
+    }
+
+    @Test func saveThenLoadRoundTrips() {
+        let state = sampleState()
+        #expect(service.save(state))
+        #expect(service.load() == state)
+    }
+
+    @Test func savingTwiceKeepsOneSlot() throws {
+        var state = sampleState()
+        service.save(state)
+        state.coins = 1
+        service.save(state)
+        let count = try container.mainContext.fetchCount(FetchDescriptor<SaveSlot>())
+        #expect(count == 1)
+        #expect(service.load()?.coins == 1)
+    }
+
+    @Test func unreadableSaveReturnsNilAndIsBackedUp() throws {
+        let garbage = Data("not json".utf8)
+        container.mainContext.insert(SaveSlot(slotID: SaveService.mainSlotID, schemaVersion: 1, updatedAt: .now, payload: garbage))
+        try container.mainContext.save()
+        #expect(service.load() == nil)
+        let count = try container.mainContext.fetchCount(FetchDescriptor<SaveSlot>())
+        #expect(count == 2)
+    }
+
+    @Test func oldSavesWithMissingFieldsGetDefaults() throws {
+        let json = Data(#"{"coins": 42, "flags": ["welcomeGiftClaimed", "someFutureFlag"]}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.coins == 42)
+        #expect(state.totalXP == 0)
+        #expect(state.unlockedRooms == GameBalance.startingRooms)
+        #expect(state.flags == [.welcomeGiftClaimed])
+        #expect(state.settings == GameSettings())
+    }
+
+    @Test func storeLoadsExistingSaveOnLaunch() {
+        service.save(sampleState())
+        let store = GameStore(saveService: service)
+        #expect(store.state.coins == 4_321)
+        #expect(store.displayedCoins == 4_321)
+        #expect(store.state.flags.contains(.welcomeGiftClaimed))
+    }
+
+    @Test func storeAutosavesAfterReward() {
+        let store = GameStore(saveService: service)
+        store.grant(Reward(coins: 25, xp: 3), from: nil)
+        #expect(service.load()?.coins == GameBalance.startingCoins + 25)
+        #expect(service.load()?.totalXP == 3)
+    }
+
+    @Test func resetStartsAFreshGame() {
+        service.save(sampleState())
+        let store = GameStore(saveService: service)
+        store.resetGame()
+        #expect(store.state.coins == GameBalance.startingCoins)
+        #expect(service.load()?.coins == GameBalance.startingCoins)
+    }
+}

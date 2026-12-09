@@ -1,0 +1,534 @@
+{
+  "sourceLanguage" : "da",
+  "strings" : {
+    "%@ låses op på niveau %lld" : {
+      "comment" : "Toast when tapping a locked room",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ låses op på niveau %lld"
+          }
+        }
+      }
+    },
+    "%@ trænger til en kærlig hånd" : {
+      "comment" : "Toast when tapping a run-down room",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ trænger til en kærlig hånd"
+          }
+        }
+      }
+    },
+    "%@ åbner snart" : {
+      "comment" : "Toast for features not built yet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ åbner snart"
+          }
+        }
+      }
+    },
+    "%lld/%lld XP" : {
+      "comment" : "XP bar: current/needed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld XP"
+          }
+        }
+      }
+    },
+    "Alt dit fremskridt bliver slettet. Er du sikker?" : {
+      "comment" : "Reset confirmation text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt dit fremskridt bliver slettet. Er du sikker?"
+          }
+        }
+      }
+    },
+    "Annuller" : {
+      "comment" : "Cancel button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuller"
+          }
+        }
+      }
+    },
+    "Badeværelse" : {
+      "comment" : "Room name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badeværelse"
+          }
+        }
+      }
+    },
+    "Butik" : {
+      "comment" : "HUD button: shop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Butik"
+          }
+        }
+      }
+    },
+    "Butikken" : {
+      "comment" : "Feature name in 'coming soon' toast",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Butikken"
+          }
+        }
+      }
+    },
+    "Byen" : {
+      "comment" : "Feature name in 'coming soon' toast (the town)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Byen"
+          }
+        }
+      }
+    },
+    "Designsystem" : {
+      "comment" : "Debug-only button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Designsystem"
+          }
+        }
+      }
+    },
+    "Dit hjem bliver hyggeligere og hyggeligere." : {
+      "comment" : "Level-up popup subtitle",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit hjem bliver hyggeligere og hyggeligere."
+          }
+        }
+      }
+    },
+    "Dit hus" : {
+      "comment" : "Accessibility: the house scene",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit hus"
+          }
+        }
+      }
+    },
+    "Du har ikke mønter nok" : {
+      "comment" : "Toast: not enough coins",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har ikke mønter nok"
+          }
+        }
+      }
+    },
+    "Fedt!" : {
+      "comment" : "Level-up popup button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fedt!"
+          }
+        }
+      }
+    },
+    "Fra" : {
+      "comment" : "Toggle state off",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra"
+          }
+        }
+      }
+    },
+    "Gården kan købes" : {
+      "comment" : "Level-up unlock: the farm can be bought",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gården kan købes"
+          }
+        }
+      }
+    },
+    "Gør huset til dit drømmehjem" : {
+      "comment" : "Next goal fallback",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gør huset til dit drømmehjem"
+          }
+        }
+      }
+    },
+    "Have" : {
+      "comment" : "Room name (garden)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have"
+          }
+        }
+      }
+    },
+    "Indstillinger" : {
+      "comment" : "Settings title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstillinger"
+          }
+        }
+      }
+    },
+    "Køkken" : {
+      "comment" : "Room name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køkken"
+          }
+        }
+      }
+    },
+    "Kør" : {
+      "comment" : "HUD button: drive to town",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør"
+          }
+        }
+      }
+    },
+    "Luk" : {
+      "comment" : "Accessibility: close button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luk"
+          }
+        }
+      }
+    },
+    "Lyd" : {
+      "comment" : "Setting: sound effects",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lyd"
+          }
+        }
+      }
+    },
+    "Maks niveau" : {
+      "comment" : "XP bar at max level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maks niveau"
+          }
+        }
+      }
+    },
+    "Menu" : {
+      "comment" : "HUD button: settings menu",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu"
+          }
+        }
+      }
+    },
+    "Musik" : {
+      "comment" : "Setting: music",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musik"
+          }
+        }
+      }
+    },
+    "Mønter: %lld" : {
+      "comment" : "Accessibility: coin count",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mønter: %lld"
+          }
+        }
+      }
+    },
+    "Niveau %lld" : {
+      "comment" : "Player level (HUD, lock label)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau %lld"
+          }
+        }
+      }
+    },
+    "Niveau %lld!" : {
+      "comment" : "Level-up popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau %lld!"
+          }
+        }
+      }
+    },
+    "Nyt spil startet" : {
+      "comment" : "Toast after reset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyt spil startet"
+          }
+        }
+      }
+    },
+    "Nyt:" : {
+      "comment" : "Level-up popup: list of new unlocks",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyt:"
+          }
+        }
+      }
+    },
+    "Nå niveau %lld for at åbne %@" : {
+      "comment" : "Next goal: reach level X to open ROOM",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nå niveau %lld for at åbne %@"
+          }
+        }
+      }
+    },
+    "Opgaver" : {
+      "comment" : "HUD button: quests / feature name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgaver"
+          }
+        }
+      }
+    },
+    "Slet" : {
+      "comment" : "Delete button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slet"
+          }
+        }
+      }
+    },
+    "Soveværelse" : {
+      "comment" : "Room name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soveværelse"
+          }
+        }
+      }
+    },
+    "Start forfra" : {
+      "comment" : "Button: reset game",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start forfra"
+          }
+        }
+      }
+    },
+    "Start forfra?" : {
+      "comment" : "Reset confirmation title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start forfra?"
+          }
+        }
+      }
+    },
+    "Stue" : {
+      "comment" : "Room name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stue"
+          }
+        }
+      }
+    },
+    "Til" : {
+      "comment" : "Toggle state on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "comment" : "App version label",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Vibration" : {
+      "comment" : "Setting: haptics",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "Zoo kan købes" : {
+      "comment" : "Level-up unlock: the zoo can be bought",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoo kan købes"
+          }
+        }
+      }
+    },
+    "Åbn din velkomstgave i stuen" : {
+      "comment" : "Next goal: open the welcome gift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn din velkomstgave i stuen"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
