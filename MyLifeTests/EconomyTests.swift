@@ -44,20 +44,23 @@ struct EconomyTests {
 
     @Test func spendingWithinBudgetSucceeds() {
         var state = GameState.newGame()
-        #expect(state.spend(100))
+        let spent = state.spend(100)
+        #expect(spent)
         #expect(state.coins == GameBalance.startingCoins - 100)
     }
 
     @Test func spendingMoreThanYouHaveFailsAndChangesNothing() {
         var state = GameState.newGame()
-        #expect(!state.spend(GameBalance.startingCoins + 1))
+        let spent = state.spend(GameBalance.startingCoins + 1)
+        #expect(!spent)
         #expect(state.coins == GameBalance.startingCoins)
     }
 
     @Test func negativePricesAreRejected() {
         var state = GameState.newGame()
         #expect(!state.canAfford(-10))
-        #expect(!state.spend(-10))
+        let spent = state.spend(-10)
+        #expect(!spent)
         #expect(state.coins == GameBalance.startingCoins)
     }
 
