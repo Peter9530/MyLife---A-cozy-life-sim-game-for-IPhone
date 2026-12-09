@@ -1,9 +1,12 @@
 # Fremskridt
 
-## Nuværende milepæl: 1 — Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
+## Nuværende milepæl: 2 — Slidt hus: rengøring, reparation, oplåsning af rum
+
+## Milepæl 1 — Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
 
 ### Status (2026-12-09)
-Kode skrevet og committet på branch `milestone-1`. **Ikke compile-verificeret endnu** (udviklingsmaskinen er Windows uden Xcode). Verificeres af GitHub Actions efter push.
+**Færdig.** CI grøn (run 48407768760): build + 28/28 tests bestået + unsigned Release-arkiv OK, ingen Swift 6-advarsler. Merget til `main`.
+Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpudsning kan komme, når Peter har prøvet den på en Mac/iPhone.
 
 ### Færdigt
 - Xcode-projekt (objectVersion 77, synkroniserede mapper), app-target + test-target, delt scheme
@@ -21,12 +24,11 @@ Kode skrevet og committet på branch `milestone-1`. **Ikke compile-verificeret e
 - CI: `.github/workflows/ios.yml` (test + unsigned Release-arkiv)
 
 ### Næste skridt (præcist)
-1. Se om CI-kørslen på `milestone-1` er grøn. Ret compile-fejl hvis ikke.
-2. Når grøn: merge `milestone-1` ind i `main`, push.
-3. Start milepæl 2: rengøring + reparation + oplåsning af rum (gør møblerne i stue/køkken til interaktive objekter med "rundown → renovated"-tilstande; `RoomCondition` og asset-navne er allerede forberedt).
+1. Opret branch `milestone-2` fra `main`.
+2. Start milepæl 2: rengøring + reparation + oplåsning af rum (gør møblerne i stue/køkken til interaktive objekter med "rundown → renovated"-tilstande; `RoomCondition` og asset-navne er allerede forberedt).
 
 ## Milepæle
-1. [~] Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
+1. [x] Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
 2. [ ] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
 3. [ ] Kæledyr
 4. [ ] Madlavning + butik
