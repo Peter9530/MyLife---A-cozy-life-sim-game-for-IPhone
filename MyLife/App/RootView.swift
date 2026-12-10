@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         @Bindable var store = store
@@ -17,27 +18,33 @@ struct RootView: View {
 
             if store.showsTown {
                 TownMapView()
-                    .transition(.move(edge: .trailing))
+                    // The map has a fixed layout; very large text would cover the places.
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                    .transition(.slide(from: .trailing, reduceMotion: reduceMotion))
             }
 
             if store.showsFarm {
                 FarmView()
-                    .transition(.move(edge: .trailing))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .transition(.slide(from: .trailing, reduceMotion: reduceMotion))
             }
 
             if store.showsZoo {
                 ZooView()
-                    .transition(.move(edge: .trailing))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .transition(.slide(from: .trailing, reduceMotion: reduceMotion))
             }
 
             if let friend = store.visitingFriend {
                 FriendHouseView(friend: friend)
-                    .transition(.move(edge: .trailing))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .transition(.slide(from: .trailing, reduceMotion: reduceMotion))
             }
 
             if let shift = store.activeShift {
                 JobScreen(shift: shift)
-                    .transition(.move(edge: .bottom))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .transition(.slide(from: .bottom, reduceMotion: reduceMotion))
             }
 
             RewardFlightLayer()
@@ -75,13 +82,14 @@ struct RootView: View {
             if let toast = store.toast {
                 ToastView(icon: toast.icon, text: toast.text)
                     .id(toast.id)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .transition(.slide(from: .top, reduceMotion: reduceMotion).combined(with: .opacity))
                     .padding(.top, 118)
             }
             Spacer()
         }
         .animation(.cozyBounce, value: store.toast)
         .allowsHitTesting(false)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 

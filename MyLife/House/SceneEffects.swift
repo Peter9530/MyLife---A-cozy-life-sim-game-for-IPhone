@@ -160,8 +160,13 @@ enum SceneEffects {
         puff.run(.sequence([.group([rise, grow, fade]), .removeFromParent()]))
     }
 
+    /// Reduce Motion is on: idle bobbing, pulsing and shaking stand still (they wait just as long instead,
+    /// so a `repeatForever` around them never spins on a zero-length action).
+    static var reduceMotion: Bool { UIAccessibility.isReduceMotionEnabled }
+
     /// Gentle up-and-down bob.
     static func bob(distance: CGFloat = 10, duration: TimeInterval = 0.7) -> SKAction {
+        if reduceMotion { return .wait(forDuration: duration) }
         let up = SKAction.moveBy(x: 0, y: distance, duration: duration)
         up.timingMode = .easeInEaseOut
         let down = SKAction.moveBy(x: 0, y: -distance, duration: duration)
@@ -171,6 +176,7 @@ enum SceneEffects {
 
     /// Soft breathing scale pulse.
     static func pulse(to scale: CGFloat = 1.08, duration: TimeInterval = 1.2) -> SKAction {
+        if reduceMotion { return .wait(forDuration: duration) }
         let grow = SKAction.scale(to: scale, duration: duration)
         grow.timingMode = .easeInEaseOut
         let shrink = SKAction.scale(to: 1, duration: duration)
@@ -188,7 +194,8 @@ enum SceneEffects {
 
     /// Small side-to-side shake (e.g. tapping a locked room).
     static func shake(amount: CGFloat = 0.12) -> SKAction {
-        .sequence([
+        if reduceMotion { return .wait(forDuration: 0.26) }
+        return .sequence([
             .rotate(toAngle: amount, duration: 0.05),
             .rotate(toAngle: -amount, duration: 0.08),
             .rotate(toAngle: amount * 0.6, duration: 0.07),

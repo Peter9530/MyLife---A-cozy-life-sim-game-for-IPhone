@@ -147,12 +147,13 @@ private struct ZooAnimalRow: View {
     @State private var frame: CGRect = .zero
     /// Bumped when the animal is tapped, for a little hop.
     @State private var hops = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let economy = GameBalance.zooAnimal(animal)
         ShopRow {
             Button {
-                hops += 1
+                if !reduceMotion { hops += 1 }
                 store.greetZooAnimal()
             } label: {
                 Text(verbatim: animal.emoji)

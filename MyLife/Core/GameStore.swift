@@ -1175,6 +1175,8 @@ final class GameStore {
     func showToast(_ text: String, icon: String = "sparkles") {
         toastTask?.cancel()
         toast = ToastMessage(icon: icon, text: text)
+        // VoiceOver reads toasts out loud (they'd otherwise go by unseen).
+        AccessibilityNotification.Announcement(text).post()
         toastTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(2.4))
             guard !Task.isCancelled else { return }

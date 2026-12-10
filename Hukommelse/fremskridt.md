@@ -1,6 +1,22 @@
 # Fremskridt
 
-## Nuværende milepæl: 12 — Polering + TestFlight-tjek
+## Nuværende milepæl: ingen — alle 12 milepæle er færdige
+
+## Milepæl 12 — Polering + TestFlight-tjek
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48623521387): build + 198/198 tests bestået (2 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Bemærk: tilgængeligheden er kun bygget og compile-tjekket. VoiceOver, større tekst og Reduce Motion er ikke prøvet på en rigtig iPhone (se tjeklisten i `docs/TESTFLIGHT.md`).
+
+### Færdigt
+- Reduce Motion respekteres (fade i stedet for zoom/glid, ingen flyvende mønter, ingen hop/rysten i huset)
+- VoiceOver: huset kan bruges via knapper, toasts læses op, marker og emoji gennemgået
+- Større tekst: fuldskærmsvisninger og toasts har et loft
+- Version 1.0, privatlivsmanifest, `ReleaseTests`, `docs/TESTFLIGHT.md`
+
+### Næste skridt (præcist)
+1. Peter: følg `docs/TESTFLIGHT.md` — skift bundle-id, opret appen i App Store Connect, arkivér og upload fra en Mac.
+2. Spil det igennem på en rigtig iPhone (tjeklisten i guiden), og ret det, der dukker op. Nyt arbejde: ny branch pr. emne, samme CI-proces.
 
 ## Milepæl 11 — Zoo
 
@@ -237,4 +253,4 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 9. [x] Opgavesystem + balancering
 10. [x] Gård
 11. [x] Zoo
-12. [ ] Polering + TestFlight-tjek
+12. [x] Polering + TestFlight-tjek

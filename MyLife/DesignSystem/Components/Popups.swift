@@ -73,6 +73,7 @@ struct RibbonTitle: View {
 /// Slowly rotating light rays behind rewards.
 struct SunburstView: View {
     var color: Color = Palette.butter
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var spinning = false
 
     var body: some View {
@@ -80,7 +81,7 @@ struct SunburstView: View {
             .fill(RadialGradient(colors: [color.opacity(0.95), color.opacity(0)], center: .center, startRadius: 8, endRadius: 120))
             .rotationEffect(.degrees(spinning ? 360 : 0))
             .animation(.linear(duration: 20).repeatForever(autoreverses: false), value: spinning)
-            .onAppear { spinning = true }
+            .onAppear { spinning = !reduceMotion }
             .accessibilityHidden(true)
     }
 }
@@ -154,5 +155,6 @@ struct CozyToggle: View {
         }
         .buttonStyle(BouncyPressStyle())
         .accessibilityValue(isOn ? Text("Til") : Text("Fra"))
+        .accessibilityAddTraits(.isToggle)
     }
 }
