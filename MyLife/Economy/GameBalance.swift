@@ -16,10 +16,12 @@ enum GameBalance {
     static let maxCoins = 99_999_999
 
     /// XP needed to go from `level` to `level + 1`.
-    /// Gentle start (30, 55, 95 …) that grows steadily so later levels feel earned.
+    /// Gentle start (30, 55, 100, 160 …) that grows steadily so later levels feel earned.
+    /// Milestone 9 raised the exponent from 1.35 to 1.5: the house alone now reaches about level 9,
+    /// so the bedroom and garden also need cooking, jobs or friends (see `BalanceTests`).
     static func xpToNextLevel(from level: Int) -> Int {
         let l = Double(max(1, level))
-        let raw = 30.0 + 25.0 * pow(l - 1.0, 1.35)
+        let raw = 30.0 + 25.0 * pow(l - 1.0, 1.5)
         return Int((raw / 5.0).rounded()) * 5
     }
 
@@ -57,9 +59,10 @@ enum GameBalance {
     }
 
     /// Paid once when the last object in a room is repaired.
+    /// The two starting rooms together land the player exactly on the bathroom's level.
     static func completionBonus(for room: RoomID) -> Reward {
         switch room {
-        case .livingRoom, .kitchen: Reward(coins: 120, xp: 60)
+        case .livingRoom, .kitchen: Reward(coins: 120, xp: 65)
         case .bathroom: Reward(coins: 250, xp: 100)
         case .bedroom: Reward(coins: 350, xp: 300)
         case .garden: Reward(coins: 400, xp: 300)
@@ -344,8 +347,8 @@ enum GameBalance {
         let step = max(0, jobLevel - 1)
         let base: Reward
         switch job {
-        case .nails: base = Reward(coins: 20 + 4 * step, xp: 9 + 2 * step)
-        case .makeup: base = Reward(coins: 32 + 5 * step, xp: 14 + 3 * step)
+        case .nails: base = Reward(coins: 22 + 5 * step, xp: 12 + 3 * step)
+        case .makeup: base = Reward(coins: 36 + 6 * step, xp: 18 + 4 * step)
         }
         let factor: Double
         switch stars {
@@ -360,8 +363,8 @@ enum GameBalance {
     static func shiftBonus(_ job: JobID, jobLevel: Int) -> Reward {
         let step = max(0, jobLevel - 1)
         switch job {
-        case .nails: return Reward(coins: 25 + 5 * step, xp: 10 + 2 * step)
-        case .makeup: return Reward(coins: 40 + 6 * step, xp: 16 + 3 * step)
+        case .nails: return Reward(coins: 30 + 6 * step, xp: 14 + 3 * step)
+        case .makeup: return Reward(coins: 45 + 7 * step, xp: 22 + 4 * step)
         }
     }
 
@@ -444,12 +447,61 @@ enum GameBalance {
     /// Things to tidy at a friend's home per visit.
     static let choreItems = 5
 
+    // MARK: - Tasks
+
+    static let dailyTaskCount = 3
+
+    /// How many times a daily task must be done.
+    static func dailyTaskTarget(_ kind: DailyTaskKind) -> Int {
+        switch kind {
+        case .clean: 3
+        case .petPets: 5
+        case .cook, .serveGuest: 2
+        case .repair, .drive, .perfectDish, .workShift, .helpFriend, .giveGift: 1
+        }
+    }
+
+    /// Each daily task (grows with the level so it stays worth doing).
+    static func dailyTaskReward(level: Int) -> Reward {
+        Reward(coins: 10 + 3 * level, xp: 8 + 2 * level)
+    }
+
+    /// The chest for finishing all of today's tasks.
+    static func dailyChestReward(level: Int) -> Reward {
+        Reward(coins: 40 + 6 * level, xp: 20 + 4 * level)
+    }
+
+    /// The chest also holds pancake ingredients once the kitchen works.
+    static let dailyChestIngredients: [IngredientID: Int] = [.flour: 2, .egg: 2, .milk: 2]
+
+    /// Long-term goals: what each step needs (the count is the goal's own measure).
+    static func achievementSteps(_ achievement: Achievement) -> [Int] {
+        switch achievement {
+        case .renovateRooms: [1, 3, 5]
+        case .cookDishes: [10, 50, 150]
+        case .serveGuests: [5, 25, 60]
+        case .bestGuestFriends: [1, 3, 6]
+        case .workShifts: [3, 15, 40]
+        case .bestFriends: [1, 3, 5]
+        case .decorate: [2, 5, 10]
+        case .pets: [2, 3, 4]
+        case .carPaints: [2, 4, 7]
+        }
+    }
+
+    /// Reward for reaching step 1, 2, 3 … of a long-term goal.
+    static func achievementReward(step: Int) -> Reward {
+        Reward(coins: 100 * step, xp: 50 * step)
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25
-    static let farmPrice = 250_000
+    /// Balanced (milestone 9) so a player who doesn't save on purpose has about this much at the unlock level.
+    static let farmPrice = 40_000
     static let zooUnlockLevel = 40
-    static let zooPrice = 1_500_000
+    /// Provisional: retune in milestone 11, once the farm earns coins.
+    static let zooPrice = 150_000
 
     // MARK: - Rewards
 

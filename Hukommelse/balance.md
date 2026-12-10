@@ -73,3 +73,18 @@ Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBal
 - Venskabsniveau 1/2/3 ved 3/7/12 hjerter. Tak-gaver: 50 + 25 XP, 100 + 50, 150 + 80. Med både hjælp og gave hver dag er man bedste ven efter 6 dage.
 - Gave-pynt: pris 0, 60 XP (gives når man bliver bedste ven).
 - Med alle fem venner giver de daglige besøg ca. 5 × 30–45 mønter — et lille, fast dagligt tilskud, ikke en hovedindtægt.
+
+## 2026-12-10 — Balancering (milepæl 9)
+Simuleret med en "typisk spiller" (Python-model under udviklingen, nu `BalanceTests` med de rigtige regler): renoverer når muligt, ellers 60 % gæster / 40 % vagter med 2★ i snit, besøger alle venner dagligt og henter opgaver. Tidsgæt: 8 s pr. ting i huset, 40 s pr. ret, 150 s pr. vagt (med kørsel), 30 s pr. vennebesøg, 25 min spil om dagen.
+
+**Før:** huset alene gav niveau 13, niveau 25 efter ca. 4–6 timer, men gården (250.000) først efter ca. 40–55 timer — ti gange senere end niveauet.
+
+**Mål (spilletid / dag ved 25 min om dagen):** venner (niv. 5) første dag · hele huset ca. ½ time · niveau 15 ca. 1–1½ time (dag 3–4) · niveau 25 ca. 6–8 timer (dag 14–19) med ca. 35–45.000 mønter · niveau 40 ca. 22–27 timer (dag 50–60) med ca. 130–150.000 mønter.
+
+**Ændringer:**
+- XP-kurve: `30 + 25 · (niveau − 1)^1,5` (før ^1,35). XP til næste niveau: 30, 55, 100, 160, 230, 310, 395, 495, 595, 705 … Samlet til niveau 15: 7.105, niveau 25: 27.475, niveau 40: 93.120. Huset alene (før haven) giver nu niveau 10, så haven (niv. 11) kræver lidt madlavning/arbejde/venner.
+- Jobs (kunde på jobniveau 1 / + pr. niveau): negle 22 mønter / 12 XP (+5 / +3), makeup 36 / 18 (+6 / +4). Vagtbonus: negle 30 / 14 (+6 / +3), makeup 45 / 22 (+7 / +4). Nu tjener vagter omtrent som gæster pr. minut (før ca. 30 % mindre XP).
+- Gården 40.000 (før 250.000), zoo 150.000 (før 1.500.000; justeres i milepæl 11, når gården tjener penge).
+- Daglige opgaver: hver `10 + 3·niveau` mønter / `8 + 2·niveau` XP; kisten `40 + 6·niveau` / `20 + 4·niveau` + 2 mel/æg/mælk. Ca. 10 % oven i en dags indtægt.
+- Langsigtede mål: trin 1/2/3 giver 100/200/300 mønter + 50/100/150 XP.
+- Stue og køkken giver nu 65 XP i bonus (før 60), så de to startrum lander præcis på niveau 6 — badeværelset kan åbnes lige bagefter, som før.

@@ -29,9 +29,11 @@ struct HUDView: View {
                 HUDButton(systemImage: "basket.fill", title: "Butik", top: Palette.mint, bottom: Palette.mintDeep) {
                     store.openShop()
                 }
-                HUDButton(systemImage: "checklist", title: "Opgaver", top: Palette.lavender, bottom: Palette.lavenderDeep) {
-                    store.showComingSoon("Opgaver")
+                HUDButton(systemImage: "checklist", title: "Opgaver", top: Palette.lavender, bottom: Palette.lavenderDeep,
+                          badge: store.hasClaimableTasks) {
+                    store.openTasks()
                 }
+                .animation(.cozyBounce, value: store.hasClaimableTasks)
                 HUDButton(systemImage: "car.fill", title: "Kør", top: Palette.sky, bottom: Palette.skyDeep) {
                     store.openTown()
                 }

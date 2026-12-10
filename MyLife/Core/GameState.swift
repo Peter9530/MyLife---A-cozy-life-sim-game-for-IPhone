@@ -32,6 +32,12 @@ struct GameState: Codable, Equatable, Sendable {
     var ownedCarPaints: Set<CarPaint>
     /// Hearts and today's visits with each simulated friend.
     var friends: [FriendID: FriendProgress]
+    /// Today's tasks (nil until the first draw).
+    var dailyTasks: DailyTasks?
+    /// Steps claimed of each long-term goal.
+    var achievementSteps: [Achievement: Int]
+    /// Every dish ever made (sold or served).
+    var dishesCooked: Int
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -58,6 +64,9 @@ extension GameState {
             carPaint: .red,
             ownedCarPaints: [.red],
             friends: [:],
+            dailyTasks: nil,
+            achievementSteps: [:],
+            dishesCooked: 0,
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -149,6 +158,18 @@ extension GameState {
         } else {
             friends = fresh.friends
         }
+        // Today's tasks are easy to draw again, so an unreadable set is simply dropped.
+        dailyTasks = (try? container.decodeIfPresent(DailyTasks.self, forKey: .dailyTasks)) ?? nil
+        if let rawSteps = (try? container.decodeIfPresent([String: Int].self, forKey: .achievementSteps)) ?? nil {
+            var steps: [Achievement: Int] = [:]
+            for (key, count) in rawSteps {
+                if let achievement = Achievement(rawValue: key), count > 0 { steps[achievement] = count }
+            }
+            achievementSteps = steps
+        } else {
+            achievementSteps = fresh.achievementSteps
+        }
+        dishesCooked = max(0, (try? container.decodeIfPresent(Int.self, forKey: .dishesCooked)) ?? 0)
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt

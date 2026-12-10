@@ -1,6 +1,25 @@
 # Fremskridt
 
-## Nuværende milepæl: 9 — Opgavesystem + balancering
+## Nuværende milepæl: 10 — Gård
+
+## Milepæl 9 — Opgavesystem + balancering
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48597343303): build + 164/164 tests bestået (20 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Første CI-forsøg fejlede på to ældre tests (startrummenes XP og "Næste mål"-rækkefølgen, se `læringer.md`).
+Bemærk: ikke set i simulatoren endnu. Opgavelistens layout og den røde prik bør tjekkes. Den nye balance er kun simuleret — Peters egen spilletid er den rigtige test.
+
+### Færdigt
+- "Opgaver" i HUD'en (med rød prik) åbner opgavelisten: fanerne "I dag" (3 daglige opgaver + dagens kiste) og "Mål" (9 langsigtede mål i 3 trin)
+- Opgaverne trækkes blandt det, spilleren kan lige nu, og tælles, hvor tingen sker; belønninger hentes med "Hent" og flyver til HUD'en
+- Balancering: Python-simulation → ny XP-kurve, højere jobløn, billigere gård/zoo; `BalanceTests` spiller op til niveau 25 med de rigtige regler
+- "Næste mål": "Hent din belønning under Opgaver"
+- Tests: `TaskTests`, `BalanceTests`, gem/indlæs af `dailyTasks`, `achievementSteps`, `dishesCooked`; husets gennemspilning giver nu XP udefra til de sidste rum
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-10` fra `main`.
+2. Afklar med Peter, hvad gården skal være: købes for 40.000 mønter fra niveau 25 (`GameBalance.farmUnlockLevel`/`farmPrice`) — hvad laver man der (dyrke afgrøder med ventetid? dyr? høst til køkkenet?), og hvordan vises den (eget område på bykortet, "Gården" er låst som `.comingLater`)?
+3. Gården bør give en indtægt, som zoo-prisen (150.000, foreløbig) så kan balanceres efter i milepæl 11. Udvid `BalanceTests` med gården.
 
 ## Milepæl 8 — Besøg hos (simulerede) venner
 
@@ -175,7 +194,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 6. [x] Jobs: neglesalon, derefter makeup
 7. [x] Kørsel + bykort
 8. [x] Besøg hos (simulerede) venner
-9. [ ] Opgavesystem + balancering
+9. [x] Opgavesystem + balancering
 10. [ ] Gård
 11. [ ] Zoo
 12. [ ] Polering + TestFlight-tjek

@@ -99,3 +99,14 @@
 - **Venskabsniveauer** (hjerter): Ny ven → God ven → Nær ven → Bedste ven. Hvert niveau giver en tak-gave (mønter + XP) og en popup. **Bedste ven** giver vennens unikke pynt (grammofon, kobberpander, badeand, lyskæde, fuglehus), som sættes op i spillerens hus. Den kan ikke købes (`DecorStatus.giftOnly`; butikken viser "Kun som gave").
 - **"Dag"** = kalenderdag i telefonens tidszone (`GameDay.number`). Gemmes som tal (`lastChoreDay`, `lastGiftDay`). Butikkens ur kan skiftes i tests (`GameStore.now`).
 - **Gemmeformat:** `friends` (objekt navn → `{hearts, lastChoreDay, lastGiftDay}`), læses lempeligt. Besøget selv gemmes ikke.
+
+## 2026-12-10 — Milepæl 9
+
+- **Peters valg:** daglige opgaver + langsigtede mål; hver opgave giver mønter + XP, og alle dagens opgaver åbner en bonuskiste; belønninger hentes med "Hent" i listen (rød prik på "Opgaver" i HUD'en); balancering: simulér først, justér derefter.
+- **Daglige opgaver** (`Tasks/Tasks.swift`): 3 pr. kalenderdag, trukket tilfældigt blandt det, spilleren *kan* lige nu (gør rent, reparér, kør en tur, klap kæledyr, lav mad, 3-stjernet ret, servér for gæster, tag en vagt, hjælp en ven, giv en ven en gave). Et nyt spil får altid gør rent + reparér + kør. Trækkes ved opstart, når appen kommer i forgrunden, når listen åbnes, og når noget tælles. Gårsdagens uhentede belønninger forsvinder.
+- **Dagens kiste:** åbnes, når alle dagens opgaver er hentet: mønter + XP (vokser med niveau) + 2 mel, 2 æg og 2 mælk, når køkkenet virker.
+- **Langsigtede mål (`Achievement`):** 9 mål i 3 trin (rum sat i stand, retter lavet, gæster serveret, bedste ven med gæster, vagter, bedste ven med venner, pynt, kæledyr, billakker). Fremskridtet læses fra gemmefilen selv (så gamle saves tæller med); kun antal hentede trin gemmes (`achievementSteps`). Retter tælles fra nu i `dishesCooked`.
+- **Tælling:** `GameStore.track(_:)` kaldes, hvor tingen sker (rengøring, reparation, ankomst i byen, klap, salg/servering, vagt, venner). Ved servering tælles først efter, at den nye gæst er inviteret (ellers fylder `persist()` køen uden at udelukke den, der gik).
+- **"Næste mål"** viser "Hent din belønning under Opgaver", når noget venter — men først når stue og køkken er sat i stand, så introduktionen ikke afbrydes.
+- **"Åbner snart"-toasten er fjernet** — alle HUD-knapper virker nu.
+- **Balance-ændringer** (se `balance.md`): XP-kurvens eksponent 1,35 → 1,5; jobløn op; gården 250.000 → 40.000; zoo 1.500.000 → 150.000 (foreløbigt).

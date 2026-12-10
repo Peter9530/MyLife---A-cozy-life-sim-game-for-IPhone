@@ -132,7 +132,10 @@ struct RenovationTests {
         let phases: [[RoomID]] = [[.livingRoom, .kitchen], [.bathroom], [.bedroom], [.garden]]
         for phase in phases {
             for room in phase where !state.unlockedRooms.contains(room) {
-                #expect(state.level >= room.unlockLevel, "level too low to open \(room)")
+                // Since milestone 9 the house alone doesn't reach every room's level: the rest of the XP
+                // comes from cooking, jobs and friends (see `BalanceTests`). Coins still come only from the house.
+                let missingXP = Progression.totalXP(toReach: room.unlockLevel) - state.totalXP
+                if missingXP > 0 { state.apply(Reward(xp: missingXP)) }
                 let outcome = state.unlock(room)
                 #expect(outcome == .unlocked, "could not open \(room)")
                 state.apply(GameBalance.unlockReward(for: room))

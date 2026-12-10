@@ -23,6 +23,7 @@ enum PopupKind: Equatable, Identifiable {
     case jobUnlocked(JobID)
     case friendsList
     case friendLevel(FriendID, level: Int)
+    case tasks
 
     var id: String {
         switch self {
@@ -46,12 +47,14 @@ enum PopupKind: Equatable, Identifiable {
         case .jobUnlocked(let job): "jobUnlocked-\(job.rawValue)"
         case .friendsList: "friendsList"
         case .friendLevel(let friend, let level): "friendLevel-\(friend.rawValue)-\(level)"
+        case .tasks: "tasks"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage, .friendsList: true
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage, .friendsList,
+             .tasks: true
         case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked,
              .friendLevel: false
         }
@@ -136,6 +139,7 @@ final class GameStore {
         if !fillGuestQueue().isEmpty {
             saveService?.save(state)
         }
+        refreshDailyTasks()
         // A save from before pets existed (or the app closed before choosing): ask now.
         if initial.flags.contains(.welcomeGiftClaimed) && initial.needsFirstPet {
             popup = .choosePet
@@ -195,6 +199,10 @@ final class GameStore {
         }
         if state.placeStatus(.friends) == .open && state.friends.isEmpty {
             return NextGoal(icon: "person.2.fill", text: String(localized: "Kør til Venner og besøg en ven"))
+        }
+        // Not during the first rooms: the tutorial steps come first.
+        if hasClaimableTasks && GameBalance.startingRooms.allSatisfy({ state.isRenovated($0) }) {
+            return NextGoal(icon: "checklist", text: String(localized: "Hent din belønning under Opgaver"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -331,6 +339,7 @@ final class GameStore {
             explainLockedPlace(place)
             return
         }
+        track(.drive)
         switch place {
         case .home:
             closeTown()
@@ -425,6 +434,7 @@ final class GameStore {
     /// Everything is tidy: pay and a heart (once a day).
     func finishChore(for friend: FriendID, from origin: CGPoint?) {
         guard let outcome = state.doChore(for: friend, today: today) else { return }
+        track(.helpFriend)
         feedback.play(.sparkle)
         feedback.haptic(.success)
         let name = String(localized: friend.name)
@@ -450,6 +460,7 @@ final class GameStore {
             persist()
             return
         }
+        track(.giveGift)
         feedback.play(.pet)
         feedback.haptic(.success)
         let name = String(localized: friend.name)
@@ -463,6 +474,58 @@ final class GameStore {
             presentAfterRewards(.friendLevel(friend, level: level))
         }
         persist()
+    }
+
+    // MARK: - Tasks
+
+    /// Something waits under "Opgaver" (the HUD shows a dot).
+    var hasClaimableTasks: Bool { state.hasClaimableTasks(today: today) }
+
+    /// Draws today's tasks when a new day has started.
+    func refreshDailyTasks() {
+        var generator = SystemRandomNumberGenerator()
+        if state.refreshDailyTasks(today: today, using: &generator) {
+            persist()
+        }
+    }
+
+    func openTasks() {
+        refreshDailyTasks()
+        feedback.haptic(.selection)
+        present(.tasks)
+    }
+
+    func claimDailyTask(_ kind: DailyTaskKind, from origin: CGPoint?) {
+        guard let reward = state.claimDailyTask(kind, today: today) else { return }
+        feedback.haptic(.success)
+        grant(reward, from: origin)
+    }
+
+    func openDailyChest(from origin: CGPoint?) {
+        guard let reward = state.openDailyChest(today: today) else { return }
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        showToast(String(localized: "Dagens kiste er åbnet!"), icon: "gift.fill")
+        grant(reward, from: origin)
+    }
+
+    func claimAchievement(_ achievement: Achievement, from origin: CGPoint?) {
+        guard let reward = state.claimAchievement(achievement) else { return }
+        feedback.haptic(.success)
+        grant(reward, from: origin)
+    }
+
+    /// Counts something the player did towards today's tasks.
+    private func track(_ kind: DailyTaskKind) {
+        refreshDailyTasks()
+        if state.recordTask(kind, today: today) {
+            persist()
+        }
+    }
+
+    private func trackDish(stars: Int) {
+        track(.cook)
+        if stars >= 3 { track(.perfectDish) }
     }
 
     // MARK: - Jobs
@@ -509,6 +572,7 @@ final class GameStore {
         guard let shift = activeShift else { return }
         activeShift = nil
         guard let outcome = state.finishShift(shift) else { return }
+        track(.workShift)
         feedback.play(.coin)
         feedback.haptic(.success)
         grant(outcome.reward, from: origin)
@@ -554,7 +618,10 @@ final class GameStore {
         let name = String(localized: guest.name)
         showToast(String(localized: "\(name) siger tak for maden!"), icon: "heart.fill")
         // The next guest is someone else, so the one leaving can walk off first.
+        // (Before tracking: saving fills free spots with anyone.)
         fillGuestQueue(excluding: guest)
+        trackDish(stars: stars)
+        track(.serveGuest)
         grant(outcome.reward, from: origin)
         if let level = outcome.newFriendshipLevel {
             presentAfterRewards(.friendship(guest, level: level))
@@ -658,6 +725,7 @@ final class GameStore {
             return
         }
         if popup == .dishReady(recipe, stars: stars) { dismissPopup() }
+        trackDish(stars: stars)
         grant(reward, from: origin)
     }
 
@@ -709,6 +777,7 @@ final class GameStore {
     /// Petting is pure joy: hearts and a happy sound, no rewards.
     func petPet(_ pet: PetKind) {
         guard state.pets.contains(pet) else { return }
+        track(.petPets)
         feedback.play(.pet)
         feedback.haptic(.light)
         let name = String(localized: pet.petName)
@@ -747,6 +816,7 @@ final class GameStore {
         }
         scrubs[object] = nil
         guard let reward = state.clean(object) else { return }
+        track(.clean)
         feedback.haptic(.medium)
         if reward.isEmpty {
             persist()
@@ -760,6 +830,7 @@ final class GameStore {
         let cost = GameBalance.repairCost(for: object)
         switch state.repair(object) {
         case .repaired(let completedRoom):
+            track(.repair)
             if popup == .repair(object) { dismissPopup() }
             displayedCoins = max(0, displayedCoins - cost)
             feedback.play(.repair)
@@ -873,12 +944,6 @@ final class GameStore {
         }
     }
 
-    func showComingSoon(_ feature: LocalizedStringResource) {
-        feedback.haptic(.selection)
-        let name = String(localized: feature)
-        showToast(String(localized: "\(name) åbner snart"), icon: "sparkles")
-    }
-
     func setSound(_ on: Bool) {
         state.settings.soundOn = on
         settingsChanged()
@@ -983,7 +1048,7 @@ final class GameStore {
             feedback.play(.pet)
             feedback.haptic(.success)
         case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace,
-             .garage, .friendsList:
+             .garage, .friendsList, .tasks:
             break
         }
     }

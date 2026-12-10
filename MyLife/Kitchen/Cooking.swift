@@ -202,6 +202,7 @@ extension GameState {
             ingredients[ingredient] = left > 0 ? left : nil
         }
         flags.insert(.cookedFirstDish)
+        dishesCooked += 1
         return GameBalance.dishReward(recipe, stars: stars)
     }
 }
