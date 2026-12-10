@@ -30,6 +30,7 @@ If `Assets.xcassets` contains an image set with that exact name, it is used inst
 | `item_welcome_gift` | 100×104 | First-launch gift box |
 | `ui_padlock` | 72×88 | Lock icon |
 | `pet_<kind>_stand`, `pet_<kind>_sleep` | cat 100×80, dog 116×92, rabbit 80×92, guineaPig 74×48 | Pets, side view **facing right** (flipped in code), feet on the bottom edge. `<kind>`: cat, dog, rabbit, guineaPig. The stand image is also used in the pet popups |
+| `decor_<id>` | see below | Shop decorations, drawn in their room once bought. Bottom edge = where they stand (wall items: centre) |
 | `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke`, `fx_bubble`, `fx_grime`, `fx_heart` | small | Particle textures, soap bubble, dirt smudge on dirty objects, heart (white, tinted in code) |
 
 Object sizes (points). Positions are in `HouseLayout.placement(for:)` (`MyLife/House/HouseObject.swift`):
@@ -42,9 +43,21 @@ Object sizes (points). Positions are in `HouseLayout.placement(for:)` (`MyLife/H
 | Bedroom | `bed` 240×130, `wardrobe` 110×210, `nightstand` 56×80 |
 | Garden | `fence` 504×140, `bench` 150×84, `mailbox` 56×120 |
 
+Decoration sizes (points). Positions are in `HouseLayout.placement(for:)` (`MyLife/Kitchen/Decor.swift`):
+
+| Room | `<id>` and size |
+|---|---|
+| Living room | `plant` 70×120, `clock` 60×60 (on the wall) |
+| Kitchen | `herbs` 100×44 (window sill), `cakeStand` 64×44 (on the fridge) |
+| Bathroom | `towels` 70×84 |
+| Bedroom | `teddy` 50×56 |
+| Garden | `birdbath` 70×90, `gnome` 48×72 |
+
 Naming rule for new art: `<area>_<thing>_<variant>`, lowercase area (`world`, `house`, `prop`, `item`, `pet`, `ui`, `fx`), camelCase thing.
 
 ## SwiftUI icons
+
+Ingredients and recipes (shop, kitchen and cooking popups) use **emoji as placeholders** (`IngredientID.emoji`, `RecipeID.emoji` in `MyLife/Kitchen/Cooking.swift`). Planned asset names when real icons arrive: `item_ingredient_<id>` and `item_dish_<id>` (square, 128×128).
 
 - `ui_coin` — coin icon in the HUD and flying rewards (square)
 - `ui_xp` — XP star (square)

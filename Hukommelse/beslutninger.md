@@ -37,3 +37,17 @@
 - **Gemmes:** `GameState.pets` (rækkefølgen de flyttede ind i). Hvor dyrene står, gemmes ikke — de spredes tilfældigt ved opstart.
 - **Adfærd** (`PetNode`, styret fra scenens `update`, ingen `SKAction.run`): står stille → går et sted hen → sover (med z'er) → går ud ad siden af rummet og dukker op i kanten af et andet åbent rum (også haven). Hver art har sit eget tempo, hop og søvnighed.
 - **Dyrene går på en linje foran møblerne** (`RoomNode.petWalkway`), så de aldrig gemmer sig bag dem. Tryk på et dyr har forrang over møbler.
+
+## 2026-12-10 — Milepæl 4
+
+- **Peters valg:** madlavning = kort minispil, butik = ingredienser + pynt, retter sælges for mønter + XP.
+- **Køkkenet åbner, når komfuret er repareret** (`GameState.kitchenIsOpen`). Først da virker butikken (HUD-knappen viser ellers en toast). Det repareret komfur får en stegepande-boble, og tryk på det åbner opskrifterne.
+- **7 opskrifter** (`Kitchen/Cooking.swift`): havregrød, pandekager, tomatsuppe, pizza, æbletærte, bagt kartoffel, lagkage. De låses op med niveau og vises under "Nyt:" i level-up-popuppen.
+- **Minispillet** (`CookingPopup`) har 1–3 trin: *hak* (tryk N gange, altid perfekt), *rør* og *bag* (stop en markør midt i feltet; bag er hurtigere). Hvert trin giver perfekt/godt/misset → 1–3 stjerner → 0,75×/1×/1,3× betaling. Logikken er rene funktioner (`CookingTiming`, `GameBalance.stars`), så den kan testes.
+- **Ingredienserne bruges først, når retten sælges.** Annullerer man minispillet, mistes intet. "Køb og lav" køber præcis det, der mangler (alt eller intet).
+- **Havregrød er gratis** (ingen ingredienser), så spilleren aldrig sidder fast uden indtægt, når komfuret virker.
+- **Retter sælges med det samme** (ingen lagerbeholdning af retter endnu). Milepæl 5 (gæster) kan give retterne et ekstra formål.
+- **8 pynteting** (`Kitchen/Decor.swift`), 1–2 pr. rum. Hver kan købes én gang, giver engangs-XP og vises i rummet med et glimt. Kræver rummet åbent + et niveau.
+- **Gemmeformat:** `ingredients` (objekt navn → antal; ukendte navne og 0 springes over) og `ownedDecor` (sæt af strenge). Flaget `cookedFirstDish` styrer "næste mål" ("Lav mad på komfuret" kommer lige efter kæledyret, når komfuret virker).
+- **Ikoner:** ingredienser og retter bruger emoji som pladsholdere. Pynt er kodetegnet (`HouseArt+Decor.swift`).
+- **Toasts ligger nu over popups** (`RootView`), så "Du har ikke mønter nok" ses i butikken.

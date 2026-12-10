@@ -26,3 +26,22 @@ Indtil der kommer jobs (milepæl 6), er rengøring den eneste indtægt. Derfor s
 
 ## 2026-12-10 — Kæledyr (milepæl 3)
 - Kæledyr koster intet og giver intet (ren dekoration). Antal = 1 + antal åbnede rum ud over stue/køkken (maks 4).
+
+## 2026-12-10 — Madlavning og butik (milepæl 4)
+Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBalance` (afsnit "Kitchen").
+
+| Ret | Niveau | Ingredienser (pris) | Salg ved 2★ (mønter / XP) | Overskud 2★ |
+|---|---|---|---|---|
+| Havregrød | 1 | ingen (0) | 8 / 3 | 8 |
+| Pandekager | 1 | mel, æg, mælk (13) | 30 / 12 | 17 |
+| Tomatsuppe | 2 | 2 tomat, mælk (14) | 34 / 15 | 20 |
+| Pizza | 3 | mel, tomat, ost (19) | 45 / 20 | 26 |
+| Æbletærte | 4 | mel, 2 æble, honning (24) | 58 / 26 | 34 |
+| Bagt kartoffel | 5 | 2 kartoffel, ost, mælk (22) | 50 / 30 | 28 |
+| Lagkage | 7 | mel, 2 æg, honning, mælk (26) | 80 / 45 | 54 |
+
+- Ingredienspriser: mel 4, æg 5, mælk 4, honning 8, tomat 5, ost 10, æble 6, kartoffel 4.
+- Stjerner: 1★ = 0,75×, 2★ = 1×, 3★ = 1,3× (både mønter og XP). Selv 1★ giver overskud på alle retter (`CookingTests.cookingIsAlwaysWorthIt`).
+- Timing: perfekt = højst 0,09 fra midten, godt = højst 0,22. Markøren tager 1,8 s (rør) / 1,3 s (bag) frem og tilbage.
+- Pynt (pris / XP / niveau): stueplante 60/15/2, vægur 90/20/3, krydderurter 50/12/2, kagefad 80/18/4, håndklæder 120/25/1, bamse 150/30/1, fuglebad 220/40/1, havenisse 260/50/1 (de sidste fire kræver deres rum åbent).
+- Rummenes balance fra milepæl 2 er uændret: madlavning og pynt er frivillige. Madlavning gør dog de stramme margener mindre stramme.
