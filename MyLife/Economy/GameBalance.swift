@@ -59,9 +59,10 @@ enum GameBalance {
     }
 
     /// Paid once when the last object in a room is repaired.
+    /// The two starting rooms together land the player exactly on the bathroom's level.
     static func completionBonus(for room: RoomID) -> Reward {
         switch room {
-        case .livingRoom, .kitchen: Reward(coins: 120, xp: 60)
+        case .livingRoom, .kitchen: Reward(coins: 120, xp: 65)
         case .bathroom: Reward(coins: 250, xp: 100)
         case .bedroom: Reward(coins: 350, xp: 300)
         case .garden: Reward(coins: 400, xp: 300)

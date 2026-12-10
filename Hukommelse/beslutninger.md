@@ -107,6 +107,6 @@
 - **Dagens kiste:** åbnes, når alle dagens opgaver er hentet: mønter + XP (vokser med niveau) + 2 mel, 2 æg og 2 mælk, når køkkenet virker.
 - **Langsigtede mål (`Achievement`):** 9 mål i 3 trin (rum sat i stand, retter lavet, gæster serveret, bedste ven med gæster, vagter, bedste ven med venner, pynt, kæledyr, billakker). Fremskridtet læses fra gemmefilen selv (så gamle saves tæller med); kun antal hentede trin gemmes (`achievementSteps`). Retter tælles fra nu i `dishesCooked`.
 - **Tælling:** `GameStore.track(_:)` kaldes, hvor tingen sker (rengøring, reparation, ankomst i byen, klap, salg/servering, vagt, venner). Ved servering tælles først efter, at den nye gæst er inviteret (ellers fylder `persist()` køen uden at udelukke den, der gik).
-- **"Næste mål"** viser "Hent din belønning under Opgaver", når noget venter (efter introduktionen og vennerne).
+- **"Næste mål"** viser "Hent din belønning under Opgaver", når noget venter — men først når stue og køkken er sat i stand, så introduktionen ikke afbrydes.
 - **"Åbner snart"-toasten er fjernet** — alle HUD-knapper virker nu.
 - **Balance-ændringer** (se `balance.md`): XP-kurvens eksponent 1,35 → 1,5; jobløn op; gården 250.000 → 40.000; zoo 1.500.000 → 150.000 (foreløbigt).

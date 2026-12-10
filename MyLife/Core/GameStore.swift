@@ -200,7 +200,8 @@ final class GameStore {
         if state.placeStatus(.friends) == .open && state.friends.isEmpty {
             return NextGoal(icon: "person.2.fill", text: String(localized: "Kør til Venner og besøg en ven"))
         }
-        if hasClaimableTasks {
+        // Not during the first rooms: the tutorial steps come first.
+        if hasClaimableTasks && GameBalance.startingRooms.allSatisfy({ state.isRenovated($0) }) {
             return NextGoal(icon: "checklist", text: String(localized: "Hent din belønning under Opgaver"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.

@@ -87,3 +87,4 @@ Simuleret med en "typisk spiller" (Python-model under udviklingen, nu `BalanceTe
 - Gården 40.000 (før 250.000), zoo 150.000 (før 1.500.000; justeres i milepæl 11, når gården tjener penge).
 - Daglige opgaver: hver `10 + 3·niveau` mønter / `8 + 2·niveau` XP; kisten `40 + 6·niveau` / `20 + 4·niveau` + 2 mel/æg/mælk. Ca. 10 % oven i en dags indtægt.
 - Langsigtede mål: trin 1/2/3 giver 100/200/300 mønter + 50/100/150 XP.
+- Stue og køkken giver nu 65 XP i bonus (før 60), så de to startrum lander præcis på niveau 6 — badeværelset kan åbnes lige bagefter, som før.
