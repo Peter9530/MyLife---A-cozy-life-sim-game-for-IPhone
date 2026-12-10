@@ -17,6 +17,11 @@ extension HouseArt {
             case .teddy: HouseArt.drawTeddy()
             case .birdbath: HouseArt.drawBirdbath()
             case .gnome: HouseArt.drawGnome()
+            case .gramophone: HouseArt.drawGramophone()
+            case .copperPans: HouseArt.drawCopperPans()
+            case .rubberDuck: HouseArt.drawRubberDuck()
+            case .fairyLights: HouseArt.drawFairyLights(size: size)
+            case .birdhouse: HouseArt.drawBirdhouse()
             }
         }
     }
@@ -182,5 +187,97 @@ extension HouseArt {
         for x in [CGFloat(18), 28] {
             Draw.fill(UIBezierPath(ovalIn: CGRect(x: x - 1.5, y: 27, width: 3, height: 3)), PaletteUI.cocoa)
         }
+    }
+
+    // MARK: - Gifts from best friends
+
+    /// 60 × 84: a little table with a gramophone and its horn.
+    private static func drawGramophone() {
+        let wood = UIColor(hex: 0xB9825A)
+        box(CGRect(x: 8, y: 50, width: 44, height: 8), radius: 3, color: wood)
+        box(CGRect(x: 12, y: 56, width: 6, height: 28), radius: 2, color: wood.darker(0.1))
+        box(CGRect(x: 42, y: 56, width: 6, height: 28), radius: 2, color: wood.darker(0.1))
+        box(CGRect(x: 10, y: 36, width: 40, height: 16), radius: 4, color: wood.darker(0.15))
+        Draw.fill(UIBezierPath(ovalIn: CGRect(x: 14, y: 32, width: 30, height: 8)), PaletteUI.cocoa)
+        let arm = UIBezierPath()
+        arm.move(to: CGPoint(x: 40, y: 36))
+        arm.addQuadCurve(to: CGPoint(x: 34, y: 16), controlPoint: CGPoint(x: 46, y: 24))
+        Draw.stroke(arm, PaletteUI.goldDeep, width: 3)
+        let horn = UIBezierPath()
+        horn.move(to: CGPoint(x: 32, y: 18))
+        horn.addLine(to: CGPoint(x: 6, y: 2))
+        horn.addQuadCurve(to: CGPoint(x: 18, y: 30), controlPoint: CGPoint(x: -2, y: 22))
+        horn.close()
+        Draw.fill(horn, PaletteUI.gold)
+        Draw.stroke(horn, PaletteUI.goldDeep, width: 2.5)
+    }
+
+    /// 100 × 56: a rail with three hanging copper pans.
+    private static func drawCopperPans() {
+        let copper = UIColor(hex: 0xD98A4E)
+        box(CGRect(x: 2, y: 4, width: 96, height: 6), radius: 3, color: UIColor(hex: 0x8C6B55))
+        for (x, diameter) in [(CGFloat(20), CGFloat(28)), (50, 34), (82, 24)] {
+            let hook = UIBezierPath()
+            hook.move(to: CGPoint(x: x, y: 8))
+            hook.addLine(to: CGPoint(x: x, y: 16))
+            Draw.stroke(hook, UIColor(hex: 0x8C6B55), width: 2)
+            box(CGRect(x: x - 2.5, y: 14, width: 5, height: 10), radius: 2, color: copper.darker(0.2))
+            let pan = CGRect(x: x - diameter / 2, y: 22, width: diameter, height: diameter)
+            Draw.fill(UIBezierPath(ovalIn: pan), copper)
+            Draw.stroke(UIBezierPath(ovalIn: pan.insetBy(dx: 1.2, dy: 1.2)), copper.darker(0.3), width: 2.5)
+            Draw.fill(UIBezierPath(ovalIn: pan.insetBy(dx: diameter * 0.22, dy: diameter * 0.22)), copper.lighter(0.25))
+        }
+    }
+
+    /// 40 × 36
+    private static func drawRubberDuck() {
+        let yellow = PaletteUI.butter
+        let body = CGRect(x: 2, y: 14, width: 34, height: 20)
+        Draw.fill(UIBezierPath(ovalIn: body), yellow)
+        Draw.stroke(UIBezierPath(ovalIn: body.insetBy(dx: 1, dy: 1)), PaletteUI.goldDeep, width: 2)
+        let head = CGRect(x: 20, y: 2, width: 16, height: 16)
+        Draw.fill(UIBezierPath(ovalIn: head), yellow)
+        Draw.stroke(UIBezierPath(ovalIn: head.insetBy(dx: 1, dy: 1)), PaletteUI.goldDeep, width: 2)
+        Draw.fill(UIBezierPath(ovalIn: CGRect(x: 29, y: 7, width: 3, height: 3)), PaletteUI.cocoa)
+        box(CGRect(x: 33, y: 10, width: 7, height: 5), radius: 2.5, color: PaletteUI.coral)
+    }
+
+    /// 400 × 32: a string of little bulbs across the wall.
+    private static func drawFairyLights(size: CGSize) {
+        let wire = UIBezierPath()
+        wire.move(to: CGPoint(x: 2, y: 6))
+        let loops = 4
+        let width = (size.width - 4) / CGFloat(loops)
+        for index in 0..<loops {
+            let start = 2 + CGFloat(index) * width
+            wire.addQuadCurve(to: CGPoint(x: start + width, y: 6), controlPoint: CGPoint(x: start + width / 2, y: 30))
+        }
+        Draw.stroke(wire, UIColor(hex: 0x6E5A4E), width: 2)
+        let colors = [PaletteUI.butter, PaletteUI.rose, PaletteUI.sky, PaletteUI.mint]
+        let bulbs = 20
+        for index in 0..<bulbs {
+            let t = (CGFloat(index) + 0.5) / CGFloat(bulbs)
+            let x = 2 + t * (size.width - 4)
+            let local = (x - 2).truncatingRemainder(dividingBy: width) / width
+            let y = 6 + 24 * 2 * local * (1 - local) * 0.97
+            let color = colors[index % colors.count]
+            Draw.fill(UIBezierPath(ovalIn: CGRect(x: x - 6, y: y - 2, width: 12, height: 12)), color.withAlphaComponent(0.35))
+            Draw.fill(UIBezierPath(ovalIn: CGRect(x: x - 3.5, y: y, width: 7, height: 9)), color)
+        }
+    }
+
+    /// 50 × 110: a birdhouse on a pole.
+    private static func drawBirdhouse() {
+        box(CGRect(x: 21, y: 48, width: 8, height: 62), radius: 3, color: UIColor(hex: 0x9C7A5B))
+        box(CGRect(x: 7, y: 20, width: 36, height: 32), radius: 4, color: PaletteUI.sky)
+        let roof = UIBezierPath()
+        roof.move(to: CGPoint(x: 2, y: 24))
+        roof.addLine(to: CGPoint(x: 25, y: 2))
+        roof.addLine(to: CGPoint(x: 48, y: 24))
+        roof.close()
+        Draw.fill(roof, PaletteUI.coral)
+        Draw.stroke(roof, PaletteUI.coralDeep, width: 2.5)
+        Draw.fill(UIBezierPath(ovalIn: CGRect(x: 18, y: 28, width: 14, height: 14)), PaletteUI.cocoa)
+        box(CGRect(x: 22, y: 44, width: 6, height: 3), radius: 1.5, color: UIColor(hex: 0x9C7A5B))
     }
 }

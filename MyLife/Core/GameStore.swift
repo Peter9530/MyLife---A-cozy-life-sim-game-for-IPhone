@@ -21,6 +21,8 @@ enum PopupKind: Equatable, Identifiable {
     case garage
     case jobLevelUp(JobID, level: Int)
     case jobUnlocked(JobID)
+    case friendsList
+    case friendLevel(FriendID, level: Int)
 
     var id: String {
         switch self {
@@ -42,13 +44,16 @@ enum PopupKind: Equatable, Identifiable {
         case .garage: "garage"
         case .jobLevelUp(let job, let level): "jobLevelUp-\(job.rawValue)-\(level)"
         case .jobUnlocked(let job): "jobUnlocked-\(job.rawValue)"
+        case .friendsList: "friendsList"
+        case .friendLevel(let friend, let level): "friendLevel-\(friend.rawValue)-\(level)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage: true
-        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked: false
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage, .friendsList: true
+        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked,
+             .friendLevel: false
         }
     }
 }
@@ -90,6 +95,8 @@ final class GameStore {
     private(set) var activeShift: JobShift?
     /// The town map is on screen.
     private(set) var showsTown = false
+    /// The friend whose home is on screen (not saved).
+    private(set) var visitingFriend: FriendID?
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
     /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
@@ -110,6 +117,8 @@ final class GameStore {
     @ObservationIgnored private var pendingPopups: [PopupKind] = []
     /// Where the tap that opened a repair/unlock popup happened, so the reward flies from there.
     @ObservationIgnored private var actionOrigin: CGPoint?
+    /// The clock, so tests can move to another day.
+    @ObservationIgnored var now: () -> Date = { .now }
 
     init(saveService: SaveService?, feedback: any FeedbackPlaying = SilentFeedback()) {
         let loaded = saveService?.load()
@@ -183,6 +192,9 @@ final class GameStore {
         }
         if state.isRenovated(.livingRoom) && state.jobShifts.isEmpty && state.jobStatus(.nails) == .available {
             return NextGoal(icon: "car.fill", text: String(localized: "Kør til neglesalonen og tag en vagt"))
+        }
+        if state.placeStatus(.friends) == .open && state.friends.isEmpty {
+            return NextGoal(icon: "person.2.fill", text: String(localized: "Kør til Venner og besøg en ven"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -331,7 +343,10 @@ final class GameStore {
             guard let job = place.job else { return }
             feedback.haptic(.selection)
             present(.jobPlace(job))
-        case .friends, .farm, .zoo:
+        case .friends:
+            feedback.haptic(.selection)
+            present(.friendsList)
+        case .farm, .zoo:
             explainLockedPlace(place)
         }
     }
@@ -371,6 +386,82 @@ final class GameStore {
         guard paint != state.carPaint, state.selectCarPaint(paint) else { return }
         feedback.play(.pop)
         feedback.haptic(.selection)
+        persist()
+    }
+
+    // MARK: - Friends
+
+    /// Today's number for the once-a-day visits.
+    var today: Int { GameDay.number(for: now()) }
+
+    /// Goes into a friend's home (from the friends list).
+    func visitFriend(_ friend: FriendID) {
+        guard state.friendStatus(friend) == .available else {
+            feedback.play(.error)
+            feedback.haptic(.warning)
+            let name = String(localized: friend.name)
+            showToast(String(localized: "Du kan blive ven med \(name) på niveau \(friend.unlockLevel)"), icon: "lock.fill")
+            return
+        }
+        if popup == .friendsList { dismissPopup() }
+        feedback.play(.pop)
+        feedback.haptic(.medium)
+        visitingFriend = friend
+    }
+
+    /// Back to the town map.
+    func leaveFriend() {
+        guard visitingFriend != nil else { return }
+        feedback.haptic(.selection)
+        visitingFriend = nil
+    }
+
+    /// One thing tidied away at the friend's home.
+    func tidyUp() {
+        feedback.play(.scrub)
+        feedback.haptic(.light)
+    }
+
+    /// Everything is tidy: pay and a heart (once a day).
+    func finishChore(for friend: FriendID, from origin: CGPoint?) {
+        guard let outcome = state.doChore(for: friend, today: today) else { return }
+        feedback.play(.sparkle)
+        feedback.haptic(.success)
+        let name = String(localized: friend.name)
+        showToast(String(localized: "\(name) siger tak for hjælpen!"), icon: "heart.fill")
+        receive(outcome, from: friend, origin: origin)
+    }
+
+    /// Gives the friend's favourite ingredient, buying one first if the pantry has none.
+    func giveFriendGift(_ friend: FriendID, from origin: CGPoint?) {
+        guard state.canGiveGift(to: friend, today: today) else { return }
+        if state.count(of: friend.likes) == 0 {
+            let price = GameBalance.price(of: friend.likes)
+            // Bought on the way (the kitchen doesn't need to be open for this).
+            guard state.spend(price) else {
+                notEnoughCoins()
+                return
+            }
+            state.ingredients[friend.likes, default: 0] += 1
+            displayedCoins = max(0, displayedCoins - price)
+            feedback.play(.coin)
+        }
+        guard let outcome = state.giveGift(to: friend, today: today) else {
+            persist()
+            return
+        }
+        feedback.play(.pet)
+        feedback.haptic(.success)
+        let name = String(localized: friend.name)
+        showToast(String(localized: "\(name) bliver så glad for gaven!"), icon: "gift.fill")
+        receive(outcome, from: friend, origin: origin)
+    }
+
+    private func receive(_ outcome: FriendOutcome, from friend: FriendID, origin: CGPoint?) {
+        grant(outcome.reward, from: origin)
+        if let level = outcome.newLevel {
+            presentAfterRewards(.friendLevel(friend, level: level))
+        }
         persist()
     }
 
@@ -808,6 +899,7 @@ final class GameStore {
         state = GameState.newGame()
         activeShift = nil
         showsTown = false
+        visitingFriend = nil
         flights.removeAll()
         scrubs.removeAll()
         popupQueue.removeAll()
@@ -884,13 +976,14 @@ final class GameStore {
     private func show(_ kind: PopupKind) {
         popup = kind
         switch kind {
-        case .levelUp, .roomComplete, .friendship, .jobLevelUp, .jobUnlocked:
+        case .levelUp, .roomComplete, .friendship, .jobLevelUp, .jobUnlocked, .friendLevel:
             feedback.play(.levelUp)
             feedback.haptic(.success)
         case .petArrived:
             feedback.play(.pet)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace, .garage:
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace,
+             .garage, .friendsList:
             break
         }
     }

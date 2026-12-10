@@ -78,7 +78,9 @@ extension GameState {
         }
         switch place {
         case .home, .market, .garage, .nailSalon, .makeupStudio: return .open
-        case .friends, .farm, .zoo: return .comingLater
+        case .friends:
+            return level < GameBalance.friendsUnlockLevel ? .needsLevel(GameBalance.friendsUnlockLevel) : .open
+        case .farm, .zoo: return .comingLater
         }
     }
 }

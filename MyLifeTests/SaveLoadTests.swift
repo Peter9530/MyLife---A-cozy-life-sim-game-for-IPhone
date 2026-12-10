@@ -29,6 +29,7 @@ struct SaveLoadTests {
         state.jobShifts = [.nails: 6, .makeup: 1]
         state.ownedCarPaints = [.red, .green]
         state.carPaint = .green
+        state.friends = [.sofie: FriendProgress(hearts: 4, lastChoreDay: 9_000, lastGiftDay: nil)]
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -84,6 +85,7 @@ struct SaveLoadTests {
         #expect(state.jobShifts.isEmpty)
         #expect(state.carPaint == .red)
         #expect(state.ownedCarPaints == [.red])
+        #expect(state.friends.isEmpty)
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
@@ -123,6 +125,22 @@ struct SaveLoadTests {
         let json = Data(#"{"jobShifts": {"nails": 4, "astronaut": 2, "makeup": 0}}"#.utf8)
         let state = try JSONDecoder().decode(GameState.self, from: json)
         #expect(state.jobShifts == [.nails: 4])
+    }
+
+    @Test func friendsSkipUnknownEntriesAndKeepPartialProgress() throws {
+        let json = Data(#"{"friends": {"sofie": {"hearts": 5, "lastGiftDay": 12}, "ghost": {"hearts": 9}, "nora": {}}}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.friends.count == 2)
+        #expect(state.friends[.sofie] == FriendProgress(hearts: 5, lastChoreDay: nil, lastGiftDay: 12))
+        #expect(state.friends[.nora] == FriendProgress())
+    }
+
+    @Test func friendsAreSavedAsAnObjectKeyedByName() throws {
+        var state = GameState.newGame()
+        state.friends[.viktor] = FriendProgress(hearts: 2)
+        let data = try JSONEncoder().encode(state)
+        let json = String(decoding: data, as: UTF8.self)
+        #expect(json.contains(#""viktor""#))
     }
 
     @Test func carPaintMustBeOwnedAndKnown() throws {

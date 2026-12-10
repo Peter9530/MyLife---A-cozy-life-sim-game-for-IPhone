@@ -20,6 +20,11 @@ struct RootView: View {
                     .transition(.move(edge: .trailing))
             }
 
+            if let friend = store.visitingFriend {
+                FriendHouseView(friend: friend)
+                    .transition(.move(edge: .trailing))
+            }
+
             if let shift = store.activeShift {
                 JobScreen(shift: shift)
                     .transition(.move(edge: .bottom))
@@ -35,6 +40,7 @@ struct RootView: View {
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.activeShift == nil)
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.showsTown)
+        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.visitingFriend)
         .onAppear {
             AudioManager.shared.playMusic(.home)
         }

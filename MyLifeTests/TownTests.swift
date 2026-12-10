@@ -62,9 +62,11 @@ struct TownTests {
         #expect(beginner.placeStatus(.garage) == .open)
         #expect(beginner.placeStatus(.nailSalon) == .needsLevel(GameBalance.jobUnlockLevel(.nails)))
         #expect(beginner.placeStatus(.makeupStudio) == .needsLevel(GameBalance.jobUnlockLevel(.makeup)))
-        for later in [TownPlace.friends, .farm, .zoo] {
+        #expect(beginner.placeStatus(.friends) == .needsLevel(GameBalance.friendsUnlockLevel))
+        for later in [TownPlace.farm, .zoo] {
             #expect(beginner.placeStatus(later) == .comingLater)
         }
+        #expect(state(level: GameBalance.friendsUnlockLevel).placeStatus(.friends) == .open)
 
         var worker = state(level: 2)
         #expect(worker.placeStatus(.nailSalon) == .open)

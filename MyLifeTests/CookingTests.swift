@@ -166,11 +166,11 @@ struct CookingTests {
     @Test func everyDecorationCanEventuallyBeBought() {
         var state = kitchenState(coins: 10_000, level: GameBalance.maxLevel)
         state.unlockedRooms = Set(RoomID.allCases)
-        for decor in DecorID.allCases {
+        for decor in DecorID.shopItems {
             let reward = state.buyDecor(decor)
             #expect(reward != nil, "\(decor) could not be bought")
         }
-        #expect(state.ownedDecor == Set(DecorID.allCases))
+        #expect(state.ownedDecor == Set(DecorID.shopItems))
     }
 
     // MARK: - Store

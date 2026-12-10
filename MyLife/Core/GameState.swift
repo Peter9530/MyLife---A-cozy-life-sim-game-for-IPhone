@@ -30,6 +30,8 @@ struct GameState: Codable, Equatable, Sendable {
     /// The car's colour, and the colours bought in the garage.
     var carPaint: CarPaint
     var ownedCarPaints: Set<CarPaint>
+    /// Hearts and today's visits with each simulated friend.
+    var friends: [FriendID: FriendProgress]
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -55,6 +57,7 @@ extension GameState {
             jobShifts: [:],
             carPaint: .red,
             ownedCarPaints: [.red],
+            friends: [:],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -136,6 +139,15 @@ extension GameState {
             carPaint = paint
         } else {
             carPaint = fresh.carPaint
+        }
+        if let rawFriends = (try? container.decodeIfPresent([String: FriendProgress].self, forKey: .friends)) ?? nil {
+            var progress: [FriendID: FriendProgress] = [:]
+            for (key, value) in rawFriends {
+                if let friend = FriendID(rawValue: key) { progress[friend] = value }
+            }
+            friends = progress
+        } else {
+            friends = fresh.friends
         }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
