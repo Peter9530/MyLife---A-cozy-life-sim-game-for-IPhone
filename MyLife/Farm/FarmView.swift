@@ -137,6 +137,7 @@ private struct FieldTile: View {
             .overlay(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).strokeBorder(.white.opacity(0.7), lineWidth: 3))
         }
         .buttonStyle(BouncyPressStyle())
+        .accessibilityLabel(accessibilityText)
         .onGeometryChange(for: CGRect.self) { proxy in
             proxy.frame(in: .global)
         } action: { frame in
@@ -180,6 +181,17 @@ private struct FieldTile: View {
                     .padding(.vertical, 2)
                     .background(Capsule().fill(Palette.gold))
             }
+        }
+    }
+
+    private var accessibilityText: Text {
+        switch stage {
+        case .empty:
+            Text("Mark \(index + 1): tom")
+        case .growing(let crop, let remaining, _):
+            Text("Mark \(index + 1): \(String(localized: crop.displayName)), \(FarmClock.text(remaining)) tilbage")
+        case .ready(let crop):
+            Text("Mark \(index + 1): \(String(localized: crop.displayName)) er klar til høst")
         }
     }
 
@@ -244,6 +256,7 @@ private struct SeedPicker: View {
                         ShopRow {
                             Text(verbatim: crop.emoji)
                                 .font(.system(size: 34))
+                                .accessibilityHidden(true)
                                 .frame(width: 48, height: 48)
                         } info: {
                             Text(crop.displayName)
@@ -284,6 +297,7 @@ private struct AnimalRow: View {
         ShopRow {
             Text(verbatim: animal.emoji)
                 .font(.system(size: 34))
+                .accessibilityHidden(true)
                 .frame(width: 48, height: 48)
                 .background(Circle().fill(Palette.cream))
                 .opacity(stage == .notOwned ? 0.5 : 1)
@@ -379,6 +393,7 @@ private struct PantryRow: View {
         ShopRow {
             Text(verbatim: ingredient.emoji)
                 .font(.system(size: 30))
+                .accessibilityHidden(true)
                 .frame(width: 48, height: 40)
         } info: {
             Text(ingredient.displayName)

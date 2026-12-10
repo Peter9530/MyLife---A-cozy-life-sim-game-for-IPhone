@@ -120,6 +120,19 @@ extension Animation {
     static var cozySoft: Animation { .spring(response: 0.5, dampingFraction: 0.85) }
 }
 
+/// With Reduce Motion on (`accessibilityReduceMotion`), things fade instead of zooming or sliding.
+extension AnyTransition {
+    /// A popup's entrance: a little zoom.
+    static func pop(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity)
+    }
+
+    /// A full-screen view sliding in from an edge.
+    static func slide(from edge: Edge, reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .move(edge: edge)
+    }
+}
+
 // MARK: - Shadows
 
 enum ShadowLevel {

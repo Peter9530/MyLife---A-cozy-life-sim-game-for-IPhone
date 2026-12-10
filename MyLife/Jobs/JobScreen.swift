@@ -5,6 +5,7 @@ import SwiftUI
 struct JobScreen: View {
     let shift: JobShift
     @Environment(GameStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var nails = NailDesign()
     @State private var look = MakeupLook()
     @State private var tool: BeautyTool = .color(.coral)
@@ -39,10 +40,10 @@ struct JobScreen: View {
                     look = MakeupLook()
                     self.result = nil
                 }
-                .transition(.scale(scale: 0.6).combined(with: .opacity))
+                .transition(.pop(reduceMotion: reduceMotion))
             } else if shift.isFinished {
                 ShiftSummary(shift: shift)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                    .transition(.pop(reduceMotion: reduceMotion))
             }
         }
         .animation(.cozyBounce, value: result)

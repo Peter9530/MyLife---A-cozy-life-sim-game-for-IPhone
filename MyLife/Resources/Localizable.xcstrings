@@ -145,6 +145,42 @@
         }
       }
     },
+    "%@ i %@: kan repareres" : {
+      "comment" : "VoiceOver: clean object (object, room)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ i %@: kan repareres"
+          }
+        }
+      }
+    },
+    "%@ i %@: sat i stand" : {
+      "comment" : "VoiceOver: repaired object (object, room)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ i %@: sat i stand"
+          }
+        }
+      }
+    },
+    "%@ i %@: skal gøres rent" : {
+      "comment" : "VoiceOver: dirty object (object, room)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ i %@: skal gøres rent"
+          }
+        }
+      }
+    },
     "%@ kommer senere" : {
       "comment" : "Toast: place comes in a later update (place)",
       "extractionState" : "manual",
@@ -189,6 +225,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ siger tak for maden!"
+          }
+        }
+      }
+    },
+    "%@ venter på dig" : {
+      "comment" : "VoiceOver: a guest is waiting (name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ venter på dig"
           }
         }
       }
@@ -277,6 +325,18 @@
         }
       }
     },
+    "%@: lav mad" : {
+      "comment" : "VoiceOver: the stove (object)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: lav mad"
+          }
+        }
+      }
+    },
     "%@: niveau %lld!" : {
       "comment" : "Job level-up title (job name, level)",
       "extractionState" : "manual",
@@ -285,6 +345,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: niveau %lld!"
+          }
+        }
+      }
+    },
+    "%@: åbner på niveau %lld" : {
+      "comment" : "VoiceOver: locked room (room, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: åbner på niveau %lld"
           }
         }
       }
@@ -2113,6 +2185,18 @@
         }
       }
     },
+    "Klap %@" : {
+      "comment" : "VoiceOver: pet a pet (name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klap %@"
+          }
+        }
+      }
+    },
     "Klap dine kæledyr %lld gange" : {
       "comment" : "Daily task (count)",
       "extractionState" : "manual",
@@ -2733,6 +2817,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maleri"
+          }
+        }
+      }
+    },
+    "Mark %lld: %@ er klar til høst" : {
+      "comment" : "VoiceOver: ripe field (number, crop)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark %lld: %@ er klar til høst"
+          }
+        }
+      }
+    },
+    "Mark %lld: %@, %@ tilbage" : {
+      "comment" : "VoiceOver: growing field (number, crop, time)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark %lld: %@, %@ tilbage"
+          }
+        }
+      }
+    },
+    "Mark %lld: tom" : {
+      "comment" : "VoiceOver: empty field (number)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark %lld: tom"
           }
         }
       }
@@ -3961,6 +4081,18 @@
         }
       }
     },
+    "Tryk flere gange for at skrubbe" : {
+      "comment" : "VoiceOver hint: scrub several times",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk flere gange for at skrubbe"
+          }
+        }
+      }
+    },
     "Tryk for at åbne" : {
       "comment" : "Label on a locked room that can be opened now",
       "extractionState" : "manual",
@@ -4585,6 +4717,18 @@
         }
       }
     },
+    "Åbn %@ for %lld mønter" : {
+      "comment" : "VoiceOver: open a room (room, cost)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn %@ for %lld mønter"
+          }
+        }
+      }
+    },
     "Åbn din velkomstgave i stuen" : {
       "comment" : "Next goal: open the welcome gift",
       "extractionState" : "manual",
@@ -4593,6 +4737,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Åbn din velkomstgave i stuen"
+          }
+        }
+      }
+    },
+    "Åbn velkomstgaven" : {
+      "comment" : "VoiceOver: open the welcome gift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn velkomstgaven"
           }
         }
       }

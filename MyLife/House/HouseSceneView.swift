@@ -19,5 +19,12 @@ struct HouseSceneView: View {
                 scene.apply(snapshot)
             }
             .accessibilityLabel(Text("Dit hus"))
+            // The scene's sprites can't be reached by VoiceOver, so it gets buttons for the same taps.
+            .accessibilityChildren {
+                VStack {
+                    HouseAccessibilityItems()
+                }
+                .environment(store)
+            }
     }
 }

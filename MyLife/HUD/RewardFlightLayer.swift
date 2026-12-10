@@ -24,6 +24,8 @@ private struct RewardFlightView: View {
     let flight: RewardFlight
     let onLanded: () -> Void
     private let scatter: [CGSize]
+    /// With Reduce Motion the coins and stars just pop up at the HUD instead of flying across the screen.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: Phase = .start
 
     init(flight: RewardFlight, onLanded: @escaping () -> Void) {
@@ -75,6 +77,7 @@ private struct RewardFlightView: View {
     }
 
     private func position(for index: Int) -> CGPoint {
+        if reduceMotion { return flight.target }
         switch phase {
         case .start:
             return flight.origin

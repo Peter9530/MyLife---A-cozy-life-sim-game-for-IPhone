@@ -3,6 +3,7 @@ import SwiftUI
 /// Shows whichever popup the store asks for, over a dimmed background.
 struct PopupHost: View {
     @Environment(GameStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -17,7 +18,7 @@ struct PopupHost: View {
 
                 content(for: popup)
                     .id(popup.id)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                    .transition(.pop(reduceMotion: reduceMotion))
             }
         }
         .animation(.cozyBounce, value: store.popup)
