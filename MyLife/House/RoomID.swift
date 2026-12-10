@@ -19,6 +19,28 @@ enum RoomID: String, Codable, CaseIterable, Sendable, Identifiable {
         }
     }
 
+    /// The name with the Danish definite ending, for use inside sentences ("Gør rent i stuen").
+    var definiteName: LocalizedStringResource {
+        switch self {
+        case .livingRoom: "stuen"
+        case .kitchen: "køkkenet"
+        case .bathroom: "badeværelset"
+        case .bedroom: "soveværelset"
+        case .garden: "haven"
+        }
+    }
+
+    /// Headline of the celebration when every object in the room is repaired.
+    var completedTitle: LocalizedStringResource {
+        switch self {
+        case .livingRoom: "Stuen er sat i stand!"
+        case .kitchen: "Køkkenet er sat i stand!"
+        case .bathroom: "Badeværelset er sat i stand!"
+        case .bedroom: "Soveværelset er sat i stand!"
+        case .garden: "Haven er sat i stand!"
+        }
+    }
+
     var icon: String {
         switch self {
         case .livingRoom: "sofa.fill"
@@ -34,7 +56,7 @@ enum RoomID: String, Codable, CaseIterable, Sendable, Identifiable {
     var isOutdoor: Bool { self == .garden }
 }
 
-/// How worn a room looks. Milestone 2 adds the repair steps between the two.
+/// How worn a room or object looks. A room becomes renovated when all its objects are repaired.
 enum RoomCondition: String, Sendable {
     case rundown
     case renovated

@@ -11,6 +11,10 @@ struct Reward: Codable, Equatable, Sendable {
     }
 
     var isEmpty: Bool { coins <= 0 && xp <= 0 }
+
+    static func + (lhs: Reward, rhs: Reward) -> Reward {
+        Reward(coins: lhs.coins + rhs.coins, xp: lhs.xp + rhs.xp)
+    }
 }
 
 struct LevelProgress: Equatable, Sendable {

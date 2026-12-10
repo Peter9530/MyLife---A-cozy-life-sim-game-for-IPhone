@@ -3,16 +3,27 @@ import UIKit
 
 /// What the house scene reports back to the game logic.
 enum HouseSceneEvent: Sendable {
-    /// `screenPoint` is in window coordinates, so SwiftUI can fly coins from there.
+    /// Screen points are in window coordinates, so SwiftUI can fly coins from there.
     case tappedWelcomeGift(screenPoint: CGPoint)
+    case tappedObject(HouseObjectID, screenPoint: CGPoint)
     case tappedRoom(RoomID)
-    case tappedLockedRoom(RoomID)
+    case tappedLockedRoom(RoomID, screenPoint: CGPoint)
+}
+
+/// How a room looks from the outside.
+enum RoomVisualState: Equatable, Sendable {
+    /// Boarded up; shows the level it opens at.
+    case locked(level: Int)
+    /// Boarded up, but the player can open it now.
+    case unlockable(cost: Int)
+    case open(renovated: Bool)
 }
 
 /// The part of the game state the house scene needs to draw itself.
 struct HouseSnapshot: Equatable, Sendable {
-    var unlockedRooms: Set<RoomID>
-    var level: Int
+    var rooms: [RoomID: RoomVisualState]
+    var objects: [HouseObjectID: ObjectStage]
+    var scrubs: [HouseObjectID: Int]
     var showsWelcomeGift: Bool
 }
 
@@ -27,6 +38,7 @@ final class HouseScene: SKScene {
     private var sunNode: SKSpriteNode?
     private var clouds: [SKSpriteNode] = []
     private var roomNodes: [RoomID: RoomNode] = [:]
+    private var objectNodes: [HouseObjectID: ObjectNode] = [:]
     private var giftNode: SKNode?
     private var snapshot: HouseSnapshot?
     private var isBuilt = false
@@ -186,8 +198,8 @@ final class HouseScene: SKScene {
             node.zPosition = 5
             world.addChild(node)
             roomNodes[room] = node
+            addObjects(to: node)
         }
-        addStarterProps()
     }
 
     private func buildGarden() {
@@ -195,6 +207,16 @@ final class HouseScene: SKScene {
         node.zPosition = 5
         world.addChild(node)
         roomNodes[.garden] = node
+        addObjects(to: node)
+    }
+
+    /// The furniture (or garden features) the player cleans and repairs.
+    private func addObjects(to roomNode: RoomNode) {
+        for object in HouseObjectID.objects(in: roomNode.room) {
+            let node = ObjectNode(object: object, placement: HouseLayout.placement(for: object))
+            roomNode.addProp(node)
+            objectNodes[object] = node
+        }
     }
 
     private func buildTrees() {
@@ -211,38 +233,29 @@ final class HouseScene: SKScene {
         }
     }
 
-    /// Worn furniture in the two starting rooms. Milestone 2 turns these into repairable objects.
-    private func addStarterProps() {
-        if let living = roomNodes[.livingRoom] {
-            let floor = living.floorY
-            living.addProp(prop(HouseArt.rug(), size: CGSize(width: 300, height: 70), at: CGPoint(x: -20, y: floor - 50), anchorY: 0.5, z: 0))
-            living.addProp(prop(HouseArt.sofa(), size: CGSize(width: 240, height: 140), at: CGPoint(x: -60, y: floor - 46), z: 2))
-            living.addProp(prop(HouseArt.floorLamp(), size: CGSize(width: 80, height: 200), at: CGPoint(x: -192, y: floor - 40), z: 1))
-            let picture = prop(HouseArt.pictureFrame(), size: CGSize(width: 90, height: 74), at: CGPoint(x: -64, y: 60), anchorY: 0.5, z: 1)
-            picture.zRotation = 0.12
-            living.addProp(picture)
-        }
-        if let kitchen = roomNodes[.kitchen] {
-            let floor = kitchen.floorY
-            kitchen.addProp(prop(HouseArt.fridge(), size: CGSize(width: 100, height: 210), at: CGPoint(x: -160, y: floor - 44), z: 1))
-            kitchen.addProp(prop(HouseArt.counter(), size: CGSize(width: 210, height: 124), at: CGPoint(x: 10, y: floor - 44), z: 1))
-            kitchen.addProp(prop(HouseArt.stove(), size: CGSize(width: 110, height: 128), at: CGPoint(x: 160, y: floor - 44), z: 1))
-        }
-    }
-
-    private func prop(_ texture: SKTexture, size: CGSize, at position: CGPoint, anchorY: CGFloat = 0, z: CGFloat) -> SKSpriteNode {
-        let node = SKSpriteNode(texture: texture, size: size)
-        node.anchorPoint = CGPoint(x: 0.5, y: anchorY)
-        node.position = position
-        node.zPosition = z
-        return node
-    }
-
     // MARK: - State
 
     private func applySnapshot(_ snapshot: HouseSnapshot, animated: Bool) {
         for (room, node) in roomNodes {
-            node.setLocked(!snapshot.unlockedRooms.contains(room), level: room.unlockLevel, animated: animated)
+            switch snapshot.rooms[room] ?? .locked(level: room.unlockLevel) {
+            case .locked(let level):
+                node.setRenovated(false, animated: false)
+                node.setLock(.level(level), animated: animated)
+            case .unlockable:
+                node.setRenovated(false, animated: false)
+                node.setLock(.ready, animated: animated)
+            case .open(let renovated):
+                node.setLock(nil, animated: animated)
+                node.setRenovated(renovated, animated: animated)
+            }
+        }
+        for (object, node) in objectNodes {
+            let isOpen: Bool
+            if case .open? = snapshot.rooms[object.room] { isOpen = true } else { isOpen = false }
+            node.apply(stage: snapshot.objects[object] ?? .dirty,
+                       scrubs: snapshot.scrubs[object] ?? 0,
+                       interactive: isOpen,
+                       animated: animated)
         }
         if snapshot.showsWelcomeGift {
             addWelcomeGift()
@@ -443,12 +456,19 @@ final class HouseScene: SKScene {
         var tappedGift = false
         var lockedRoom: RoomID?
         var room: RoomID?
+        var object: ObjectNode?
         for node in nodes(at: point) {
             guard let name = node.name else { continue }
             if name == "tap.gift" {
                 tappedGift = true
             } else if name.hasPrefix("tap.locked.") {
                 lockedRoom = RoomID(rawValue: String(name.dropFirst("tap.locked.".count)))
+            } else if name.hasPrefix("tap.object.") {
+                guard let id = HouseObjectID(rawValue: String(name.dropFirst("tap.object.".count))),
+                      let candidate = objectNodes[id] else { continue }
+                // Overlapping objects (rug under the sofa): the one in front wins.
+                if let current = object, current.zPosition >= candidate.zPosition { continue }
+                object = candidate
             } else if name.hasPrefix("tap.room.") {
                 room = RoomID(rawValue: String(name.dropFirst("tap.room.".count)))
             }
@@ -457,9 +477,12 @@ final class HouseScene: SKScene {
         if tappedGift, let giftNode {
             giftNode.run(SceneEffects.squash())
             onEvent?(.tappedWelcomeGift(screenPoint: screenPoint(of: giftNode, offsetY: 50)))
-        } else if let lockedRoom {
-            roomNodes[lockedRoom]?.shakeLock()
-            onEvent?(.tappedLockedRoom(lockedRoom))
+        } else if let lockedRoom, let roomNode = roomNodes[lockedRoom] {
+            roomNode.shakeLock()
+            onEvent?(.tappedLockedRoom(lockedRoom, screenPoint: screenPoint(of: roomNode)))
+        } else if let object {
+            object.tapped()
+            onEvent?(.tappedObject(object.object, screenPoint: screenPoint(of: object, offsetY: object.rewardOffsetY)))
         } else if let room {
             roomNodes[room]?.wiggle()
             onEvent?(.tappedRoom(room))

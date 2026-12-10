@@ -35,6 +35,83 @@ enum GameBalance {
         }
     }
 
+    /// Coins needed to take the boards off a locked room (once its level is reached
+    /// and every open room is renovated).
+    static func unlockCost(for room: RoomID) -> Int {
+        switch room {
+        case .livingRoom, .kitchen: 0
+        case .bathroom: 150
+        case .bedroom: 180
+        case .garden: 250
+        }
+    }
+
+    /// XP for opening a room.
+    static func unlockReward(for room: RoomID) -> Reward {
+        switch room {
+        case .livingRoom, .kitchen: Reward()
+        case .bathroom: Reward(xp: 30)
+        case .bedroom: Reward(xp: 50)
+        case .garden: Reward(xp: 80)
+        }
+    }
+
+    /// Paid once when the last object in a room is repaired.
+    static func completionBonus(for room: RoomID) -> Reward {
+        switch room {
+        case .livingRoom, .kitchen: Reward(coins: 120, xp: 60)
+        case .bathroom: Reward(coins: 250, xp: 100)
+        case .bedroom: Reward(coins: 350, xp: 300)
+        case .garden: Reward(coins: 400, xp: 300)
+        }
+    }
+
+    // MARK: - Cleaning & repairing
+
+    /// Taps needed to scrub a dirty object clean.
+    static let scrubsToClean = 3
+
+    struct ObjectEconomy: Sendable {
+        /// Earned when the object is scrubbed clean (free).
+        let clean: Reward
+        /// Coins the repair costs.
+        let repairCost: Int
+        /// XP earned by repairing.
+        let repairXP: Int
+    }
+
+    /// Until jobs arrive (milestone 6) cleaning is the only coin income, so in every room
+    /// the cleaning coins plus what the player carries in must cover all repairs.
+    /// `RenovationTests.fullHousePlaythroughNeverGetsStuck` checks this.
+    static func economy(for object: HouseObjectID) -> ObjectEconomy {
+        switch object {
+        // Living room + kitchen: the player starts with 150 + 100 (gift) coins.
+        case .sofa: ObjectEconomy(clean: Reward(coins: 15, xp: 15), repairCost: 55, repairXP: 55)
+        case .rug: ObjectEconomy(clean: Reward(coins: 10, xp: 10), repairCost: 30, repairXP: 35)
+        case .lamp: ObjectEconomy(clean: Reward(coins: 10, xp: 10), repairCost: 30, repairXP: 35)
+        case .picture: ObjectEconomy(clean: Reward(coins: 10, xp: 10), repairCost: 30, repairXP: 35)
+        case .fridge: ObjectEconomy(clean: Reward(coins: 15, xp: 15), repairCost: 55, repairXP: 55)
+        case .counter: ObjectEconomy(clean: Reward(coins: 15, xp: 15), repairCost: 55, repairXP: 55)
+        case .stove: ObjectEconomy(clean: Reward(coins: 15, xp: 15), repairCost: 55, repairXP: 55)
+        // Bathroom
+        case .bathtub: ObjectEconomy(clean: Reward(coins: 35, xp: 30), repairCost: 90, repairXP: 120)
+        case .sink: ObjectEconomy(clean: Reward(coins: 30, xp: 25), repairCost: 70, repairXP: 110)
+        case .mirror: ObjectEconomy(clean: Reward(coins: 20, xp: 20), repairCost: 35, repairXP: 80)
+        // Bedroom
+        case .bed: ObjectEconomy(clean: Reward(coins: 60, xp: 60), repairCost: 110, repairXP: 330)
+        case .wardrobe: ObjectEconomy(clean: Reward(coins: 50, xp: 50), repairCost: 80, repairXP: 300)
+        case .nightstand: ObjectEconomy(clean: Reward(coins: 40, xp: 40), repairCost: 30, repairXP: 210)
+        // Garden
+        case .fence: ObjectEconomy(clean: Reward(coins: 80, xp: 80), repairCost: 140, repairXP: 300)
+        case .bench: ObjectEconomy(clean: Reward(coins: 60, xp: 60), repairCost: 100, repairXP: 260)
+        case .mailbox: ObjectEconomy(clean: Reward(coins: 50, xp: 50), repairCost: 50, repairXP: 200)
+        }
+    }
+
+    static func cleanReward(for object: HouseObjectID) -> Reward { economy(for: object).clean }
+    static func repairCost(for object: HouseObjectID) -> Int { economy(for: object).repairCost }
+    static func repairReward(for object: HouseObjectID) -> Reward { Reward(xp: economy(for: object).repairXP) }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25

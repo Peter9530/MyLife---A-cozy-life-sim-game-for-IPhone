@@ -32,6 +32,12 @@ struct PopupHost: View {
             LevelUpPopup(level: level)
         case .confirmReset:
             ResetConfirmPopup()
+        case .repair(let object):
+            RepairPopup(object: object)
+        case .unlockRoom(let room):
+            UnlockRoomPopup(room: room)
+        case .roomComplete(let room):
+            RoomCompletePopup(room: room)
         }
     }
 }

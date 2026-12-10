@@ -34,6 +34,51 @@ enum SceneEffects {
         emitter.run(.sequence([.wait(forDuration: 2), .removeFromParent()]))
     }
 
+    /// Soap bubbles rising from something being scrubbed.
+    static func soapBubbles(at point: CGPoint, in parent: SKNode, count: Int = 8) {
+        let emitter = SKEmitterNode()
+        emitter.particleTexture = HouseArt.soapBubble()
+        emitter.particleBirthRate = 400
+        emitter.numParticlesToEmit = count
+        emitter.particleLifetime = 1.0
+        emitter.particleLifetimeRange = 0.4
+        emitter.particlePositionRange = CGVector(dx: 70, dy: 40)
+        emitter.emissionAngle = .pi / 2
+        emitter.emissionAngleRange = .pi * 0.8
+        emitter.particleSpeed = 150
+        emitter.particleSpeedRange = 80
+        emitter.yAcceleration = 60
+        emitter.particleAlphaSequence = SKKeyframeSequence(keyframeValues: [0.0, 1.0, 0.9, 0.0], times: [0, 0.1, 0.7, 1])
+        emitter.particleScale = 0.5
+        emitter.particleScaleRange = 0.35
+        emitter.particleScaleSpeed = 0.3
+        emitter.position = point
+        emitter.zPosition = 60
+        parent.addChild(emitter)
+        emitter.run(.sequence([.wait(forDuration: 2), .removeFromParent()]))
+    }
+
+    /// A ring of soft dust clouds, used when something is repaired.
+    static func poof(at point: CGPoint, in parent: SKNode, spread: CGFloat = 80) {
+        let puffs = 9
+        for index in 0..<puffs {
+            let angle = CGFloat(index) / CGFloat(puffs) * 2 * .pi
+            let puff = SKSpriteNode(texture: HouseArt.smokePuff())
+            puff.size = CGSize(width: 70, height: 70)
+            puff.position = point
+            puff.zPosition = 70
+            puff.setScale(0.5)
+            puff.alpha = 0.95
+            parent.addChild(puff)
+            let move = SKAction.moveBy(x: cos(angle) * spread, y: sin(angle) * spread * 0.7, duration: 0.45)
+            move.timingMode = .easeOut
+            puff.run(.sequence([
+                .group([move, .scale(to: 1.4, duration: 0.45), .sequence([.wait(forDuration: 0.15), .fadeOut(withDuration: 0.3)])]),
+                .removeFromParent(),
+            ]))
+        }
+    }
+
     /// Slow floating dust in run-down rooms.
     static func dustMotes(size: CGSize) -> SKEmitterNode {
         let emitter = SKEmitterNode()

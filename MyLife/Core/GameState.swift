@@ -11,6 +11,11 @@ struct GameState: Codable, Equatable, Sendable {
     var coins: Int
     var totalXP: Int
     var unlockedRooms: Set<RoomID>
+    /// Objects that have been cleaned (repaired objects stay in this set too).
+    var cleanedObjects: Set<HouseObjectID>
+    var repairedObjects: Set<HouseObjectID>
+    /// Rooms where every object is repaired. The completion bonus is paid once, when a room is added here.
+    var completedRooms: Set<RoomID>
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -25,6 +30,9 @@ extension GameState {
             coins: GameBalance.startingCoins,
             totalXP: 0,
             unlockedRooms: GameBalance.startingRooms,
+            cleanedObjects: [],
+            repairedObjects: [],
+            completedRooms: [],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -46,20 +54,24 @@ extension GameState {
         version = try container.decodeIfPresent(Int.self, forKey: .version) ?? 1
         coins = try container.decodeIfPresent(Int.self, forKey: .coins) ?? fresh.coins
         totalXP = try container.decodeIfPresent(Int.self, forKey: .totalXP) ?? fresh.totalXP
-        // Decode as raw strings so unknown values from newer builds are skipped instead of failing.
-        if let rawRooms = try container.decodeIfPresent([String].self, forKey: .unlockedRooms) {
-            unlockedRooms = Set(rawRooms.compactMap(RoomID.init(rawValue:)))
-        } else {
-            unlockedRooms = fresh.unlockedRooms
-        }
-        if let rawFlags = try container.decodeIfPresent([String].self, forKey: .flags) {
-            flags = Set(rawFlags.compactMap(GameFlag.init(rawValue:)))
-        } else {
-            flags = fresh.flags
-        }
+        unlockedRooms = try Self.decodeSet(container, .unlockedRooms) ?? fresh.unlockedRooms
+        cleanedObjects = try Self.decodeSet(container, .cleanedObjects) ?? fresh.cleanedObjects
+        repairedObjects = try Self.decodeSet(container, .repairedObjects) ?? fresh.repairedObjects
+        completedRooms = try Self.decodeSet(container, .completedRooms) ?? fresh.completedRooms
+        flags = try Self.decodeSet(container, .flags) ?? fresh.flags
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt
+    }
+
+    /// Decodes a set of string enums as raw strings, so unknown values from newer builds
+    /// are skipped instead of failing. Returns nil when the key is missing (older saves).
+    private static func decodeSet<Value: RawRepresentable & Hashable>(
+        _ container: KeyedDecodingContainer<CodingKeys>,
+        _ key: CodingKeys
+    ) throws -> Set<Value>? where Value.RawValue == String {
+        guard let raw = try container.decodeIfPresent([String].self, forKey: key) else { return nil }
+        return Set(raw.compactMap(Value.init(rawValue:)))
     }
 }
 

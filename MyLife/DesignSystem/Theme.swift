@@ -57,6 +57,7 @@ enum PaletteUI {
     static var peach: UIColor { UIColor(hex: PaletteHex.peach) }
     static var coral: UIColor { UIColor(hex: PaletteHex.coral) }
     static var coralDeep: UIColor { UIColor(hex: PaletteHex.coralDeep) }
+    static var rose: UIColor { UIColor(hex: PaletteHex.rose) }
     static var mint: UIColor { UIColor(hex: PaletteHex.mint) }
     static var mintDeep: UIColor { UIColor(hex: PaletteHex.mintDeep) }
     static var sky: UIColor { UIColor(hex: PaletteHex.sky) }
