@@ -1,11 +1,13 @@
 # Fremskridt
 
-## Nuværende milepæl: 8 — Besøg hos (simulerede) venner
+## Nuværende milepæl: 9 — Opgavesystem + balancering
 
 ## Milepæl 8 — Besøg hos (simulerede) venner
 
 ### Status (2026-12-10)
-**I gang.** Kode skubbet til branch `milestone-8`; venter på CI.
+**Færdig.** CI grøn (run 48593605457): build + 144/144 tests bestået (15 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Første CI-forsøg fejlede på én test: Noras gave-pynt (fuglehus) hører til haven, men hendes hjem viste stuen — nu viser hun sin have.
+Bemærk: ikke set i simulatoren endnu. Vennens rum (skalering, hvor rodet og figurerne står, især i haven) bør tjekkes.
 
 ### Færdigt
 - 5 simulerede venner (brugernavn, spillerniveau, kæledyr, rum, yndlingsingrediens, unik pynt), åbner på niveau 5–15
@@ -14,6 +16,11 @@
 - Hjerter og venskabsniveauer med tak-gaver og popup; bedste ven giver en unik pynt (5 nye, kodetegnede), som butikken ikke sælger
 - "Næste mål": "Kør til Venner og besøg en ven"
 - Tests: `FriendTests` (regler, én gang om dagen, niveauer, unik pynt, døgnskifte, GameStore-flows), gem/indlæs af `friends`
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-9` fra `main`.
+2. Afklar med Peter, hvordan opgavesystemet skal være (daglige opgaver? en lang opgaveliste/historie? belønninger?), og hvor det vises (HUD'ens "Opgaver"-knap er "åbner snart").
+3. Balancering: gennemgå `balance.md` som helhed — indtægter fra madlavning, gæster, jobs og venner mod udgifterne til rum, pynt og billakker. Skriv evt. en simulationstest af de første ~15 niveauer.
 
 ## Milepæl 7 — Kørsel + bykort
 
@@ -167,7 +174,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 5. [x] Gæster med ønsker
 6. [x] Jobs: neglesalon, derefter makeup
 7. [x] Kørsel + bykort
-8. [ ] Besøg hos (simulerede) venner
+8. [x] Besøg hos (simulerede) venner
 9. [ ] Opgavesystem + balancering
 10. [ ] Gård
 11. [ ] Zoo
