@@ -27,6 +27,9 @@ struct HouseSnapshot: Equatable, Sendable {
     var scrubs: [HouseObjectID: Int]
     var showsWelcomeGift: Bool
     var pets: [PetKind]
+    var decor: Set<DecorID>
+    /// The repaired stove shows a "cook here" bubble.
+    var kitchenIsOpen: Bool
 }
 
 /// The player's house: a dollhouse cut-away on a grassy hill, with pan, pinch-zoom and taps.
@@ -42,6 +45,7 @@ final class HouseScene: SKScene {
     private var roomNodes: [RoomID: RoomNode] = [:]
     private var objectNodes: [HouseObjectID: ObjectNode] = [:]
     private var petNodes: [PetKind: PetNode] = [:]
+    private var decorNodes: [DecorID: SKSpriteNode] = [:]
     /// Rooms the pets may wander in, in house order.
     private var openRooms: [RoomID] = []
     private var giftNode: SKNode?
@@ -267,7 +271,34 @@ final class HouseScene: SKScene {
         } else {
             removeWelcomeGift(animated: animated)
         }
+        objectNodes[.stove]?.setCookHint(snapshot.kitchenIsOpen, animated: animated)
+        applyDecor(snapshot, animated: animated)
         applyPets(snapshot, animated: animated)
+    }
+
+    // MARK: - Decorations
+
+    private func applyDecor(_ snapshot: HouseSnapshot, animated: Bool) {
+        for (decor, node) in decorNodes where !snapshot.decor.contains(decor) {
+            node.removeFromParent()
+            decorNodes[decor] = nil
+        }
+        for decor in DecorID.allCases where snapshot.decor.contains(decor) && decorNodes[decor] == nil {
+            guard let roomNode = roomNodes[decor.room] else { continue }
+            let placement = HouseLayout.placement(for: decor)
+            let node = SKSpriteNode(texture: HouseArt.decor(decor), size: placement.size)
+            node.anchorPoint = CGPoint(x: 0.5, y: placement.anchorY)
+            node.position = placement.position
+            node.zPosition = placement.z
+            roomNode.addProp(node)
+            decorNodes[decor] = node
+            if animated {
+                node.setScale(0.01)
+                node.run(.sequence([.scale(to: 1.2, duration: 0.22), .scale(to: 1, duration: 0.12)]))
+                let center = CGPoint(x: placement.position.x, y: placement.position.y + placement.size.height * (0.5 - placement.anchorY))
+                SceneEffects.sparkleBurst(at: center, in: roomNode, count: 30)
+            }
+        }
     }
 
     // MARK: - Pets

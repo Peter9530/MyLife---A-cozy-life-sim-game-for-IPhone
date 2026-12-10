@@ -22,7 +22,10 @@ struct SaveLoadTests {
         state.repairedObjects = [.sofa]
         state.completedRooms = [.kitchen]
         state.pets = [.dog, .cat]
+        state.ingredients = [.flour: 2, .honey: 1]
+        state.ownedDecor = [.plant, .herbs]
         state.flags.insert(.welcomeGiftClaimed)
+        state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
         state.lastPlayedAt = Date(timeIntervalSinceReferenceDate: 2_000)
         return state
@@ -69,12 +72,30 @@ struct SaveLoadTests {
         #expect(state.repairedObjects.isEmpty)
         #expect(state.completedRooms.isEmpty)
         #expect(state.pets.isEmpty)
+        #expect(state.ingredients.isEmpty)
+        #expect(state.ownedDecor.isEmpty)
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
         let json = Data(#"{"pets": ["rabbit", "dragon", "cat", "rabbit"]}"#.utf8)
         let state = try JSONDecoder().decode(GameState.self, from: json)
         #expect(state.pets == [.rabbit, .cat])
+    }
+
+    @Test func pantryAndDecorSkipUnknownOrEmptyEntries() throws {
+        let json = Data(#"{"ingredients": {"flour": 2, "caviar": 3, "egg": 0}, "ownedDecor": ["plant", "fountain"]}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.ingredients == [.flour: 2])
+        #expect(state.ownedDecor == [.plant])
+    }
+
+    @Test func pantryIsSavedAsAnObjectKeyedByName() throws {
+        var state = GameState.newGame()
+        state.ingredients = [.cheese: 4]
+        let data = try JSONEncoder().encode(state)
+        let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let pantry = object?["ingredients"] as? [String: Int]
+        #expect(pantry == ["cheese": 4])
     }
 
     @Test func launchingWithoutAPetAsksForOne() {

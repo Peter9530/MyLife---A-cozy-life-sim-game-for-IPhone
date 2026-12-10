@@ -120,6 +120,117 @@ enum GameBalance {
         1 + unlockedRooms.subtracting(startingRooms).count
     }
 
+    // MARK: - Cooking
+
+    static func price(of ingredient: IngredientID) -> Int {
+        switch ingredient {
+        case .flour: 4
+        case .egg: 5
+        case .milk: 4
+        case .honey: 8
+        case .tomato: 5
+        case .cheese: 10
+        case .apple: 6
+        case .potato: 4
+        }
+    }
+
+    struct RecipeEconomy: Sendable {
+        let level: Int
+        let ingredients: [IngredientID: Int]
+        /// What a 2-star dish sells for.
+        let coins: Int
+        let xp: Int
+    }
+
+    /// Cooking is the first repeatable income: every dish sells for about twice its ingredients.
+    /// Havregrød needs nothing, so a player with no coins can always earn some.
+    static func recipe(_ recipe: RecipeID) -> RecipeEconomy {
+        switch recipe {
+        case .oatmeal: RecipeEconomy(level: 1, ingredients: [:], coins: 8, xp: 3)
+        case .pancakes: RecipeEconomy(level: 1, ingredients: [.flour: 1, .egg: 1, .milk: 1], coins: 30, xp: 12)
+        case .tomatoSoup: RecipeEconomy(level: 2, ingredients: [.tomato: 2, .milk: 1], coins: 34, xp: 15)
+        case .pizza: RecipeEconomy(level: 3, ingredients: [.flour: 1, .tomato: 1, .cheese: 1], coins: 45, xp: 20)
+        case .applePie: RecipeEconomy(level: 4, ingredients: [.flour: 1, .apple: 2, .honey: 1], coins: 58, xp: 26)
+        case .bakedPotato: RecipeEconomy(level: 5, ingredients: [.potato: 2, .cheese: 1, .milk: 1], coins: 50, xp: 30)
+        case .layerCake: RecipeEconomy(level: 7, ingredients: [.flour: 1, .egg: 2, .honey: 1, .milk: 1], coins: 80, xp: 45)
+        }
+    }
+
+    /// Ingredients a recipe needs, priced.
+    static func ingredientCost(of recipe: RecipeID) -> Int {
+        self.recipe(recipe).ingredients.reduce(0) { $0 + price(of: $1.key) * $1.value }
+    }
+
+    /// The mini-game result (1–3 stars) scales what the dish is worth.
+    static func dishReward(_ recipe: RecipeID, stars: Int) -> Reward {
+        let economy = self.recipe(recipe)
+        let factor: Double
+        switch stars {
+        case ...1: factor = 0.75
+        case 2: factor = 1.0
+        default: factor = 1.3
+        }
+        return Reward(coins: Int((Double(economy.coins) * factor).rounded()),
+                      xp: Int((Double(economy.xp) * factor).rounded()))
+    }
+
+    /// 3 stars for a flawless run, 2 for at least half the points, otherwise 1.
+    static func stars(for grades: [StepGrade]) -> Int {
+        guard !grades.isEmpty else { return 2 }
+        let points = grades.reduce(0) { $0 + $1.points }
+        let best = grades.count * StepGrade.perfect.points
+        if points >= best { return 3 }
+        if points * 2 >= best { return 2 }
+        return 1
+    }
+
+    /// Timing bar: distance from the middle (0...0.5) that counts as perfect / good.
+    static let perfectZone = 0.09
+    static let goodZone = 0.22
+    /// Seconds for the marker to go across and back.
+    static let stirPeriod: TimeInterval = 1.8
+    static let bakePeriod: TimeInterval = 1.3
+
+    // MARK: - Decorations
+
+    static func decorPrice(_ decor: DecorID) -> Int {
+        switch decor {
+        case .plant: 60
+        case .clock: 90
+        case .herbs: 50
+        case .cakeStand: 80
+        case .towels: 120
+        case .teddy: 150
+        case .birdbath: 220
+        case .gnome: 260
+        }
+    }
+
+    /// One-time XP for buying a decoration.
+    static func decorXP(_ decor: DecorID) -> Int {
+        switch decor {
+        case .plant: 15
+        case .clock: 20
+        case .herbs: 12
+        case .cakeStand: 18
+        case .towels: 25
+        case .teddy: 30
+        case .birdbath: 40
+        case .gnome: 50
+        }
+    }
+
+    /// Level needed (besides the room being open).
+    static func decorLevel(_ decor: DecorID) -> Int {
+        switch decor {
+        case .plant, .herbs: 2
+        case .clock: 3
+        case .cakeStand: 4
+        case .towels, .teddy, .birdbath, .gnome: 1
+        }
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25
@@ -140,6 +251,9 @@ enum GameBalance {
         var result: [UnlockInfo] = RoomID.allCases
             .filter { unlockLevel(for: $0) == level && !startingRooms.contains($0) }
             .map { UnlockInfo(icon: $0.icon, title: $0.displayName) }
+        result += RecipeID.allCases
+            .filter { level > 1 && recipe($0).level == level }
+            .map { UnlockInfo(icon: "frying.pan.fill", title: $0.displayName) }
         if level == farmUnlockLevel { result.append(UnlockInfo(icon: "leaf.fill", title: "Gården kan købes")) }
         if level == zooUnlockLevel { result.append(UnlockInfo(icon: "pawprint.fill", title: "Zoo kan købes")) }
         return result

@@ -11,6 +11,10 @@ enum PopupKind: Equatable, Identifiable {
     case roomComplete(RoomID)
     case choosePet
     case petArrived(PetKind)
+    case shop
+    case kitchen
+    case cooking(RecipeID)
+    case dishReady(RecipeID, stars: Int)
 
     var id: String {
         switch self {
@@ -22,13 +26,17 @@ enum PopupKind: Equatable, Identifiable {
         case .roomComplete(let room): "roomComplete-\(room.rawValue)"
         case .choosePet: "choosePet"
         case .petArrived(let pet): "petArrived-\(pet.rawValue)"
+        case .shop: "shop"
+        case .kitchen: "kitchen"
+        case .cooking(let recipe): "cooking-\(recipe.rawValue)"
+        case .dishReady(let recipe, let stars): "dishReady-\(recipe.rawValue)-\(stars)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom: true
-        case .levelUp, .roomComplete, .choosePet, .petArrived: false
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen: true
+        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady: false
         }
     }
 }
@@ -132,7 +140,9 @@ final class GameStore {
             objects: objects,
             scrubs: scrubs,
             showsWelcomeGift: !state.flags.contains(.welcomeGiftClaimed),
-            pets: state.pets
+            pets: state.pets,
+            decor: state.ownedDecor,
+            kitchenIsOpen: state.kitchenIsOpen
         )
     }
 
@@ -143,6 +153,9 @@ final class GameStore {
         }
         if state.needsFirstPet {
             return NextGoal(icon: "pawprint.fill", text: String(localized: "Vælg dit første kæledyr"))
+        }
+        if state.kitchenIsOpen && !state.flags.contains(.cookedFirstDish) {
+            return NextGoal(icon: "frying.pan.fill", text: String(localized: "Lav mad på komfuret"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -251,6 +264,133 @@ final class GameStore {
         }
     }
 
+    // MARK: - Kitchen & shop
+
+    func openShop() {
+        guard state.kitchenIsOpen else {
+            feedback.play(.error)
+            feedback.haptic(.warning)
+            showToast(String(localized: "Butikken åbner, når komfuret i køkkenet er repareret"), icon: "basket.fill")
+            return
+        }
+        feedback.haptic(.selection)
+        present(.shop)
+    }
+
+    /// The recipe list (tap on the repaired stove).
+    func openKitchen() {
+        guard state.kitchenIsOpen else { return }
+        feedback.haptic(.selection)
+        if popup == nil {
+            present(.kitchen)
+        } else {
+            popup = .kitchen
+        }
+    }
+
+    /// Starts the cooking mini-game. Ingredients are only used when the dish is sold.
+    func startCooking(_ recipe: RecipeID) {
+        guard state.cookStatus(for: recipe) == .ready else {
+            feedback.play(.error)
+            feedback.haptic(.warning)
+            return
+        }
+        feedback.haptic(.medium)
+        popup = .cooking(recipe)
+    }
+
+    /// Buys whatever a recipe is missing, then starts cooking.
+    func buyMissingAndCook(_ recipe: RecipeID) {
+        guard case .missing = state.cookStatus(for: recipe) else {
+            startCooking(recipe)
+            return
+        }
+        let price = state.priceOfMissing(for: recipe)
+        guard state.buyMissing(for: recipe) else {
+            notEnoughCoins()
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.coin)
+        persist()
+        startCooking(recipe)
+    }
+
+    /// The mini-game is over: show the dish and its stars.
+    func finishCooking(_ recipe: RecipeID, grades: [StepGrade]) {
+        guard popup == .cooking(recipe) else { return }
+        let stars = GameBalance.stars(for: grades)
+        popup = .dishReady(recipe, stars: stars)
+        feedback.play(.sparkle)
+        feedback.haptic(stars == 3 ? .success : .medium)
+    }
+
+    /// One tap on the chopping board.
+    func cookingChop() {
+        feedback.play(.scrub)
+        feedback.haptic(.light)
+    }
+
+    /// Feedback when a timing step (or the chopping) is done.
+    func cookingStepDone(_ grade: StepGrade) {
+        switch grade {
+        case .perfect:
+            feedback.play(.sparkle)
+            feedback.haptic(.success)
+        case .good:
+            feedback.play(.pop)
+            feedback.haptic(.medium)
+        case .miss:
+            feedback.play(.tap)
+            feedback.haptic(.light)
+        }
+    }
+
+    /// Leaves the mini-game without cooking (nothing is used up).
+    func cancelCooking() {
+        if case .cooking = popup {
+            popup = .kitchen
+        }
+    }
+
+    /// Sells the finished dish: uses the ingredients and pays coins + XP.
+    func sellDish(_ recipe: RecipeID, stars: Int, from origin: CGPoint?) {
+        guard let reward = state.cook(recipe, stars: stars) else {
+            if popup == .dishReady(recipe, stars: stars) { dismissPopup() }
+            return
+        }
+        if popup == .dishReady(recipe, stars: stars) { dismissPopup() }
+        grant(reward, from: origin)
+    }
+
+    func buyIngredient(_ ingredient: IngredientID) {
+        let price = GameBalance.price(of: ingredient)
+        guard state.buy(ingredient) else {
+            notEnoughCoins()
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.coin)
+        feedback.haptic(.light)
+        persist()
+    }
+
+    func buyDecor(_ decor: DecorID, from origin: CGPoint?) {
+        let price = GameBalance.decorPrice(decor)
+        guard let reward = state.buyDecor(decor) else {
+            if case .available = state.decorStatus(decor) { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        let name = String(localized: decor.displayName)
+        let room = String(localized: decor.room.definiteName)
+        showToast(String(localized: "\(name) er sat op i \(room)"), icon: "sparkles")
+        grant(reward, from: origin)
+        if reward.isEmpty { persist() }
+    }
+
     // MARK: - Pets
 
     /// Picks the first pet (from the popup shown after the welcome gift).
@@ -290,6 +430,10 @@ final class GameStore {
             actionOrigin = point
             present(.repair(object))
         case .repaired:
+            if object == .stove && state.kitchenIsOpen {
+                openKitchen()
+                return
+            }
             feedback.play(.pop)
             feedback.haptic(.selection)
         }
@@ -322,6 +466,9 @@ final class GameStore {
             displayedCoins = max(0, displayedCoins - cost)
             feedback.play(.repair)
             feedback.haptic(.success)
+            if object == .stove {
+                showToast(String(localized: "Komfuret virker! Tryk på det for at lave mad"), icon: "frying.pan.fill")
+            }
             var reward = GameBalance.repairReward(for: object)
             if let room = completedRoom {
                 reward = reward + GameBalance.completionBonus(for: room)
@@ -526,7 +673,7 @@ final class GameStore {
         case .petArrived:
             feedback.play(.pet)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet:
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady:
             break
         }
     }
