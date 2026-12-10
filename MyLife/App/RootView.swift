@@ -45,7 +45,11 @@ struct RootView: View {
             AudioManager.shared.playMusic(.home)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { store.saveNow() }
+            if phase == .active {
+                store.refreshDailyTasks()
+            } else {
+                store.saveNow()
+            }
         }
         #if DEBUG
         .fullScreenCover(isPresented: $store.showsDesignGallery) {

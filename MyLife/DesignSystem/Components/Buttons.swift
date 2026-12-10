@@ -117,6 +117,8 @@ struct HUDButton: View {
     let title: LocalizedStringKey
     var top: Color = Palette.coral
     var bottom: Color = Palette.coralDeep
+    /// A red dot: something is waiting behind the button.
+    var badge = false
     let action: () -> Void
 
     var body: some View {
@@ -137,6 +139,17 @@ struct HUDButton: View {
                 .frame(width: 58, height: 58)
                 .overlay(Circle().strokeBorder(.white.opacity(0.85), lineWidth: 3))
                 .cozyShadow(.small)
+                .overlay(alignment: .topTrailing) {
+                    if badge {
+                        Circle()
+                            .fill(Palette.coralDeep)
+                            .frame(width: 18, height: 18)
+                            .overlay(Circle().strokeBorder(.white, lineWidth: 3))
+                            .offset(x: 2, y: -2)
+                            .transition(.scale)
+                            .accessibilityLabel(Text("Ny belønning"))
+                    }
+                }
 
                 Text(title)
                     .font(.mlCaption)

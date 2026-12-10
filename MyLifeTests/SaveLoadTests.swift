@@ -30,6 +30,10 @@ struct SaveLoadTests {
         state.ownedCarPaints = [.red, .green]
         state.carPaint = .green
         state.friends = [.sofie: FriendProgress(hearts: 4, lastChoreDay: 9_000, lastGiftDay: nil)]
+        state.dailyTasks = DailyTasks(day: 9_000, tasks: [DailyTask(kind: .cook, target: 2, progress: 1, claimed: false),
+                                                          DailyTask(kind: .drive, target: 1, progress: 1, claimed: true)])
+        state.achievementSteps = [.renovateRooms: 1]
+        state.dishesCooked = 12
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -86,6 +90,17 @@ struct SaveLoadTests {
         #expect(state.carPaint == .red)
         #expect(state.ownedCarPaints == [.red])
         #expect(state.friends.isEmpty)
+        #expect(state.dailyTasks == nil)
+        #expect(state.achievementSteps.isEmpty)
+        #expect(state.dishesCooked == 0)
+    }
+
+    @Test func unreadableTasksAreDrawnAgainAndUnknownGoalsSkipped() throws {
+        let json = Data(#"{"dailyTasks": {"day": 3, "tasks": [{"kind": "flyToTheMoon", "target": 1}]}, "achievementSteps": {"pets": 2, "ghosts": 1}, "dishesCooked": -4}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.dailyTasks == nil)
+        #expect(state.achievementSteps == [.pets: 2])
+        #expect(state.dishesCooked == 0)
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {

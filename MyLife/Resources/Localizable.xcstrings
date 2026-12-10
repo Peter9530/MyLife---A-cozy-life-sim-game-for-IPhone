@@ -193,18 +193,6 @@
         }
       }
     },
-    "%@ åbner snart" : {
-      "comment" : "Toast for features not built yet",
-      "extractionState" : "manual",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ åbner snart"
-          }
-        }
-      }
-    },
     "%@ åbner, når %@ når niveau %lld" : {
       "comment" : "Toast: place opens when a job reaches a level (place, job, level)",
       "extractionState" : "manual",
@@ -297,6 +285,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld vagter til næste niveau"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "comment" : "Progress (value, target)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld"
           }
         }
       }
@@ -529,6 +529,30 @@
         }
       }
     },
+    "Bliv bedste ven med %lld gæster" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bliv bedste ven med %lld gæster"
+          }
+        }
+      }
+    },
+    "Bliv bedste ven med %lld venner" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bliv bedste ven med %lld venner"
+          }
+        }
+      }
+    },
     "Blå" : {
       "comment" : "Car paint",
       "extractionState" : "manual",
@@ -633,6 +657,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Citron"
+          }
+        }
+      }
+    },
+    "Dagens kiste" : {
+      "comment" : "Daily chest title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagens kiste"
+          }
+        }
+      }
+    },
+    "Dagens kiste er åbnet!" : {
+      "comment" : "Toast: daily chest opened",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagens kiste er åbnet!"
           }
         }
       }
@@ -781,6 +829,18 @@
         }
       }
     },
+    "Ej %lld billakker" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ej %lld billakker"
+          }
+        }
+      }
+    },
     "Elias" : {
       "comment" : "Friend name",
       "extractionState" : "manual",
@@ -889,6 +949,18 @@
         }
       }
     },
+    "Få %lld kæledyr" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Få %lld kæledyr"
+          }
+        }
+      }
+    },
     "Færdig" : {
       "comment" : "Button: done with this customer",
       "extractionState" : "manual",
@@ -933,6 +1005,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giv bilen en ny farve."
+          }
+        }
+      }
+    },
+    "Giv en ven en gave" : {
+      "comment" : "Daily task",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giv en ven en gave"
           }
         }
       }
@@ -1029,6 +1113,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gården kan købes"
+          }
+        }
+      }
+    },
+    "Gør %lld ting rent" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gør %lld ting rent"
           }
         }
       }
@@ -1189,6 +1285,42 @@
         }
       }
     },
+    "Hent" : {
+      "comment" : "Button: claim a reward",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent"
+          }
+        }
+      }
+    },
+    "Hent alle opgaver (%lld/%lld)" : {
+      "comment" : "Daily chest progress (claimed, total)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent alle opgaver (%lld/%lld)"
+          }
+        }
+      }
+    },
+    "Hent din belønning under Opgaver" : {
+      "comment" : "Next goal: a task reward is waiting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent din belønning under Opgaver"
+          }
+        }
+      }
+    },
     "Hent løn" : {
       "comment" : "Button: collect pay",
       "extractionState" : "manual",
@@ -1197,6 +1329,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hent løn"
+          }
+        }
+      }
+    },
+    "Hentet" : {
+      "comment" : "Accessibility: reward claimed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hentet"
           }
         }
       }
@@ -1245,6 +1389,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hjerte"
+          }
+        }
+      }
+    },
+    "Hjælp en ven med at rydde op" : {
+      "comment" : "Daily task / friend chore",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjælp en ven med at rydde op"
           }
         }
       }
@@ -1357,6 +1513,18 @@
         }
       }
     },
+    "I dag" : {
+      "comment" : "Tasks tab: today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dag"
+          }
+        }
+      }
+    },
     "Ida" : {
       "comment" : "Guest name",
       "extractionState" : "manual",
@@ -1389,6 +1557,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingen ingredienser"
+          }
+        }
+      }
+    },
+    "Ingen opgaver i dag. Kom igen i morgen!" : {
+      "comment" : "Tasks: nothing today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen opgaver i dag. Kom igen i morgen!"
           }
         }
       }
@@ -1485,6 +1665,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kinder"
+          }
+        }
+      }
+    },
+    "Klap dine kæledyr %lld gange" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klap dine kæledyr %lld gange"
+          }
+        }
+      }
+    },
+    "Klaret!" : {
+      "comment" : "Goal finished",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klaret!"
           }
         }
       }
@@ -1729,6 +1933,18 @@
         }
       }
     },
+    "Kør en tur i byen" : {
+      "comment" : "Daily task",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør en tur i byen"
+          }
+        }
+      }
+    },
     "Kør til Venner og besøg en ven" : {
       "comment" : "Next goal: first friend visit",
       "extractionState" : "manual",
@@ -1785,6 +2001,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lav"
+          }
+        }
+      }
+    },
+    "Lav %lld retter" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav %lld retter"
+          }
+        }
+      }
+    },
+    "Lav %lld retter i alt" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav %lld retter i alt"
+          }
+        }
+      }
+    },
+    "Lav en ret med 3 stjerner" : {
+      "comment" : "Daily task",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav en ret med 3 stjerner"
           }
         }
       }
@@ -2053,6 +2305,18 @@
         }
       }
     },
+    "Mål" : {
+      "comment" : "Tasks tab: long-term goals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mål"
+          }
+        }
+      }
+    },
     "Mælk" : {
       "comment" : "Ingredient",
       "extractionState" : "manual",
@@ -2149,6 +2413,18 @@
         }
       }
     },
+    "Ny belønning" : {
+      "comment" : "Accessibility: badge on a HUD button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny belønning"
+          }
+        }
+      }
+    },
     "Ny gæst" : {
       "comment" : "Friendship level 0",
       "extractionState" : "manual",
@@ -2169,6 +2445,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ny ven"
+          }
+        }
+      }
+    },
+    "Nye opgaver hver dag" : {
+      "comment" : "Tasks footer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye opgaver hver dag"
           }
         }
       }
@@ -2425,6 +2713,18 @@
         }
       }
     },
+    "Pynt huset med %lld ting" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pynt huset med %lld ting"
+          }
+        }
+      }
+    },
     "Reparér" : {
       "comment" : "Repair button",
       "extractionState" : "manual",
@@ -2445,6 +2745,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reparér %@"
+          }
+        }
+      }
+    },
+    "Reparér en ting i huset" : {
+      "comment" : "Daily task",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reparér en ting i huset"
           }
         }
       }
@@ -2601,6 +2913,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servér for %@"
+          }
+        }
+      }
+    },
+    "Servér for %lld gæster" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servér for %lld gæster"
+          }
+        }
+      }
+    },
+    "Servér for gæster %lld gange" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servér for gæster %lld gange"
           }
         }
       }
@@ -2857,6 +3193,18 @@
         }
       }
     },
+    "Sæt %lld rum i stand" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sæt %lld rum i stand"
+          }
+        }
+      }
+    },
     "Sæt dine andre rum i stand, før du åbner %@" : {
       "comment" : "Toast: finish the open rooms before opening the next",
       "extractionState" : "manual",
@@ -2865,6 +3213,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sæt dine andre rum i stand, før du åbner %@"
+          }
+        }
+      }
+    },
+    "Tag %lld vagter" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag %lld vagter"
+          }
+        }
+      }
+    },
+    "Tag en vagt på arbejde" : {
+      "comment" : "Daily task",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag en vagt på arbejde"
           }
         }
       }
@@ -3537,6 +3909,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Åbner på niveau %lld"
+          }
+        }
+      }
+    },
+    "Åbnet. Ny kiste i morgen!" : {
+      "comment" : "Daily chest opened",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbnet. Ny kiste i morgen!"
           }
         }
       }

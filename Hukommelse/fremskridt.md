@@ -2,6 +2,18 @@
 
 ## Nuværende milepæl: 9 — Opgavesystem + balancering
 
+## Milepæl 9 — Opgavesystem + balancering
+
+### Status (2026-12-10)
+**I gang.** Kode skubbet til branch `milestone-9`; venter på CI.
+
+### Færdigt
+- "Opgaver" i HUD'en (med rød prik) åbner opgavelisten: fanerne "I dag" (3 daglige opgaver + dagens kiste) og "Mål" (9 langsigtede mål i 3 trin)
+- Opgaverne trækkes blandt det, spilleren kan lige nu, og tælles, hvor tingen sker; belønninger hentes med "Hent" og flyver til HUD'en
+- Balancering: Python-simulation → ny XP-kurve, højere jobløn, billigere gård/zoo; `BalanceTests` spiller op til niveau 25 med de rigtige regler
+- "Næste mål": "Hent din belønning under Opgaver"
+- Tests: `TaskTests`, `BalanceTests`, gem/indlæs af `dailyTasks`, `achievementSteps`, `dishesCooked`; husets gennemspilning giver nu XP udefra til de sidste rum
+
 ## Milepæl 8 — Besøg hos (simulerede) venner
 
 ### Status (2026-12-10)

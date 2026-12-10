@@ -38,3 +38,5 @@
 
 ## 2026-12-10 — Milepæl 8
 - **En fejlet `#expect` med en `for`-løkke viser ikke, hvilken værdi der fejlede, i CI-loggen** (kun "Test case … failed"). Giv `#expect` en besked med værdien (`#expect(x, "\(friend) …")`) — eller gennemgå data i hånden. Her fangede testen, at Noras gave (fuglehus) hører til haven, mens hendes hjem viste stuen.
+- **Balance-simulation i Python først:** Windows-maskinen kan ikke køre Swift, men en lille Python-kopi af reglerne (`scratchpad/sim/`) gav tal at tune efter på sekunder. Swift-testen (`BalanceTests`) bruger så de rigtige regler med brede grænser, og skriver tallene i CI-loggen (`print("Balance: …")`).
+- **`persist()` fylder gæstekøen.** Alt, der gemmer midt i et flow (fx opgavetælling), kan invitere gæster før tid. Tæl efter `fillGuestQueue(excluding:)`.

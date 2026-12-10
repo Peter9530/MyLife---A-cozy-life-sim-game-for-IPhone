@@ -66,6 +66,8 @@ struct PopupHost: View {
             FriendsListPopup()
         case .friendLevel(let friend, let level):
             FriendLevelPopup(friend: friend, level: level)
+        case .tasks:
+            TasksPopup()
         }
     }
 }
