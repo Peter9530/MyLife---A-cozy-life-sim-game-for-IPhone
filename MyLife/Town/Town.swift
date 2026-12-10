@@ -62,7 +62,7 @@ enum PlaceStatus: Equatable, Sendable {
     case open
     case needsLevel(Int)
     case needsJob(JobID, level: Int)
-    /// A later part of the game (friends, farm, zoo).
+    /// A part of the game that isn't built yet.
     case comingLater
 }
 
@@ -83,7 +83,8 @@ extension GameState {
         case .farm:
             // At the level it opens: the first visit offers to buy it.
             return farm == nil && level < GameBalance.farmUnlockLevel ? .needsLevel(GameBalance.farmUnlockLevel) : .open
-        case .zoo: return .comingLater
+        case .zoo:
+            return zoo == nil && level < GameBalance.zooUnlockLevel ? .needsLevel(GameBalance.zooUnlockLevel) : .open
         }
     }
 }

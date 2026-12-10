@@ -38,6 +38,10 @@ struct SaveLoadTests {
                                         FieldPlot(), FieldPlot(), FieldPlot()],
                                animals: [.hens: AnimalPen(fedAt: Date(timeIntervalSinceReferenceDate: 1_600)), .cow: AnimalPen()],
                                harvests: 7)
+        state.zoo = ZooState(enclosures: [.penguins: Enclosure(collectedAt: Date(timeIntervalSinceReferenceDate: 1_700),
+                                                               fedAt: Date(timeIntervalSinceReferenceDate: 1_800)),
+                                          .lions: Enclosure(collectedAt: Date(timeIntervalSinceReferenceDate: 1_900))],
+                             ticketCoins: 345)
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -98,6 +102,19 @@ struct SaveLoadTests {
         #expect(state.achievementSteps.isEmpty)
         #expect(state.dishesCooked == 0)
         #expect(state.farm == nil)
+        #expect(state.zoo == nil)
+    }
+
+    @Test func aDamagedZooIsRepairedNotLost() throws {
+        let json = Data(#"{"zoo": {"enclosures": {"unicorns": {}, "lions": {"fedAt": 30}, "zebras": {"collectedAt": 40, "fedAt": "soon"}}, "ticketCoins": -5}}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        let zoo = try #require(state.zoo)
+        #expect(zoo.enclosures.count == 3)
+        #expect(zoo.enclosures[.lions] == Enclosure(collectedAt: .distantPast, fedAt: Date(timeIntervalSinceReferenceDate: 30)))
+        #expect(zoo.enclosures[.zebras] == Enclosure(collectedAt: Date(timeIntervalSinceReferenceDate: 40)))
+        // The penguins came with the zoo, so they're never lost.
+        #expect(zoo.enclosures[.penguins] == Enclosure(collectedAt: .distantPast))
+        #expect(zoo.ticketCoins == 0)
     }
 
     @Test func aDamagedFarmIsRepairedNotLost() throws {

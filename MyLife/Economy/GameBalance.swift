@@ -458,6 +458,7 @@ enum GameBalance {
         case .petPets: 5
         case .cook, .serveGuest: 2
         case .harvest: 3
+        case .feedZooAnimals: 2
         case .repair, .drive, .perfectDish, .workShift, .helpFriend, .giveGift: 1
         }
     }
@@ -488,6 +489,7 @@ enum GameBalance {
         case .pets: [2, 3, 4]
         case .carPaints: [2, 4, 7]
         case .harvests: [10, 100, 400]
+        case .zooAnimals: [2, 4, 6]
         }
     }
 
@@ -551,6 +553,43 @@ enum GameBalance {
     static func sellPrice(of ingredient: IngredientID) -> Int {
         price(of: ingredient)
     }
+
+    // MARK: - Zoo
+
+    struct ZooAnimalEconomy: Sendable {
+        /// The level it comes to the zoo at.
+        let level: Int
+        let price: Int
+        /// Ticket coins an hour while it's happy (half while it's hungry).
+        let coinsPerHour: Int
+        let feedCost: Int
+        /// XP for each feeding.
+        let xp: Int
+    }
+
+    /// A modest, steady income: a full zoo fed three times a day gives about 4.000 coins a day,
+    /// and each animal pays for itself in about one to two weeks. The animals are mostly a collection to complete.
+    static func zooAnimal(_ animal: ZooAnimalID) -> ZooAnimalEconomy {
+        switch animal {
+        case .penguins: ZooAnimalEconomy(level: 40, price: 0, coinsPerHour: 20, feedCost: 10, xp: 20)
+        case .monkeys: ZooAnimalEconomy(level: 41, price: 2_500, coinsPerHour: 30, feedCost: 15, xp: 25)
+        case .zebras: ZooAnimalEconomy(level: 43, price: 4_000, coinsPerHour: 35, feedCost: 20, xp: 30)
+        case .giraffes: ZooAnimalEconomy(level: 45, price: 6_000, coinsPerHour: 40, feedCost: 25, xp: 35)
+        case .lions: ZooAnimalEconomy(level: 48, price: 8_000, coinsPerHour: 45, feedCost: 30, xp: 40)
+        case .elephants: ZooAnimalEconomy(level: 50, price: 12_000, coinsPerHour: 50, feedCost: 35, xp: 50)
+        }
+    }
+
+    static let zooStartAnimals: [ZooAnimalID] = [.penguins]
+    /// How long an animal stays happy after a feeding.
+    static let zooHappyTime: TimeInterval = 6 * 60 * 60
+    /// A hungry animal still draws this share of its visitors.
+    static let zooHungryShare = 0.5
+    /// The cash box holds at most this many hours of tickets: come back at least that often.
+    static let zooCashCap: TimeInterval = 8 * 60 * 60
+
+    /// XP for buying the zoo.
+    static let zooPurchaseReward = Reward(xp: 400)
 
     // MARK: - Expansions (long-term goals)
 

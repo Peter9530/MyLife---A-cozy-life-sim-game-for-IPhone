@@ -4,7 +4,7 @@ import Foundation
 
 /// The things a daily task can ask for. The store reports each one as it happens.
 enum DailyTaskKind: String, Codable, CaseIterable, Sendable, Identifiable {
-    case clean, repair, drive, petPets, cook, perfectDish, serveGuest, workShift, helpFriend, giveGift, harvest
+    case clean, repair, drive, petPets, cook, perfectDish, serveGuest, workShift, helpFriend, giveGift, harvest, feedZooAnimals
 
     var id: String { rawValue }
 
@@ -21,6 +21,7 @@ enum DailyTaskKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .helpFriend: "sparkles"
         case .giveGift: "gift.fill"
         case .harvest: "leaf.fill"
+        case .feedZooAnimals: "pawprint.circle.fill"
         }
     }
 
@@ -37,6 +38,7 @@ enum DailyTaskKind: String, Codable, CaseIterable, Sendable, Identifiable {
         case .helpFriend: "Hjælp en ven med at rydde op"
         case .giveGift: "Giv en ven en gave"
         case .harvest: "Høst \(target) gange på gården"
+        case .feedZooAnimals: "Fodr \(target) dyr i zoo"
         }
     }
 }
@@ -65,7 +67,7 @@ struct DailyTasks: Codable, Equatable, Sendable {
 /// Goals that build up over the whole game, each in a few steps (`GameBalance.achievementSteps`).
 /// Progress is read from the save itself, so older saves count what they've already done.
 enum Achievement: String, Codable, CaseIterable, Sendable, Identifiable, CodingKeyRepresentable {
-    case renovateRooms, cookDishes, serveGuests, bestGuestFriends, workShifts, bestFriends, decorate, pets, carPaints, harvests
+    case renovateRooms, cookDishes, serveGuests, bestGuestFriends, workShifts, bestFriends, decorate, pets, carPaints, harvests, zooAnimals
 
     var id: String { rawValue }
 
@@ -81,6 +83,7 @@ enum Achievement: String, Codable, CaseIterable, Sendable, Identifiable, CodingK
         case .pets: "pawprint.fill"
         case .carPaints: "car.fill"
         case .harvests: "leaf.fill"
+        case .zooAnimals: "pawprint.circle.fill"
         }
     }
 
@@ -96,6 +99,7 @@ enum Achievement: String, Codable, CaseIterable, Sendable, Identifiable, CodingK
         case .pets: "Få \(target) kæledyr"
         case .carPaints: "Ej \(target) billakker"
         case .harvests: "Høst \(target) gange"
+        case .zooAnimals: "Hav \(target) dyr i zoo"
         }
     }
 }
@@ -117,6 +121,7 @@ extension GameState {
             case .workShift: JobID.allCases.contains { jobStatus($0) == .available }
             case .helpFriend, .giveGift: FriendID.allCases.contains { friendStatus($0) == .available }
             case .harvest: farm != nil
+            case .feedZooAnimals: zoo != nil
             }
         }
     }
@@ -202,6 +207,7 @@ extension GameState {
         case .pets: pets.count
         case .carPaints: ownedCarPaints.count
         case .harvests: farm?.harvests ?? 0
+        case .zooAnimals: zoo?.enclosures.count ?? 0
         }
     }
 

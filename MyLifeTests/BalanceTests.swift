@@ -15,7 +15,7 @@ struct BalanceTests {
         let level25 = sim.hoursAt[25] ?? 99
         let houseDone = sim.houseDoneHours ?? 99
         let coinsAt25 = sim.coinsAtLevel[25] ?? 0
-        print("Balance: level 5 after \(level5) h, house done after \(houseDone) h, level 15 after \(level15) h, "
+        reportBalance("Balance: level 5 after \(level5) h, house done after \(houseDone) h, level 15 after \(level15) h, "
               + "level 25 after \(level25) h on day \(sim.dayAtLevel[25] ?? 0) with \(coinsAt25) coins")
 
         #expect(!sim.gotStuck)
@@ -37,7 +37,7 @@ struct BalanceTests {
 
         let level40 = sim.hoursAt[40] ?? 99
         let coinsAt40 = sim.coinsAtLevel[40] ?? 0
-        print("Balance: farm bought at level \(sim.farmBoughtAtLevel ?? 0), \(sim.state.farm?.fields.count ?? 0) fields, "
+        reportBalance("Balance: farm bought at level \(sim.farmBoughtAtLevel ?? 0), \(sim.state.farm?.fields.count ?? 0) fields, "
               + "level 40 after \(level40) h on day \(sim.dayAtLevel[40] ?? 0) with \(coinsAt40) coins")
 
         #expect(!sim.gotStuck)
@@ -47,6 +47,53 @@ struct BalanceTests {
         // Growing the farm is part of the road to the zoo.
         #expect((sim.state.farm?.fields.count ?? 0) > GameBalance.farmStartFields)
         #expect(coinsAt40 >= GameBalance.zooPrice / 4)
+    }
+
+    @Test func theZooIsBoughtSoonAfterItOpens() {
+        let sim = BalanceSimulation()
+        sim.play(untilLevel: 46, maxDays: 400)
+
+        let boughtAt = sim.zooBoughtAtLevel ?? 99
+        let animals = sim.state.zoo?.enclosures.count ?? 0
+        let atForty = "level 40 on day \(sim.dayAtLevel[40] ?? 0) with \(sim.coinsAtLevel[40] ?? 0) coins"
+        let bought = "zoo bought at level \(boughtAt) on day \(sim.zooBoughtOnDay ?? 0)"
+        let tickets = sim.state.zoo?.ticketCoins ?? 0
+        let after = "\(animals) animals and \(tickets) ticket coins by level \(sim.state.level) on day \(sim.day)"
+        reportBalance("Balance: \(atForty), \(bought), \(after) (\(sim.hoursAt[46] ?? 99) h)")
+
+        #expect(!sim.gotStuck)
+        #expect(boughtAt >= GameBalance.zooUnlockLevel && boughtAt <= GameBalance.zooUnlockLevel + 4)
+        // Animals are bought along the way, as their levels come.
+        #expect(animals >= 3)
+    }
+
+    @Test func aDayAtTheZooIsAModestBonus() {
+        // Three visits a day (0, 6 and 12 o'clock): fed each time, cash box emptied each time.
+        // Happy hours a day: 6 + 6 + 2 (the night shift is capped at 8 hours, the last 6 of them hungry at half).
+        let happyHours = 6.0 + 6.0 + 2.0 + GameBalance.zooHungryShare * 6.0
+        var zooDay = 0.0
+        for animal in ZooAnimalID.allCases {
+            let economy = GameBalance.zooAnimal(animal)
+            let profit = Double(economy.coinsPerHour) * happyHours - Double(3 * economy.feedCost)
+            #expect(profit > 0, "\(animal)")
+            if economy.price > 0 {
+                // Each animal pays for itself in days to weeks: worth buying, but no money machine.
+                let days = Double(economy.price) / profit
+                #expect(days >= 3 && days <= 21, "\(animal): \(days) days")
+            }
+            zooDay += profit
+        }
+        var farmDay = 0
+        let apples = GameBalance.crop(.apple)
+        farmDay += GameBalance.farmMaxFields * 3 * (apples.yield * GameBalance.sellPrice(of: .apple) - apples.seedCost)
+        for animal in FarmAnimal.allCases {
+            let economy = GameBalance.animal(animal)
+            farmDay += 3 * (economy.yield * GameBalance.sellPrice(of: animal.product) - economy.feedCost)
+        }
+        // About what a full farm gives.
+        #expect(zooDay > Double(farmDay) / 2 && zooDay < Double(farmDay) * 2, "zoo \(zooDay), farm \(farmDay)")
+        // The zoo itself is a goal, not an investment: it takes months to earn back.
+        #expect(Double(GameBalance.zooPrice) / zooDay > 20)
     }
 
     @Test func aDayOnTheFarmIsABonusNextToPlaying() {
@@ -121,6 +168,8 @@ final class BalanceSimulation {
     private(set) var coinsAtLevel: [Int: Int] = [:]
     private(set) var dayAtLevel: [Int: Int] = [:]
     private(set) var farmBoughtAtLevel: Int?
+    private(set) var zooBoughtAtLevel: Int?
+    private(set) var zooBoughtOnDay: Int?
     private let clockStart = Date(timeIntervalSinceReferenceDate: 800_000_000)
     private(set) var gotStuck = false
     private var dishes = 0
@@ -148,7 +197,9 @@ final class BalanceSimulation {
         state.refreshDailyTasks(today: day, using: &generator)
         // Three looks at the farm a day, six hours apart.
         for hour in [0.0, 6.0, 12.0] {
-            farmCheckIn(at: clockStart.addingTimeInterval(Double(day) * 86_400 + hour * 3_600))
+            let date = clockStart.addingTimeInterval(Double(day) * 86_400 + hour * 3_600)
+            farmCheckIn(at: date)
+            zooCheckIn(at: date)
         }
         visitFriends()
         if !state.pets.isEmpty {
@@ -315,6 +366,29 @@ final class BalanceSimulation {
         seconds += 20
     }
 
+    /// Buys the zoo when coins allow, empties the cash box, buys the animals as their levels come
+    /// (keeping a small reserve) and feeds every hungry one.
+    private func zooCheckIn(at date: Date) {
+        if state.zoo == nil, case .available(let cost) = state.zooStatus, state.coins >= cost,
+           let reward = state.buyZoo(now: date) {
+            earn(reward)
+            zooBoughtAtLevel = state.level
+            zooBoughtOnDay = day
+        }
+        guard state.zoo != nil else { return }
+        if let reward = state.collectZooCash(now: date) { earn(reward) }
+        for animal in ZooAnimalID.allCases {
+            if case .forSale(let price) = state.zooAnimalStage(animal, now: date), state.coins >= price + 2_000 {
+                _ = state.buyZooAnimal(animal, now: date)
+            }
+            if let reward = state.feedZooAnimal(animal, now: date) {
+                earn(reward)
+                state.recordTask(.feedZooAnimals, today: day)
+            }
+        }
+        seconds += 15
+    }
+
     private func collectTasks() {
         for task in state.todaysTasks(today: day) where task.isDone {
             if let reward = state.claimDailyTask(task.kind, today: day) { earn(reward) }
@@ -340,4 +414,13 @@ final class BalanceSimulation {
             dayAtLevel[mark] = day
         }
     }
+}
+
+/// Shows a line of the simulation's numbers. `print` from the test host never reaches the CI log,
+/// so the line is also written next to the project (the simulator can write there), and CI prints those files.
+func reportBalance(_ line: String) {
+    print(line)
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let file = folder.appendingPathComponent("balance-report-\(UUID().uuidString).txt")
+    try? Data((line + "\n").utf8).write(to: file)
 }

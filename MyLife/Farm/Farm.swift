@@ -150,7 +150,8 @@ struct FarmState: Codable, Equatable, Sendable {
     }
 }
 
-enum FarmStatus: Equatable, Sendable {
+/// Whether the farm or the zoo can be bought.
+enum ExpansionStatus: Equatable, Sendable {
     case needsLevel(Int)
     case available(cost: Int)
     case owned
@@ -178,7 +179,7 @@ struct FarmHarvest: Equatable, Sendable {
 
 extension GameState {
 
-    var farmStatus: FarmStatus {
+    var farmStatus: ExpansionStatus {
         if farm != nil { return .owned }
         if level < GameBalance.farmUnlockLevel { return .needsLevel(GameBalance.farmUnlockLevel) }
         return .available(cost: GameBalance.farmPrice)

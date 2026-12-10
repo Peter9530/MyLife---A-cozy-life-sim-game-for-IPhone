@@ -64,10 +64,11 @@ struct TownTests {
         #expect(beginner.placeStatus(.makeupStudio) == .needsLevel(GameBalance.jobUnlockLevel(.makeup)))
         #expect(beginner.placeStatus(.friends) == .needsLevel(GameBalance.friendsUnlockLevel))
         #expect(beginner.placeStatus(.farm) == .needsLevel(GameBalance.farmUnlockLevel))
-        #expect(beginner.placeStatus(.zoo) == .comingLater)
+        #expect(beginner.placeStatus(.zoo) == .needsLevel(GameBalance.zooUnlockLevel))
         #expect(state(level: GameBalance.friendsUnlockLevel).placeStatus(.friends) == .open)
         // The farm opens at its level even before it's bought (the visit offers to buy it).
         #expect(state(level: GameBalance.farmUnlockLevel, coins: 0).placeStatus(.farm) == .open)
+        #expect(state(level: GameBalance.zooUnlockLevel, coins: 0).placeStatus(.zoo) == .open)
 
         var worker = state(level: 2)
         #expect(worker.placeStatus(.nailSalon) == .open)

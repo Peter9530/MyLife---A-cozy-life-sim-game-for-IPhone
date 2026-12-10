@@ -25,6 +25,7 @@ enum PopupKind: Equatable, Identifiable {
     case friendLevel(FriendID, level: Int)
     case tasks
     case buyFarm
+    case buyZoo
 
     var id: String {
         switch self {
@@ -50,13 +51,14 @@ enum PopupKind: Equatable, Identifiable {
         case .friendLevel(let friend, let level): "friendLevel-\(friend.rawValue)-\(level)"
         case .tasks: "tasks"
         case .buyFarm: "buyFarm"
+        case .buyZoo: "buyZoo"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
         case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage, .friendsList,
-             .tasks, .buyFarm: true
+             .tasks, .buyFarm, .buyZoo: true
         case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked,
              .friendLevel: false
         }
@@ -104,6 +106,8 @@ final class GameStore {
     private(set) var visitingFriend: FriendID?
     /// The farm is on screen.
     private(set) var showsFarm = false
+    /// The zoo is on screen.
+    private(set) var showsZoo = false
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
     /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
@@ -207,6 +211,9 @@ final class GameStore {
         // Not during the first rooms: the tutorial steps come first.
         if state.farm == nil, case .available(let cost) = state.farmStatus, state.coins >= cost {
             return NextGoal(icon: "leaf.fill", text: String(localized: "Kør til gården og køb den"))
+        }
+        if state.zoo == nil, case .available(let cost) = state.zooStatus, state.coins >= cost {
+            return NextGoal(icon: "pawprint.fill", text: String(localized: "Kør til zoo og køb den"))
         }
         if hasClaimableTasks && GameBalance.startingRooms.allSatisfy({ state.isRenovated($0) }) {
             return NextGoal(icon: "checklist", text: String(localized: "Hent din belønning under Opgaver"))
@@ -370,7 +377,12 @@ final class GameStore {
                 showsFarm = true
             }
         case .zoo:
-            explainLockedPlace(place)
+            feedback.haptic(.selection)
+            if state.zoo == nil {
+                present(.buyZoo)
+            } else {
+                showsZoo = true
+            }
         }
     }
 
@@ -589,6 +601,70 @@ final class GameStore {
         let name = String(localized: harvest.ingredient.displayName)
         showToast(String(localized: "\(harvest.ingredient.emoji) +\(harvest.amount) \(name)"), icon: "basket.fill")
         grant(harvest.reward, from: origin)
+    }
+
+    // MARK: - Zoo
+
+    func buyZoo(from origin: CGPoint?) {
+        let price = GameBalance.zooPrice
+        guard let reward = state.buyZoo(now: now()) else {
+            if case .available = state.zooStatus { notEnoughCoins() }
+            return
+        }
+        if popup == .buyZoo { dismissPopup() }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        showToast(String(localized: "Zoo'en er din!"), icon: "pawprint.fill")
+        grant(reward, from: origin)
+        showsZoo = true
+    }
+
+    func closeZoo() {
+        guard showsZoo else { return }
+        feedback.haptic(.selection)
+        showsZoo = false
+    }
+
+    /// Takes the visitors' ticket money from the cash box.
+    func collectZooCash(from origin: CGPoint?) {
+        guard let reward = state.collectZooCash(now: now()) else { return }
+        feedback.play(.coin)
+        feedback.haptic(.medium)
+        grant(reward, from: origin)
+    }
+
+    func feedZooAnimal(_ animal: ZooAnimalID, from origin: CGPoint?) {
+        let cost = GameBalance.zooAnimal(animal).feedCost
+        guard let reward = state.feedZooAnimal(animal, now: now()) else {
+            if state.zooAnimalStage(animal, now: now()) == .hungry { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - cost)
+        track(.feedZooAnimals)
+        feedback.play(.pet)
+        feedback.haptic(.light)
+        grant(reward, from: origin)
+    }
+
+    /// A tap on a zoo animal: it hops (in the view) and makes a happy sound.
+    func greetZooAnimal() {
+        feedback.play(.pet)
+        feedback.haptic(.light)
+    }
+
+    func buyZooAnimal(_ animal: ZooAnimalID) {
+        let price = GameBalance.zooAnimal(animal).price
+        guard state.buyZooAnimal(animal, now: now()) else {
+            if case .forSale = state.zooAnimalStage(animal, now: now()), state.zoo != nil { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        let name = String(localized: animal.displayName)
+        showToast(String(localized: "\(name) er flyttet ind i zoo!"), icon: "heart.fill")
+        persist()
     }
 
     // MARK: - Tasks
@@ -1081,6 +1157,7 @@ final class GameStore {
         showsTown = false
         visitingFriend = nil
         showsFarm = false
+        showsZoo = false
         flights.removeAll()
         scrubs.removeAll()
         popupQueue.removeAll()
@@ -1164,7 +1241,7 @@ final class GameStore {
             feedback.play(.pet)
             feedback.haptic(.success)
         case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace,
-             .garage, .friendsList, .tasks, .buyFarm:
+             .garage, .friendsList, .tasks, .buyFarm, .buyZoo:
             break
         }
     }
