@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Layers, back to front: house scene, HUD, toasts, flying rewards, popups.
+/// Layers, back to front: house scene, HUD, flying rewards, popups, toasts.
 struct RootView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -15,12 +15,13 @@ struct RootView: View {
 
             HUDView()
 
-            toastLayer
-
             RewardFlightLayer()
                 .ignoresSafeArea()
 
             PopupHost()
+
+            // Above popups, so "not enough coins" is visible while shopping.
+            toastLayer
         }
         .onAppear {
             AudioManager.shared.playMusic(.home)

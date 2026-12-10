@@ -18,6 +18,9 @@ struct GameState: Codable, Equatable, Sendable {
     var completedRooms: Set<RoomID>
     /// The pets living in the house, in the order they moved in.
     var pets: [PetKind]
+    /// Ingredients in the pantry (missing key = none).
+    var ingredients: [IngredientID: Int]
+    var ownedDecor: Set<DecorID>
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -36,6 +39,8 @@ extension GameState {
             repairedObjects: [],
             completedRooms: [],
             pets: [],
+            ingredients: [:],
+            ownedDecor: [],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -68,6 +73,16 @@ extension GameState {
         } else {
             pets = fresh.pets
         }
+        if let rawIngredients = try container.decodeIfPresent([String: Int].self, forKey: .ingredients) {
+            var pantry: [IngredientID: Int] = [:]
+            for (key, amount) in rawIngredients {
+                if let ingredient = IngredientID(rawValue: key), amount > 0 { pantry[ingredient] = amount }
+            }
+            ingredients = pantry
+        } else {
+            ingredients = fresh.ingredients
+        }
+        ownedDecor = try Self.decodeSet(container, .ownedDecor) ?? fresh.ownedDecor
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt
@@ -87,6 +102,7 @@ extension GameState {
 /// One-off story beats and tutorial steps the player has completed.
 enum GameFlag: String, Codable, Sendable {
     case welcomeGiftClaimed
+    case cookedFirstDish
 }
 
 struct GameSettings: Codable, Equatable, Sendable {

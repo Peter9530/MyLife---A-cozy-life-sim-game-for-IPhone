@@ -1,6 +1,27 @@
 # Fremskridt
 
-## Nuværende milepæl: 4 — Madlavning + butik
+## Nuværende milepæl: 5 — Gæster med ønsker
+
+## Milepæl 4 — Madlavning + butik
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48582254681): build + 82/82 tests bestået (24 nye) + unsigned Release-arkiv OK, ingen advarsler. Merget til `main`.
+Bemærk: ikke set i simulatoren endnu. Minispillets tempo (markørens fart, zonernes bredde), pyntens placering og de kodetegnede pynteting kan trænge til justering.
+
+### Færdigt
+- Køkkenet åbner, når komfuret er repareret: stegepande-boble på komfuret, tryk åbner 7 opskrifter (låses op med niveau, vises i level-up-popuppen)
+- Madlavnings-minispil: hak (tryk), rør og bag (stop markøren i midten) → 1–3 stjerner → salg for mønter + XP
+- Butik (HUD-knappen): ingredienser og 8 pynteting (1–2 pr. rum), som vises i huset med et glimt og giver XP
+- "Næste mål": "Lav mad på komfuret" indtil første ret er solgt
+- Gemmes: `ingredients`, `ownedDecor`, flaget `cookedFirstDish`
+- Kodetegnet pynt (`HouseArt+Decor.swift`); emoji som pladsholdere for ingredienser og retter
+- Tests: timing/stjerner, opskrifter, indkøb, pynt, GameStore-flows, gem/indlæs
+- `docs/ART_AND_AUDIO.md` opdateret med `decor_<id>` og planlagte ikon-navne
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-5` fra `main`.
+2. Afklar med Peter, hvordan gæster skal fungere (hvor de dukker op, hvad de ønsker sig — fx retter fra køkkenet — og hvad de betaler).
+3. Retter sælges i dag med det samme. Gæster kan give dem et ekstra formål (fx bonus for den ønskede ret).
 
 ## Milepæl 3 — Kæledyr
 
@@ -70,7 +91,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 1. [x] Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
 2. [x] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
 3. [x] Kæledyr
-4. [ ] Madlavning + butik
+4. [x] Madlavning + butik
 5. [ ] Gæster med ønsker
 6. [ ] Jobs: neglesalon, derefter makeup
 7. [ ] Kørsel + bykort

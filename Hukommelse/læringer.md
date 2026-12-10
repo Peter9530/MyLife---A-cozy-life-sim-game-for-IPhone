@@ -17,3 +17,8 @@
 - **`PaletteUI` (UIKit) og `Palette` (SwiftUI) har ikke de samme farver** — tjek, at farven findes i `PaletteUI`, før den bruges i SpriteKit-grafik (fx manglede `rose`).
 - **`PopupCard(title:)` tager en `LocalizedStringKey`.** Et navn, der allerede er oversat, sendes som `"\(name)"` (nøglen `%@`), så det ikke slås op igen.
 - **Dansk:** tekster med et indsat navn må ikke bøje tillægsord eller pronominer efter køn (den/det, ny/nyt). Brug bestemt form og neutrale vendinger.
+
+## 2026-12-10 — Milepæl 4
+- **Milepæl 4 kompilerede også i første CI-forsøg** (82 tests). Mønstre der virkede: `.task(id:)` til korte pauser i en SwiftUI-popup (annulleres automatisk, når popuppen lukker — undgå løse `Task { }`), `TimelineView(.animation(paused:))` til en bevægende markør, og `onGeometryChange` + `.global` til at finde knappens punkt, som belønninger flyver fra.
+- **Ordbøger med enum-nøgler i gemmefilen:** gør nøgletypen `CodingKeyRepresentable`, så den gemmes som et JSON-objekt, og dekod som `[String: Int]`, så ukendte navne fra nyere builds kan springes over.
+- **Python-scriptet til strengkataloget:** `json.dump(..., ensure_ascii=False, indent=2, separators=(",", " : "))` med sorterede nøgler giver præcis Xcodes format (diffen viser kun tilføjelser). Skriv scriptet til scratchpad og kør med `python -I`.

@@ -42,6 +42,14 @@ struct PopupHost: View {
             ChoosePetPopup()
         case .petArrived(let pet):
             PetArrivedPopup(pet: pet)
+        case .shop:
+            ShopPopup()
+        case .kitchen:
+            KitchenPopup()
+        case .cooking(let recipe):
+            CookingPopup(recipe: recipe)
+        case .dishReady(let recipe, let stars):
+            DishReadyPopup(recipe: recipe, stars: stars)
         }
     }
 }

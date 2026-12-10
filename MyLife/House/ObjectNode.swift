@@ -18,6 +18,8 @@ final class ObjectNode: SKNode {
     private var stage: ObjectStage?
     private var scrubs = 0
     private var isInteractive = false
+    /// The repaired stove offers cooking.
+    private var showsCookHint = false
 
     init(object: HouseObjectID, placement: ObjectPlacement) {
         self.object = object
@@ -113,6 +115,12 @@ final class ObjectNode: SKNode {
         updateBubble(animated: animate)
     }
 
+    func setCookHint(_ show: Bool, animated: Bool) {
+        guard show != showsCookHint else { return }
+        showsCookHint = show
+        updateBubble(animated: animated)
+    }
+
     /// Tap feedback; what the tap *does* is decided by the game logic.
     func tapped() {
         sprite.run(SceneEffects.squash(), withKey: "squash")
@@ -160,7 +168,8 @@ final class ObjectNode: SKNode {
         switch stage {
         case .dirty?: icon = isInteractive ? "bubbles.and.sparkles.fill" : nil
         case .clean?: icon = isInteractive ? "hammer.fill" : nil
-        case .repaired?, nil: icon = nil
+        case .repaired?: icon = isInteractive && showsCookHint ? "frying.pan.fill" : nil
+        case nil: icon = nil
         }
         guard icon != bubbleIcon else { return }
         bubbleIcon = icon
@@ -175,7 +184,12 @@ final class ObjectNode: SKNode {
         }
         guard let icon else { return }
 
-        let tint = stage == .dirty ? PaletteUI.skyDeep : PaletteUI.coral
+        let tint: UIColor
+        switch stage {
+        case .dirty?: tint = PaletteUI.skyDeep
+        case .repaired?: tint = PaletteUI.goldDeep
+        case .clean?, nil: tint = PaletteUI.coral
+        }
         let node = SKSpriteNode(texture: HouseArt.actionBubble(icon: icon, tint: tint), size: CGSize(width: 76, height: 84))
         let frame = spriteFrame
         node.position = placement.bubble ?? CGPoint(x: frame.midX, y: frame.midY + frame.height * 0.15)

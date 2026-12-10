@@ -25,6 +25,30 @@
         }
       }
     },
+    "%@ er klar!" : {
+      "comment" : "Dish finished (dish name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er klar!"
+          }
+        }
+      }
+    },
+    "%@ er sat op i %@" : {
+      "comment" : "Toast after buying a decoration (decoration, room in definite form)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er sat op i %@"
+          }
+        }
+      }
+    },
     "%@ låses op på niveau %lld" : {
       "comment" : "Toast when tapping a locked room",
       "extractionState" : "manual",
@@ -45,6 +69,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ åbner snart"
+          }
+        }
+      }
+    },
+    "%lld stjerner" : {
+      "comment" : "Accessibility: number of stars for a dish",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld stjerner"
           }
         }
       }
@@ -145,6 +181,42 @@
         }
       }
     },
+    "Bag i ovnen" : {
+      "comment" : "Cooking step: bake",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bag i ovnen"
+          }
+        }
+      }
+    },
+    "Bagt kartoffel" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagt kartoffel"
+          }
+        }
+      }
+    },
+    "Bamse" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bamse"
+          }
+        }
+      }
+    },
     "Butik" : {
       "comment" : "HUD button: shop",
       "extractionState" : "manual",
@@ -165,6 +237,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Butikken"
+          }
+        }
+      }
+    },
+    "Butikken åbner, når komfuret i køkkenet er repareret" : {
+      "comment" : "Toast when opening the shop before the stove is repaired",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Butikken åbner, når komfuret i køkkenet er repareret"
           }
         }
       }
@@ -205,6 +289,18 @@
         }
       }
     },
+    "Det smager fint." : {
+      "comment" : "Dish verdict, 1 star",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det smager fint."
+          }
+        }
+      }
+    },
     "Din bonus:" : {
       "comment" : "Room finished popup: bonus caption",
       "extractionState" : "manual",
@@ -237,6 +333,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit hus"
+          }
+        }
+      }
+    },
+    "Du har %lld" : {
+      "comment" : "How many of an ingredient the player owns",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har %lld"
           }
         }
       }
@@ -313,6 +421,30 @@
         }
       }
     },
+    "Fuglebad" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuglebad"
+          }
+        }
+      }
+    },
+    "Godt!" : {
+      "comment" : "Cooking step result",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godt!"
+          }
+        }
+      }
+    },
     "Gården kan købes" : {
       "comment" : "Level-up unlock: the farm can be bought",
       "extractionState" : "manual",
@@ -345,6 +477,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gør rent i %@ (%lld/%lld)"
+          }
+        }
+      }
+    },
+    "Hak ingredienserne" : {
+      "comment" : "Cooking step: chop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hak ingredienserne"
+          }
+        }
+      }
+    },
+    "Hak!" : {
+      "comment" : "Button: chop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hak!"
           }
         }
       }
@@ -385,6 +541,30 @@
         }
       }
     },
+    "Havenisse" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havenisse"
+          }
+        }
+      }
+    },
+    "Havregrød" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havregrød"
+          }
+        }
+      }
+    },
     "Hegn" : {
       "comment" : "Object name (fence)",
       "extractionState" : "manual",
@@ -393,6 +573,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hegn"
+          }
+        }
+      }
+    },
+    "Honning" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Honning"
           }
         }
       }
@@ -445,6 +637,18 @@
         }
       }
     },
+    "Håndklæder" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Håndklæder"
+          }
+        }
+      }
+    },
     "Håndvask" : {
       "comment" : "Object name (sink)",
       "extractionState" : "manual",
@@ -469,6 +673,42 @@
         }
       }
     },
+    "Ingen ingredienser" : {
+      "comment" : "Recipe that needs no ingredients",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen ingredienser"
+          }
+        }
+      }
+    },
+    "Ingredienser" : {
+      "comment" : "Shop tab",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredienser"
+          }
+        }
+      }
+    },
+    "Kagefad" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kagefad"
+          }
+        }
+      }
+    },
     "Kanin" : {
       "comment" : "Pet kind (rabbit)",
       "extractionState" : "manual",
@@ -477,6 +717,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kanin"
+          }
+        }
+      }
+    },
+    "Kartoffel" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartoffel"
           }
         }
       }
@@ -513,6 +765,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Komfur"
+          }
+        }
+      }
+    },
+    "Komfuret virker! Tryk på det for at lave mad" : {
+      "comment" : "Toast after repairing the stove",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komfuret virker! Tryk på det for at lave mad"
+          }
+        }
+      }
+    },
+    "Krydderurter" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krydderurter"
+          }
+        }
+      }
+    },
+    "Køb og lav" : {
+      "comment" : "Button: buy missing ingredients and cook",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køb og lav"
           }
         }
       }
@@ -577,6 +865,18 @@
         }
       }
     },
+    "Lagkage" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagkage"
+          }
+        }
+      }
+    },
     "Lampe" : {
       "comment" : "Object name",
       "extractionState" : "manual",
@@ -585,6 +885,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lampe"
+          }
+        }
+      }
+    },
+    "Lav" : {
+      "comment" : "Button: cook a recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav"
+          }
+        }
+      }
+    },
+    "Lav en ret og sælg den for mønter." : {
+      "comment" : "Kitchen popup intro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav en ret og sælg den for mønter."
+          }
+        }
+      }
+    },
+    "Lav mad på komfuret" : {
+      "comment" : "Next goal: cook the first dish",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav mad på komfuret"
+          }
+        }
+      }
+    },
+    "Lidt skævt, men det går nok." : {
+      "comment" : "Cooking step result (missed)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lidt skævt, men det går nok."
           }
         }
       }
@@ -649,6 +997,18 @@
         }
       }
     },
+    "Mel" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mel"
+          }
+        }
+      }
+    },
     "Menu" : {
       "comment" : "HUD button: settings menu",
       "extractionState" : "manual",
@@ -681,6 +1041,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Musik"
+          }
+        }
+      }
+    },
+    "Mælk" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mælk"
           }
         }
       }
@@ -781,6 +1153,66 @@
         }
       }
     },
+    "Opskrifter" : {
+      "comment" : "Kitchen popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opskrifter"
+          }
+        }
+      }
+    },
+    "Ost" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ost"
+          }
+        }
+      }
+    },
+    "Pandekager" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pandekager"
+          }
+        }
+      }
+    },
+    "Perfekt lavet!" : {
+      "comment" : "Dish verdict, 3 stars",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfekt lavet!"
+          }
+        }
+      }
+    },
+    "Perfekt!" : {
+      "comment" : "Cooking step result",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfekt!"
+          }
+        }
+      }
+    },
     "Pip" : {
       "comment" : "The guinea pig's name",
       "extractionState" : "manual",
@@ -793,6 +1225,18 @@
         }
       }
     },
+    "Pizza" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizza"
+          }
+        }
+      }
+    },
     "Postkasse" : {
       "comment" : "Object name (mailbox)",
       "extractionState" : "manual",
@@ -801,6 +1245,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Postkasse"
+          }
+        }
+      }
+    },
+    "Pynt" : {
+      "comment" : "Shop tab: decorations",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pynt"
           }
         }
       }
@@ -825,6 +1281,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reparér %@"
+          }
+        }
+      }
+    },
+    "Rigtig godt!" : {
+      "comment" : "Dish verdict, 2 stars",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rigtig godt!"
+          }
+        }
+      }
+    },
+    "Rummet er lukket" : {
+      "comment" : "Decoration's room is still locked",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rummet er lukket"
+          }
+        }
+      }
+    },
+    "Rør i gryden" : {
+      "comment" : "Cooking step: stir",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rør i gryden"
+          }
+        }
+      }
+    },
+    "Sat op" : {
+      "comment" : "Decoration already owned",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat op"
           }
         }
       }
@@ -925,6 +1429,18 @@
         }
       }
     },
+    "Stop!" : {
+      "comment" : "Button: stop the marker",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop!"
+          }
+        }
+      }
+    },
     "Stue" : {
       "comment" : "Room name",
       "extractionState" : "manual",
@@ -949,6 +1465,18 @@
         }
       }
     },
+    "Stueplante" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stueplante"
+          }
+        }
+      }
+    },
     "Så hyggeligt her!" : {
       "comment" : "Toast when tapping a renovated room",
       "extractionState" : "manual",
@@ -957,6 +1485,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Så hyggeligt her!"
+          }
+        }
+      }
+    },
+    "Sælg" : {
+      "comment" : "Button: sell the dish",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sælg"
           }
         }
       }
@@ -997,6 +1537,30 @@
         }
       }
     },
+    "Tomat" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomat"
+          }
+        }
+      }
+    },
+    "Tomatsuppe" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomatsuppe"
+          }
+        }
+      }
+    },
     "Trampe" : {
       "comment" : "The rabbit's name",
       "extractionState" : "manual",
@@ -1021,6 +1585,18 @@
         }
       }
     },
+    "Tryk hurtigt på knappen." : {
+      "comment" : "Cooking hint: chop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk hurtigt på knappen."
+          }
+        }
+      }
+    },
     "Tryk på hængelåsen og åbn %@" : {
       "comment" : "Next goal: open the next room",
       "extractionState" : "manual",
@@ -1041,6 +1617,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tryk på tingene for at gøre rent og reparere"
+          }
+        }
+      }
+    },
+    "Tryk stop, når den er midt i det grønne felt." : {
+      "comment" : "Cooking hint: timing steps",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk stop, når den er midt i det grønne felt."
           }
         }
       }
@@ -1089,6 +1677,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "Vægur" : {
+      "comment" : "Decoration",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vægur"
           }
         }
       }
@@ -1401,6 +2001,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Åbn din velkomstgave i stuen"
+          }
+        }
+      }
+    },
+    "Æble" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Æble"
+          }
+        }
+      }
+    },
+    "Æbletærte" : {
+      "comment" : "Recipe",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Æbletærte"
+          }
+        }
+      }
+    },
+    "Æg" : {
+      "comment" : "Ingredient",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Æg"
           }
         }
       }

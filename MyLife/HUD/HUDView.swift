@@ -27,7 +27,7 @@ struct HUDView: View {
 
             HStack(spacing: Spacing.m) {
                 HUDButton(systemImage: "basket.fill", title: "Butik", top: Palette.mint, bottom: Palette.mintDeep) {
-                    store.showComingSoon("Butikken")
+                    store.openShop()
                 }
                 HUDButton(systemImage: "checklist", title: "Opgaver", top: Palette.lavender, bottom: Palette.lavenderDeep) {
                     store.showComingSoon("Opgaver")
