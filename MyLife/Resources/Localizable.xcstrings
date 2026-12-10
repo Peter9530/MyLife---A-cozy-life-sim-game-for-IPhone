@@ -61,6 +61,18 @@
         }
       }
     },
+    "%@ kommer senere" : {
+      "comment" : "Toast: place comes in a later update (place)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kommer senere"
+          }
+        }
+      }
+    },
     "%@ låses op på niveau %lld" : {
       "comment" : "Toast when tapping a locked room",
       "extractionState" : "manual",
@@ -97,6 +109,18 @@
         }
       }
     },
+    "%@ åbner på niveau %lld" : {
+      "comment" : "Toast: place opens at level (place, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ åbner på niveau %lld"
+          }
+        }
+      }
+    },
     "%@ åbner snart" : {
       "comment" : "Toast for features not built yet",
       "extractionState" : "manual",
@@ -105,6 +129,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ åbner snart"
+          }
+        }
+      }
+    },
+    "%@ åbner, når %@ når niveau %lld" : {
+      "comment" : "Toast: place opens when a job reaches a level (place, job, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ åbner, når %@ når niveau %lld"
           }
         }
       }
@@ -241,18 +277,6 @@
         }
       }
     },
-    "Arbejde" : {
-      "comment" : "HUD button and jobs popup title",
-      "extractionState" : "manual",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arbejde"
-          }
-        }
-      }
-    },
     "Badekar" : {
       "comment" : "Object name",
       "extractionState" : "manual",
@@ -357,6 +381,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Betaler op til:"
+          }
+        }
+      }
+    },
+    "Blå" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blå"
+          }
+        }
+      }
+    },
+    "Brun" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brun"
           }
         }
       }
@@ -589,18 +637,6 @@
         }
       }
     },
-    "Find det under Arbejde. Kunderne betaler mere end i neglesalonen." : {
-      "comment" : "New job unlocked: where to find it",
-      "extractionState" : "manual",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Find det under Arbejde. Kunderne betaler mere end i neglesalonen."
-          }
-        }
-      }
-    },
     "Fjern brædderne og åbn %@." : {
       "comment" : "Open-room popup text",
       "extractionState" : "manual",
@@ -673,6 +709,30 @@
         }
       }
     },
+    "Garage" : {
+      "comment" : "Town place: garage",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garage"
+          }
+        }
+      }
+    },
+    "Giv bilen en ny farve." : {
+      "comment" : "Garage intro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giv bilen en ny farve."
+          }
+        }
+      }
+    },
     "Godt!" : {
       "comment" : "Cooking step result",
       "extractionState" : "manual",
@@ -685,6 +745,30 @@
         }
       }
     },
+    "Grøn" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grøn"
+          }
+        }
+      }
+    },
+    "Gul" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gul"
+          }
+        }
+      }
+    },
     "Guld" : {
       "comment" : "Polish colour",
       "extractionState" : "manual",
@@ -693,6 +777,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guld"
+          }
+        }
+      }
+    },
+    "Gården" : {
+      "comment" : "Town place: the farm",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gården"
           }
         }
       }
@@ -849,6 +945,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Himmelblå"
+          }
+        }
+      }
+    },
+    "Hjem" : {
+      "comment" : "Town place / button: home",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjem"
           }
         }
       }
@@ -1273,6 +1381,30 @@
         }
       }
     },
+    "Kør derhen på bykortet. Kunderne betaler mere end i neglesalonen." : {
+      "comment" : "New job unlocked: where to find it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør derhen på bykortet. Kunderne betaler mere end i neglesalonen."
+          }
+        }
+      }
+    },
+    "Kør til neglesalonen og tag en vagt" : {
+      "comment" : "Next goal: first nail salon shift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør til neglesalonen og tag en vagt"
+          }
+        }
+      }
+    },
     "Lagkage" : {
       "comment" : "Recipe",
       "extractionState" : "manual",
@@ -1369,6 +1501,18 @@
         }
       }
     },
+    "Lilla" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lilla"
+          }
+        }
+      }
+    },
     "Luk" : {
       "comment" : "Accessibility: close button",
       "extractionState" : "manual",
@@ -1449,6 +1593,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maleri"
+          }
+        }
+      }
+    },
+    "Marked" : {
+      "comment" : "Town place: market",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marked"
           }
         }
       }
@@ -1933,6 +2089,18 @@
         }
       }
     },
+    "Rød" : {
+      "comment" : "Car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rød"
+          }
+        }
+      }
+    },
     "Rør i gryden" : {
       "comment" : "Cooking step: stir",
       "extractionState" : "manual",
@@ -2233,18 +2401,6 @@
         }
       }
     },
-    "Tag en vagt i neglesalonen under Arbejde" : {
-      "comment" : "Next goal: first nail salon shift",
-      "extractionState" : "manual",
-      "localizations" : {
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tag en vagt i neglesalonen under Arbejde"
-          }
-        }
-      }
-    },
     "Tak!" : {
       "comment" : "Button: thanks",
       "extractionState" : "manual",
@@ -2341,6 +2497,18 @@
         }
       }
     },
+    "Tryk på et sted for at køre derhen." : {
+      "comment" : "Town map hint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på et sted for at køre derhen."
+          }
+        }
+      }
+    },
     "Tryk på hængelåsen og åbn %@" : {
       "comment" : "Next goal: open the next room",
       "extractionState" : "manual",
@@ -2413,6 +2581,18 @@
         }
       }
     },
+    "Valgt" : {
+      "comment" : "Car paint in use",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valgt"
+          }
+        }
+      }
+    },
     "Velkommen!" : {
       "comment" : "Pet arrived popup button",
       "extractionState" : "manual",
@@ -2433,6 +2613,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ven"
+          }
+        }
+      }
+    },
+    "Venner" : {
+      "comment" : "Town place: friends",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venner"
           }
         }
       }
@@ -2485,6 +2677,18 @@
         }
       }
     },
+    "Vælg" : {
+      "comment" : "Button: use this car paint",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg"
+          }
+        }
+      }
+    },
     "Vælg dit første kæledyr" : {
       "comment" : "Next goal: pick the first pet",
       "extractionState" : "manual",
@@ -2505,6 +2709,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vælg et kæledyr"
+          }
+        }
+      }
+    },
+    "Zoo" : {
+      "comment" : "Town place: zoo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoo"
           }
         }
       }

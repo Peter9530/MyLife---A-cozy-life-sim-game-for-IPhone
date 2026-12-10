@@ -1,6 +1,25 @@
 # Fremskridt
 
-## Nuværende milepæl: 7 — Kørsel + bykort
+## Nuværende milepæl: 8 — Besøg hos (simulerede) venner
+
+## Milepæl 7 — Kørsel + bykort
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48590159059): build + 129/129 tests bestået (12 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Første CI-forsøg fejlede på én compile-fejl (closure fangede `self` i `init(from:)`, se `læringer.md`).
+Bemærk: ikke set i simulatoren endnu. Kortets skalering på små/store iPhones, bilens fart og bygningernes tegning bør tjekkes.
+
+### Færdigt
+- "Kør" i HUD'en åbner bykortet (SwiftUI); "Arbejde"-menuen er fjernet
+- Tryk på et sted → bilen kører ad vejene → man går ind: jobsteder (jobkort + vagt), marked (butik), garage (billakker), hjem (luk kortet)
+- Venner, gården og zoo vises låst ("kommer senere"); låste steder forklarer hvorfor med en toast
+- Garage med 7 billakker (gemmes); "Næste mål" siger nu "Kør til neglesalonen og tag en vagt"
+- Tests: ruter, bilens position, stedernes status, garage, GameStore-flows, gem/indlæs
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-8` fra `main`.
+2. Afklar med Peter, hvad "besøg hos simulerede venner" skal være: venner = byens 6 gæster? Hvad laver man hos dem (se deres hus, give gaver, få inspiration/ting)? Hvordan bruges venskabshjerterne fra milepæl 5?
+3. "Venner"-stedet på bykortet (`TownPlace.friends`) er allerede der, låst som `.comingLater` — lås det op i `GameState.placeStatus`.
 
 ## Milepæl 6 — Jobs: neglesalon, derefter makeup
 
@@ -134,7 +153,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 4. [x] Madlavning + butik
 5. [x] Gæster med ønsker
 6. [x] Jobs: neglesalon, derefter makeup
-7. [ ] Kørsel + bykort
+7. [x] Kørsel + bykort
 8. [ ] Besøg hos (simulerede) venner
 9. [ ] Opgavesystem + balancering
 10. [ ] Gård

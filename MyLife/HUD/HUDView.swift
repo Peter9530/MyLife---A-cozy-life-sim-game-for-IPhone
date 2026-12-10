@@ -32,9 +32,8 @@ struct HUDView: View {
                 HUDButton(systemImage: "checklist", title: "Opgaver", top: Palette.lavender, bottom: Palette.lavenderDeep) {
                     store.showComingSoon("Opgaver")
                 }
-                // Until the city map (milestone 7), jobs are reached from here.
-                HUDButton(systemImage: "briefcase.fill", title: "Arbejde", top: Palette.sky, bottom: Palette.skyDeep) {
-                    store.openJobs()
+                HUDButton(systemImage: "car.fill", title: "Kør", top: Palette.sky, bottom: Palette.skyDeep) {
+                    store.openTown()
                 }
                 HUDButton(systemImage: "gearshape.fill", title: "Menu", top: Palette.peach, bottom: Palette.coral) {
                     store.openSettings()

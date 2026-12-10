@@ -76,3 +76,13 @@
 - **Værktøjer:** farver, pynt/rouge/klistermærker og et viskelæder (fjerner pynt først, så lak). Samme pynt-værktøj trykket igen fjerner pynten. Logikken er rene funktioner (`NailDesign.applying`, `MakeupLook.applying`).
 - **En vagt gemmes ikke.** Lukker man appen eller trykker ✕, er vagten tabt (intet tjent). Kun antal vagter pr. job gemmes (`jobShifts`).
 - **Tegningerne (hånd, ansigt, negle) er SwiftUI-figurer** (`Jobs/BeautyViews.swift`), ikke SpriteKit — de skal ikke erstattes af assets.
+
+## 2026-12-10 — Milepæl 7
+
+- **Peters valg:** tryk på et sted, og bilen kører selv derhen (ingen styring). Byen har neglesalon + makeup, marked, garage og låste fremtidige steder. "Kør" erstatter "Arbejde" i HUD'en.
+- **Bykortet er en SwiftUI-skærm** (`Town/TownMapView.swift`) over huset, tegnet i et fast 390 × 680-koordinatsystem (`TownLayout`), som skaleres til skærmen. En hovedvej op gennem midten og fire gader på tværs. Hvert sted har sin dør på en gade.
+- **Steder** (`TownPlace`), nedefra: hjem + marked, neglesalon + garage, makeup-studie + venner, gården + zoo. Venner/gård/zoo er låst ("kommer senere") til milepæl 8, 10 og 11.
+- **Kørsel:** ruten følger gaden til hovedvejen, op/ned ad den og ind ad den anden gade (`TownLayout.route`). Bilens position beregnes ud fra tiden (`TownLayout.pose`). Når bilen er fremme, går man ind (`GameStore.enterPlace`). Hver tur til byen starter hjemme, og bilens plads gemmes ikke.
+- **Ind ad døren:** jobstederne viser jobkortet ("Start vagt"), markedet åbner butikken (HUD'ens Butik-knap virker stadig), garagen sælger billakker, og "Hjem" lukker kortet.
+- **Garage:** 7 billakker (rød gratis fra start, så blå → guld). Kosmetiske, giver lidt engangs-XP. Gemmes som `carPaint` + `ownedCarPaints` (lakken skal være ejet, ellers bliver bilen rød igen).
+- **"Arbejde"-menuen (milepæl 6) er fjernet** — jobs nås kun via kortet.

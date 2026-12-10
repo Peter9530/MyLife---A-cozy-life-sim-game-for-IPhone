@@ -27,6 +27,9 @@ struct GameState: Codable, Equatable, Sendable {
     var friendship: [GuestID: Int]
     /// Shifts finished in each job (drives the job level).
     var jobShifts: [JobID: Int]
+    /// The car's colour, and the colours bought in the garage.
+    var carPaint: CarPaint
+    var ownedCarPaints: Set<CarPaint>
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -50,6 +53,8 @@ extension GameState {
             guests: [],
             friendship: [:],
             jobShifts: [:],
+            carPaint: .red,
+            ownedCarPaints: [.red],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -122,6 +127,15 @@ extension GameState {
             jobShifts = shifts
         } else {
             jobShifts = fresh.jobShifts
+        }
+        // Locals, not `self`, inside closures: the initializer hasn't set every property yet.
+        let paints: Set<CarPaint> = (try Self.decodeSet(container, .ownedCarPaints) ?? fresh.ownedCarPaints).union([.red])
+        let paint = (try? container.decodeIfPresent(String.self, forKey: .carPaint)).flatMap { $0 }.flatMap(CarPaint.init(rawValue:))
+        ownedCarPaints = paints
+        if let paint, paints.contains(paint) {
+            carPaint = paint
+        } else {
+            carPaint = fresh.carPaint
         }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt

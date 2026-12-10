@@ -253,7 +253,7 @@ struct JobTests {
         #expect(store.activeShift == nil)
 
         store.claimWelcomeGift(from: nil)
-        store.openJobs()
+        store.enterPlace(.nailSalon)
         store.startShift(.nails)
         guard let shift = store.activeShift else {
             Issue.record("No shift started")
