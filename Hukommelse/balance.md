@@ -51,3 +51,13 @@ Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBal
 - Pladser i køen: 1 / 2 fra niv. 4 / 3 fra niv. 7.
 - Venskab: niveau 1/2/3 ved 2/5/10 serveringer. Gaver: 40 mønter + 20 XP, 90 + 45, 200 + 100, plus 2 × ingredienserne til gæstens livret hver gang.
 - Seks gæster × 10 serveringer = 60 serveringer til alle er bedste venner — et langsigtet mål.
+
+## 2026-12-10 — Jobs (milepæl 6)
+| Job | Kunde (2★) på jobniveau 1 | + pr. jobniveau | Vagtbonus niv. 1 | + pr. niveau |
+|---|---|---|---|---|
+| Neglesalon | 20 mønter / 9 XP | +4 / +2 | 25 / 10 | +5 / +2 |
+| Makeup | 32 / 14 | +5 / +3 | 40 / 16 | +6 / +3 |
+
+- En typisk neglevagt på niveau 1 (3 × 2★) giver 85 mønter / 37 XP. Det svarer omtrent til at lave pandekager 5 gange (overskud 17 pr. ret), men kræver ingen ingredienser.
+- Jobniveau: 2 / 5 / 9 / 14 vagter → niveau 2 / 3 / 4 / 5 (maks).
+- Farver: koral, rosa, himmelblå og mint fra start; lavendel niv. 2, citron niv. 3, guld niv. 4, kakao niv. 5. Pynt: prikker og hjerte fra start, stribe niv. 2, fransk spids niv. 3, stjerne niv. 4.
