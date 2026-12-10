@@ -137,3 +137,26 @@
 - **"Næste mål":** "Kør til zoo og køb den", når man har råd og niveauet.
 - **`FarmStatus` hedder nu `ExpansionStatus`** og bruges af både gården og zoo'en.
 - **Gemmeformat:** `zoo` (nil = ikke købt) med `enclosures` (objekt dyr → `{collectedAt, fedAt}`) og `ticketCoins` (mønter taget fra kassen i alt). Læses lempeligt: ukendte dyr springes over, mangler `collectedAt`, bruges `.distantPast` (kassen er alligevel højst 8 timer), og pingvinerne er der altid.
+
+## 2026-12-10 — Milepæl 12
+
+- **Peters valg:** polering = en tilgængelighedsrunde. TestFlight = "klar til upload" (Peter uploader selv; guide i `docs/TESTFLIGHT.md`). Bundle-id'et forbliver `com.YOURNAME.mylife`, indtil Peter opretter appen — det er første punkt i guiden.
+- **Reduce Motion** (`accessibilityReduceMotion` i SwiftUI, `UIAccessibility.isReduceMotionEnabled` i SpriteKit):
+  - Popups og fuldskærmsvisninger toner ind i stedet for at zoome/glide (`AnyTransition.pop(reduceMotion:)` / `.slide(from:reduceMotion:)` i `Theme.swift`).
+  - Mønter og stjerner dukker op ved HUD'en i stedet for at flyve.
+  - Solstrålerne drejer ikke.
+  - `SceneEffects.bob/pulse/shake` venter lige så længe i stedet for at bevæge sig, så `repeatForever` omkring dem aldrig kører med nul varighed.
+  - Zoo-dyrene hopper ikke.
+- **VoiceOver:**
+  - SpriteKit-huset får syntetiske knapper via `.accessibilityChildren` (`House/HouseAccessibility.swift`): ting at gøre rent/reparere, låste rum, gæster, kæledyr og velkomstgaven. De kalder de samme store-metoder som et tryk i scenen (uden flyve-oprindelse).
+  - Toasts læses op (`AccessibilityNotification.Announcement`).
+  - Gårdens marker har labels.
+  - Dekorative emoji er skjult.
+  - Indstillingernes kontakt har toggle-egenskaben.
+- **Større tekst:** fuldskærmsvisninger stopper ved `accessibility1` (som popups), bykortet ved `xxLarge` (fast layout).
+- **Udgivelse:**
+  - Version 1.0 (build 1).
+  - `PrivacyInfo.xcprivacy`: ingen sporing, ingen data indsamlet; én "required reason"-API: `systemUptime` (35F9.1) til at sprede lydeffekter.
+  - Ikonet er 1024×1024 RGB uden alfa.
+  - `ReleaseTests` tjekker manifest, version, krypteringssvar og launch screen.
+
