@@ -60,14 +60,14 @@ enum FriendID: String, Codable, CaseIterable, Sendable, Identifiable, CodingKeyR
         }
     }
 
-    /// Which kind of room their home shows (an indoor room).
+    /// Which room of their home the visit shows (the room their own gift belongs in).
     var room: RoomID {
         switch self {
         case .sofie: .livingRoom
         case .viktor: .kitchen
         case .maja: .bathroom
         case .elias: .bedroom
-        case .nora: .livingRoom
+        case .nora: .garden
         }
     }
 

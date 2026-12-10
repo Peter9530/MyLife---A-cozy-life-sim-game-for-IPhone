@@ -2,6 +2,19 @@
 
 ## Nuværende milepæl: 8 — Besøg hos (simulerede) venner
 
+## Milepæl 8 — Besøg hos (simulerede) venner
+
+### Status (2026-12-10)
+**I gang.** Kode skubbet til branch `milestone-8`; venter på CI.
+
+### Færdigt
+- 5 simulerede venner (brugernavn, spillerniveau, kæledyr, rum, yndlingsingrediens, unik pynt), åbner på niveau 5–15
+- "Venner" på bykortet åbner fra niveau 5 → venneliste → besøg
+- Vennens hjem (fuld skærm): renoveret rum med møbler og pynt, kæledyr, hilsen; ryd op (5 ting) og giv en gave, hver én gang om dagen; tryk på pynt for inspiration
+- Hjerter og venskabsniveauer med tak-gaver og popup; bedste ven giver en unik pynt (5 nye, kodetegnede), som butikken ikke sælger
+- "Næste mål": "Kør til Venner og besøg en ven"
+- Tests: `FriendTests` (regler, én gang om dagen, niveauer, unik pynt, døgnskifte, GameStore-flows), gem/indlæs af `friends`
+
 ## Milepæl 7 — Kørsel + bykort
 
 ### Status (2026-12-10)

@@ -35,3 +35,6 @@
 
 ## 2026-12-10 — Milepæl 7
 - **I `init(from:)` må en closure ikke røre `self`, før alle properties er sat** ("variable 'self.x' captured by a closure before being initialized"). Det gælder også `flatMap { ownedCarPaints.contains($0) }`. Læs ind i lokale `let`s først, og tildel properties til sidst.
+
+## 2026-12-10 — Milepæl 8
+- **En fejlet `#expect` med en `for`-løkke viser ikke, hvilken værdi der fejlede, i CI-loggen** (kun "Test case … failed"). Giv `#expect` en besked med værdien (`#expect(x, "\(friend) …")`) — eller gennemgå data i hånden. Her fangede testen, at Noras gave (fuglehus) hører til haven, mens hendes hjem viste stuen.

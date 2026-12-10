@@ -179,17 +179,21 @@ private struct FriendRoom: View {
     let onMess: (Int) -> Void
     let onDecor: (DecorID) -> Void
 
-    /// Where the mess lies (y-down room points), one per chore item.
+    /// The room's size in points (the garden is wider and lower than the indoor rooms).
+    private var size: CGSize {
+        friend.room.isOutdoor ? HouseLayout.gardenSize : HouseLayout.roomSize
+    }
+
+    /// Where the mess lies, one per chore item: x in points of an indoor room, y in points above the bottom edge.
     static let mess: [(emoji: String, point: CGPoint)] = [
-        ("🧦", CGPoint(x: 120, y: 300)),
-        ("📚", CGPoint(x: 178, y: 322)),
-        ("☕️", CGPoint(x: 232, y: 292)),
-        ("🧸", CGPoint(x: 288, y: 320)),
-        ("🍂", CGPoint(x: 340, y: 300)),
+        ("🧦", CGPoint(x: 120, y: 40)),
+        ("📚", CGPoint(x: 178, y: 18)),
+        ("☕️", CGPoint(x: 232, y: 48)),
+        ("🧸", CGPoint(x: 288, y: 20)),
+        ("🍂", CGPoint(x: 340, y: 40)),
     ]
 
     var body: some View {
-        let size = HouseLayout.roomSize
         Color.clear
             .aspectRatio(size.width / size.height, contentMode: .fit)
             .overlay {
@@ -202,11 +206,10 @@ private struct FriendRoom: View {
     }
 
     private var canvas: some View {
-        let size = HouseLayout.roomSize
         let objects = HouseObjectID.objects(in: friend.room)
             .sorted { HouseLayout.placement(for: $0).z < HouseLayout.placement(for: $1).z }
         return ZStack(alignment: .topLeading) {
-            Image(uiImage: UIImage(cgImage: HouseArt.roomInterior(friend.room, condition: .renovated, size: size).cgImage()))
+            Image(uiImage: UIImage(cgImage: background.cgImage()))
                 .resizable()
                 .frame(width: size.width, height: size.height)
 
@@ -215,7 +218,7 @@ private struct FriendRoom: View {
                 Image(uiImage: UIImage(cgImage: HouseArt.prop(object, condition: .renovated).cgImage()))
                     .resizable()
                     .frame(width: placement.size.width, height: placement.size.height)
-                    .position(Self.center(of: placement))
+                    .position(center(of: placement))
             }
 
             ForEach(friend.homeDecor) { decor in
@@ -223,7 +226,7 @@ private struct FriendRoom: View {
                 Image(uiImage: HouseArt.decorImage(decor))
                     .resizable()
                     .frame(width: placement.size.width, height: placement.size.height)
-                    .position(Self.center(of: placement))
+                    .position(center(of: placement))
                     .onTapGesture { onDecor(decor) }
                     .accessibilityLabel(Text(decor.displayName))
                     .accessibilityAddTraits(.isButton)
@@ -233,10 +236,10 @@ private struct FriendRoom: View {
             Image(uiImage: HouseArt.petImage(friend.pet))
                 .resizable()
                 .frame(width: pet.width, height: pet.height)
-                .position(x: 60 + pet.width / 2 - 20, y: 334 - pet.height / 2)
+                .position(x: 40 + pet.width / 2, y: size.height - 6 - pet.height / 2)
 
             FriendPortrait(friend: friend, height: 124)
-                .position(x: 384, y: 334 - 62)
+                .position(x: size.width - 56, y: size.height - 6 - 62)
 
             if showsMess {
                 ForEach(Self.mess.indices, id: \.self) { index in
@@ -249,7 +252,7 @@ private struct FriendRoom: View {
                         .scaleEffect(isTidied ? 0.2 : 1)
                         .opacity(isTidied ? 0 : 1)
                         .animation(.cozyBounce, value: isTidied)
-                        .position(item.point)
+                        .position(x: item.point.x * size.width / HouseLayout.roomSize.width, y: size.height - item.point.y)
                         .onTapGesture { onMess(index) }
                         .allowsHitTesting(!isTidied)
                         .accessibilityLabel(Text("Ryd op"))
@@ -260,9 +263,14 @@ private struct FriendRoom: View {
         .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
 
+    private var background: SKTexture {
+        friend.room.isOutdoor
+            ? HouseArt.garden(condition: .renovated)
+            : HouseArt.roomInterior(friend.room, condition: .renovated, size: size)
+    }
+
     /// Room-local placement (center origin, y up) to a SwiftUI center point (top-left origin, y down).
-    static func center(of placement: ObjectPlacement) -> CGPoint {
-        let size = HouseLayout.roomSize
+    private func center(of placement: ObjectPlacement) -> CGPoint {
         let centerY = placement.position.y + placement.size.height * (0.5 - placement.anchorY)
         return CGPoint(x: size.width / 2 + placement.position.x, y: size.height / 2 - centerY)
     }

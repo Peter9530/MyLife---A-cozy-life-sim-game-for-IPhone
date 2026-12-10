@@ -86,3 +86,16 @@
 - **Ind ad døren:** jobstederne viser jobkortet ("Start vagt"), markedet åbner butikken (HUD'ens Butik-knap virker stadig), garagen sælger billakker, og "Hjem" lukker kortet.
 - **Garage:** 7 billakker (rød gratis fra start, så blå → guld). Kosmetiske, giver lidt engangs-XP. Gemmes som `carPaint` + `ownedCarPaints` (lakken skal være ejet, ellers bliver bilen rød igen).
 - **"Arbejde"-menuen (milepæl 6) er fjernet** — jobs nås kun via kortet.
+
+## 2026-12-10 — Milepæl 8
+
+- **Peters valg:** vennerne er nye, simulerede spillere (ikke byens gæster). Hos dem kan man se sig omkring, give en gave, få inspiration/ting og hjælpe med en opgave. Besøg nulstilles én gang pr. rigtig dag.
+- **Fem venner** (`Friends/Friends.swift`): Sofie (niv. 5), Viktor (7), Maja (9), Elias (12), Nora (15). Hver har et brugernavn (fx `@sofie.hygger`), sit eget "spillerniveau", et kæledyr, et rum de viser frem, en yndlingsingrediens og en unik pynt.
+- **"Venner" på bykortet** åbner fra niveau 5 (den første vens niveau) og viser vennelisten. En rød prik på "Besøg" betyder, at der er noget at lave i dag.
+- **Hjemme hos en ven** (`Friends/FriendHouseView.swift`, fuld skærm over bykortet): vennens rum (det rum, deres gave-pynt hører til; Nora viser sin have) i renoveret stand med møbler, butikspynt for rummet og vennens egen gave-pynt, deres kæledyr og vennen selv.
+  - **Hjælp:** saml 5 ting rod op (tryk) → mønter + XP + 1 hjerte. Én gang om dagen.
+  - **Gave:** giv én af vennens yndlingsingrediens fra spisekammeret, eller "Køb og giv" (købes direkte, også selv om køkkenet ikke er åbent) → lidt XP + 1 hjerte. Én gang om dagen.
+  - **Inspiration:** tryk på pynten i vennens rum → toast: "fås på markedet" / "du har også" / "en gave til en bedste ven".
+- **Venskabsniveauer** (hjerter): Ny ven → God ven → Nær ven → Bedste ven. Hvert niveau giver en tak-gave (mønter + XP) og en popup. **Bedste ven** giver vennens unikke pynt (grammofon, kobberpander, badeand, lyskæde, fuglehus), som sættes op i spillerens hus. Den kan ikke købes (`DecorStatus.giftOnly`; butikken viser "Kun som gave").
+- **"Dag"** = kalenderdag i telefonens tidszone (`GameDay.number`). Gemmes som tal (`lastChoreDay`, `lastGiftDay`). Butikkens ur kan skiftes i tests (`GameStore.now`).
+- **Gemmeformat:** `friends` (objekt navn → `{hearts, lastChoreDay, lastGiftDay}`), læses lempeligt. Besøget selv gemmes ikke.

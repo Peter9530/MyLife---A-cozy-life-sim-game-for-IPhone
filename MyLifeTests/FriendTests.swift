@@ -34,7 +34,6 @@ struct FriendTests {
         for friend in FriendID.allCases {
             #expect(!DecorID.shopItems.contains(friend.gift))
             #expect(friend.gift.giftFrom == friend)
-            #expect(!friend.room.isOutdoor)
             #expect(friend.homeDecor.contains(friend.gift), "\(friend) doesn't show their own gift")
         }
     }
