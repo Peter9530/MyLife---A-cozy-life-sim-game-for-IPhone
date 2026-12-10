@@ -1,6 +1,26 @@
 # Fremskridt
 
-## Nuværende milepæl: 5 — Gæster med ønsker
+## Nuværende milepæl: 6 — Jobs: neglesalon, derefter makeup
+
+## Milepæl 5 — Gæster med ønsker
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48584638383): build + 99/99 tests bestået (17 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Bemærk: ikke set i simulatoren endnu. Gæsternes placering på plænen, gåtempo og de kodetegnede figurer kan trænge til justering.
+
+### Færdigt
+- 6 faste gæster (Anna, Mads, Freja, Oskar, Ida, Karl) med livretter; kodetegnet forfra
+- Kø på plænen foran huset (1–3 pladser efter niveau), uden timere: en ny gæst går ind, når en er serveret
+- Tryk på gæst → ønske-popup → lav/køb og lav → minispil → "Servér for …" (1,5× pris) eller "Sælg i stedet"
+- Venskabshjerter (2/5/10 serveringer) med gave-popup: mønter, XP og ingredienser til livretten
+- "Næste mål": "Tryk på en gæst foran huset" indtil første servering; level-up viser "Plads til en gæst mere"
+- Gemmes: `guests`, `friendship`; gamle saves med virkende komfur får gæster ved opstart
+- Tests: ankomst, ønsker, servering, venskab, GameStore-flows, gem/indlæs
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-6` fra `main`.
+2. Afklar med Peter, hvordan jobs skal fungere (neglesalon først, så makeup): hvor ligger salonen (bygning i byen? rum i huset?), hvilket minispil, og hvad tjener man.
+3. Kørsel/bykort kommer først i milepæl 7, så jobbet skal kunne nås uden kort indtil da (fx en knap i HUD'en).
 
 ## Milepæl 4 — Madlavning + butik
 
@@ -92,7 +112,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 2. [x] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
 3. [x] Kæledyr
 4. [x] Madlavning + butik
-5. [ ] Gæster med ønsker
+5. [x] Gæster med ønsker
 6. [ ] Jobs: neglesalon, derefter makeup
 7. [ ] Kørsel + bykort
 8. [ ] Besøg hos (simulerede) venner

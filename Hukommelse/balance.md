@@ -45,3 +45,9 @@ Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBal
 - Timing: perfekt = højst 0,09 fra midten, godt = højst 0,22. Markøren tager 1,8 s (rør) / 1,3 s (bag) frem og tilbage.
 - Pynt (pris / XP / niveau): stueplante 60/15/2, vægur 90/20/3, krydderurter 50/12/2, kagefad 80/18/4, håndklæder 120/25/1, bamse 150/30/1, fuglebad 220/40/1, havenisse 260/50/1 (de sidste fire kræver deres rum åbent).
 - Rummenes balance fra milepæl 2 er uændret: madlavning og pynt er frivillige. Madlavning gør dog de stramme margener mindre stramme.
+
+## 2026-12-10 — Gæster (milepæl 5)
+- Gæster betaler 1,5× markedsprisen for den ønskede ret (både mønter og XP) (`GameBalance.guestBonus`). Fx pandekager 2★: 45 mønter / 18 XP i stedet for 30 / 12.
+- Pladser i køen: 1 / 2 fra niv. 4 / 3 fra niv. 7.
+- Venskab: niveau 1/2/3 ved 2/5/10 serveringer. Gaver: 40 mønter + 20 XP, 90 + 45, 200 + 100, plus 2 × ingredienserne til gæstens livret hver gang.
+- Seks gæster × 10 serveringer = 60 serveringer til alle er bedste venner — et langsigtet mål.
