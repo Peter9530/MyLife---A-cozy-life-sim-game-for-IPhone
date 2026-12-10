@@ -52,6 +52,30 @@ jobs:
           grep -E "error:|warning: .*(Sendable|actor|isolat)|Test run|✔|✘|passed|failed|\*\* (TEST|BUILD)" test.log | head -300
           exit $status
 
+      - name: Crash details
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results tests --path TestResults.xcresult > tests.json 2>&1 || true
+          python3 - <<'EOF'
+          import json
+          try:
+              data = json.load(open("tests.json"))
+          except Exception as e:
+              print("no test results:", e); raise SystemExit
+          seen = set()
+          def walk(node, path):
+              name = node.get("name", "")
+              if node.get("nodeType") == "Failure Message" and name not in seen:
+                  seen.add(name); print("FAIL", " / ".join(path[-2:]), "->", name[:2000])
+              for child in node.get("children", []):
+                  walk(child, path + [name])
+          for node in data.get("testNodes", []):
+              walk(node, [])
+          EOF
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -3); do
+            echo "=== $f"; head -c 12000 "$f"; echo
+          done
+
       - name: Release archive (TestFlight readiness, unsigned)
         run: |
           set +e
@@ -74,4 +98,5 @@ jobs:
           path: |
             test.log
             archive.log
+            tests.json
           if-no-files-found: ignore
