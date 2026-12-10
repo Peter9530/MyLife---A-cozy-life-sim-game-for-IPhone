@@ -23,13 +23,23 @@ If `Assets.xcassets` contains an image set with that exact name, it is used inst
 | `house_chimney` | 90×170 | Chimney |
 | `house_foundation` | 998×40 | Stone foundation |
 | `house_room_<room>_<condition>` | 440×340 | Room interior. `<room>`: livingRoom, kitchen, bathroom, bedroom. `<condition>`: rundown, renovated |
-| `house_garden_<condition>` | 520×300 | Garden plot |
+| `house_garden_<condition>` | 520×300 | Garden plot (dirt bed; the fence, bench and mailbox are props) |
 | `house_lock_plank` | 420×46 | Board nailed over locked rooms |
-| `prop_sofa_rundown`, `prop_rug_rundown`, `prop_lamp_rundown`, `prop_picture_rundown` | see `HouseArt.swift` | Living room furniture |
-| `prop_fridge_rundown`, `prop_counter_rundown`, `prop_stove_rundown` | see `HouseArt.swift` | Kitchen furniture |
+| `prop_<object>_<condition>` | see below | Furniture and garden features. `<condition>`: rundown, renovated. Dirty objects use the rundown art with a grime tint on top |
+| `ui_bubble_<symbol>` | 76×84 | "Tap me" hint bubble over objects (`bubbles.and.sparkles.fill` = scrub, `hammer.fill` = repair) |
 | `item_welcome_gift` | 100×104 | First-launch gift box |
 | `ui_padlock` | 72×88 | Lock icon |
-| `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke` | small | Particle textures |
+| `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke`, `fx_bubble`, `fx_grime` | small | Particle textures, soap bubble, dirt smudge on dirty objects |
+
+Object sizes (points). Positions are in `HouseLayout.placement(for:)` (`MyLife/House/HouseObject.swift`):
+
+| Room | `<object>` and size |
+|---|---|
+| Living room | `sofa` 240×140, `rug` 300×70, `lamp` 80×200, `picture` 90×74 |
+| Kitchen | `fridge` 100×210, `counter` 210×124, `stove` 110×128 |
+| Bathroom | `bathtub` 230×120, `sink` 90×130, `mirror` 76×92 |
+| Bedroom | `bed` 240×130, `wardrobe` 110×210, `nightstand` 56×80 |
+| Garden | `fence` 504×140, `bench` 150×84, `mailbox` 56×120 |
 
 Naming rule for new art: `<area>_<thing>_<variant>`, lowercase area (`world`, `house`, `prop`, `item`, `pet`, `ui`, `fx`), camelCase thing.
 
@@ -52,6 +62,8 @@ Add a file anywhere inside the `MyLife/` folder (for example `MyLife/Resources/A
 | `sfx_levelUp` | Level-up popup |
 | `sfx_error` | Not allowed / locked |
 | `sfx_unlock` | Room unlocked |
+| `sfx_scrub` | Scrubbing a dirty object |
+| `sfx_repair` | Object repaired |
 | `music_home` | Background music at home (loops) |
 
 Formats: `.caf`, `.wav`, `.m4a` or `.mp3`. Keep effects short (< 1 s) and music quiet (it plays at 45% volume and mixes with other audio).

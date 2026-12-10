@@ -14,3 +14,16 @@
 - **HUD viser `displayedCoins/displayedXP`,** som halter efter den rigtige værdi, mens mønterne flyver — tallet tæller op i det øjeblik, mønterne lander.
 - **Ingen energi/ventetid.** Følger spec'en: indhold, ikke timere, driver progression.
 - **Arbejde på branch `milestone-1` indtil CI er grøn**, fordi koden ikke kan kompileres lokalt (spec: "commit på separat branch hvis ikke færdig").
+
+## 2026-12-10 — Milepæl 2
+
+- **Hvert møbel går igennem tre trin: snavset → rent → repareret** (`ObjectStage`). Rengøring er gratis: 3 tryk (`GameBalance.scrubsToClean`) giver mønter + XP. Reparation koster mønter og giver XP. Skrubbe-fremskridt (antal tryk) gemmes ikke — et halvt skrubbet møbel starter bare forfra.
+- **16 møbler, 3–4 pr. rum** (`HouseObjectID` i `House/HouseObject.swift`): stue (sofa, tæppe, lampe, maleri), køkken (køleskab, køkkenbord, komfur), badeværelse (badekar, håndvask, spejl), soveværelse (seng, klædeskab, natbord), have (hegn, havebænk, postkasse). Placeringer i `HouseLayout.placement(for:)`.
+- **Et rum er "sat i stand", når alle dets møbler er repareret.** Rummet får sin renoverede grafik, og bonussen udbetales én gang (rummet lægges i `completedRooms`, som gemmes).
+- **Oplåsning af rum = niveau + alle åbne rum sat i stand + mønter.** Rummene åbnes derfor ét ad gangen i rækkefølgen badeværelse → soveværelse → have. Låste rum viser "Niveau X" eller "Tryk for at åbne".
+- **Gemmeformat:** tre nye sæt i `GameState` (`cleanedObjects`, `repairedObjects`, `completedRooms`), dekodet som strenge med tomme standardværdier. Gamle saves indlæses uden migrering; `version` er stadig 1.
+- **Reglerne er rene funktioner** (`Economy/Renovation.swift`: `clean`, `repair`, `unlock`, `unlockStatus`), som returnerer belønningen. `GameStore` giver belønningen (med flyvende mønter fra tryk-punktet).
+- **Popup-kø i `GameStore`:** `present(_:)` stiller popups i kø, og `dismissPopup()` viser den næste. "Rum sat i stand" og level-up venter, til de flyvende belønninger er landet (`pendingPopups`).
+- **Scenen:** `HouseSnapshot` indeholder nu `RoomVisualState` pr. rum + `ObjectStage` og antal skrub pr. møbel. Hvert møbel er en `ObjectNode`, med en boble med ikon over sig, der viser næste handling. Et snavset møbel bruger den slidte grafik + en brun tone + snavspletter, som falmer for hvert skrub.
+- **Havens hegn er nu et selvstændigt møbel;** havens baggrund er kun bedet (ukrudt/sten → blomster).
+- **Dansk grammatik i sammensatte tekster:** brug navne i bestemt form (`definiteName`: "sofaen", "køkkenet") og formuleringer uden kønsbøjning af tillægsord ("sat i stand", ikke "som ny/nyt").

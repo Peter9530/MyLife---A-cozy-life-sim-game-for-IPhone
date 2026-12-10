@@ -10,3 +10,10 @@
 - **Pillow + RGBA-blur:** transparente pixels skal have samme farve som det, der sløres, ellers kommer der en mørk kant. Tegn ikke halvgennemsigtige former oven i et lag med `ImageDraw` (det erstatter pixels i stedet for at blande).
 - **Swift Testing: kald ikke `mutating`-metoder inde i `#expect(...)`** — makroen gør værdien uforanderlig (`'$0' is immutable`). Gem resultatet i en `let` først. (Første CI-kørsel fejlede kun på dette; app-targettet kompilerede.)
 - **`gh` er nu installeret og logget ind** (2026-12-09). Ligger i `C:\Program Files\GitHub CLI` — tilføj til PATH i Git Bash: `export PATH="$PATH:/c/Program Files/GitHub CLI"`. Fejllog: `gh run view <id> --log-failed`.
+
+## 2026-12-10
+- **Milepæl 2 kompilerede i første CI-forsøg.** De defensive Swift 6-mønstre virker: ingen `SKAction.run`-closures (brug `.setTexture`, `.colorize`, `.sequence` m.m.), @MainActor på alle SpriteKit-klasser, og `if case .x? = optional` skrevet eksplicit.
+- **CI-kørslen tager kun ~2 min** for build + test + arkiv (ikke 10). CI-loggen er filtreret af workflowet; tæl tests med `grep -c "Test case '.*' passed"` på `gh run view <id> --log`. Linjen `warning: .*(Sendable…` i loggen er bare grep-kommandoen selv, ikke en advarsel.
+- **`PaletteUI` (UIKit) og `Palette` (SwiftUI) har ikke de samme farver** — tjek, at farven findes i `PaletteUI`, før den bruges i SpriteKit-grafik (fx manglede `rose`).
+- **`PopupCard(title:)` tager en `LocalizedStringKey`.** Et navn, der allerede er oversat, sendes som `"\(name)"` (nøglen `%@`), så det ikke slås op igen.
+- **Dansk:** tekster med et indsat navn må ikke bøje tillægsord eller pronominer efter køn (den/det, ny/nyt). Brug bestemt form og neutrale vendinger.
