@@ -128,9 +128,15 @@ extension GameState {
         } else {
             jobShifts = fresh.jobShifts
         }
-        ownedCarPaints = (try Self.decodeSet(container, .ownedCarPaints) ?? fresh.ownedCarPaints).union([.red])
+        // Locals, not `self`, inside closures: the initializer hasn't set every property yet.
+        let paints: Set<CarPaint> = (try Self.decodeSet(container, .ownedCarPaints) ?? fresh.ownedCarPaints).union([.red])
         let paint = (try? container.decodeIfPresent(String.self, forKey: .carPaint)).flatMap { $0 }.flatMap(CarPaint.init(rawValue:))
-        carPaint = paint.flatMap { ownedCarPaints.contains($0) ? $0 : nil } ?? fresh.carPaint
+        ownedCarPaints = paints
+        if let paint, paints.contains(paint) {
+            carPaint = paint
+        } else {
+            carPaint = fresh.carPaint
+        }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt
