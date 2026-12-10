@@ -38,5 +38,6 @@
 
 ## 2026-12-10 — Milepæl 8
 - **En fejlet `#expect` med en `for`-løkke viser ikke, hvilken værdi der fejlede, i CI-loggen** (kun "Test case … failed"). Giv `#expect` en besked med værdien (`#expect(x, "\(friend) …")`) — eller gennemgå data i hånden. Her fangede testen, at Noras gave (fuglehus) hører til haven, mens hendes hjem viste stuen.
-- **Balance-simulation i Python først:** Windows-maskinen kan ikke køre Swift, men en lille Python-kopi af reglerne (`scratchpad/sim/`) gav tal at tune efter på sekunder. Swift-testen (`BalanceTests`) bruger så de rigtige regler med brede grænser, og skriver tallene i CI-loggen (`print("Balance: …")`).
+- **Balance-simulation i Python først:** Windows-maskinen kan ikke køre Swift, men en lille Python-kopi af reglerne (`scratchpad/sim/`) gav tal at tune efter på sekunder. Swift-testen (`BalanceTests`) bruger så de rigtige regler med brede grænser. Dens `print("Balance: …")` ses **ikke** i CI-loggen, fordi workflowet kun viser linjer, der matcher et grep (error/passed/failed …). Vil man se tallene, skal grep'et i `.github/workflows/ios.yml` udvides.
+- **Første CI-forsøg i milepæl 9** fejlede på to ældre tests, som den nye XP-kurve ramte: startrummene gav 10 XP for lidt til badeværelset (niveau 6), og "Næste mål" for opgaver afbrød introduktionen. Når kurven ændres, så tjek de tests, der går gennem starten af spillet (`PetTests`, `RenovationTests`).
 - **`persist()` fylder gæstekøen.** Alt, der gemmer midt i et flow (fx opgavetælling), kan invitere gæster før tid. Tæl efter `fillGuestQueue(excluding:)`.
