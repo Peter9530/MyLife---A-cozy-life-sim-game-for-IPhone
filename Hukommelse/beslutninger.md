@@ -27,3 +27,13 @@
 - **Scenen:** `HouseSnapshot` indeholder nu `RoomVisualState` pr. rum + `ObjectStage` og antal skrub pr. møbel. Hvert møbel er en `ObjectNode`, med en boble med ikon over sig, der viser næste handling. Et snavset møbel bruger den slidte grafik + en brun tone + snavspletter, som falmer for hvert skrub.
 - **Havens hegn er nu et selvstændigt møbel;** havens baggrund er kun bedet (ukrudt/sten → blomster).
 - **Dansk grammatik i sammensatte tekster:** brug navne i bestemt form (`definiteName`: "sofaen", "køkkenet") og formuleringer uden kønsbøjning af tillægsord ("sat i stand", ikke "som ny/nyt").
+
+## 2026-12-10 — Milepæl 3
+
+- **Kæledyr er dekoration** (Peters ønske): de går frit rundt i huset, men giver ingen mønter eller XP. Når man kæler, kommer der hjerter, et lille hop, en lyd og en toast.
+- **Fire husdyr:** kat (Misse), hund (Bølle), kanin (Trampe), marsvin (Pip) — `House/Pets.swift`.
+- **Husdyr fra start:** spilleren vælger det første kæledyr lige efter velkomstgaven (popup, kan ikke springes over). Har en gemt fil fået gaven men intet dyr, spørges der ved opstart.
+- **Et nyt kæledyr flytter ind, hver gang et rum åbnes** (`GameBalance.petCapacity` = 1 + åbnede rum). Med badeværelse, soveværelse og have bor alle fire der til sidst. Dyrene er gratis, så de rører ikke ved møntbalancen fra milepæl 2.
+- **Gemmes:** `GameState.pets` (rækkefølgen de flyttede ind i). Hvor dyrene står, gemmes ikke — de spredes tilfældigt ved opstart.
+- **Adfærd** (`PetNode`, styret fra scenens `update`, ingen `SKAction.run`): står stille → går et sted hen → sover (med z'er) → går ud ad siden af rummet og dukker op i kanten af et andet åbent rum (også haven). Hver art har sit eget tempo, hop og søvnighed.
+- **Dyrene går på en linje foran møblerne** (`RoomNode.petWalkway`), så de aldrig gemmer sig bag dem. Tryk på et dyr har forrang over møbler.

@@ -72,6 +72,18 @@ final class RoomNode: SKNode {
         content.addChild(node)
     }
 
+    /// Pets walk on a line just in front of the furniture.
+    var petWalkway: PetWalkway {
+        let inset: CGFloat = room.isOutdoor ? 50 : 40
+        let y = room.isOutdoor ? -rect.height / 2 + 12 : floorY - 64
+        return PetWalkway(y: y, minX: -rect.width / 2 + inset, maxX: rect.width / 2 - inset)
+    }
+
+    func addPet(_ pet: SKNode) {
+        pet.zPosition = 12
+        content.addChild(pet)
+    }
+
     // MARK: - Renovation
 
     /// Swaps the worn interior for the renovated one (cross-fade, sparkles, the dust settles).

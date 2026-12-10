@@ -112,6 +112,14 @@ enum GameBalance {
     static func repairCost(for object: HouseObjectID) -> Int { economy(for: object).repairCost }
     static func repairReward(for object: HouseObjectID) -> Reward { Reward(xp: economy(for: object).repairXP) }
 
+    // MARK: - Pets
+
+    /// How many pets live in the house: the one picked at the start, plus one per room opened since.
+    /// Pets are free; they are a reward for growing the home, not a coin sink.
+    static func petCapacity(unlockedRooms: Set<RoomID>) -> Int {
+        1 + unlockedRooms.subtracting(startingRooms).count
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25

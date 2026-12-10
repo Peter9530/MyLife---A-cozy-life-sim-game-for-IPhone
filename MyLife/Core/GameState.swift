@@ -16,6 +16,8 @@ struct GameState: Codable, Equatable, Sendable {
     var repairedObjects: Set<HouseObjectID>
     /// Rooms where every object is repaired. The completion bonus is paid once, when a room is added here.
     var completedRooms: Set<RoomID>
+    /// The pets living in the house, in the order they moved in.
+    var pets: [PetKind]
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -33,6 +35,7 @@ extension GameState {
             cleanedObjects: [],
             repairedObjects: [],
             completedRooms: [],
+            pets: [],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -59,6 +62,12 @@ extension GameState {
         repairedObjects = try Self.decodeSet(container, .repairedObjects) ?? fresh.repairedObjects
         completedRooms = try Self.decodeSet(container, .completedRooms) ?? fresh.completedRooms
         flags = try Self.decodeSet(container, .flags) ?? fresh.flags
+        if let rawPets = try container.decodeIfPresent([String].self, forKey: .pets) {
+            var seen: Set<PetKind> = []
+            pets = rawPets.compactMap(PetKind.init(rawValue:)).filter { seen.insert($0).inserted }
+        } else {
+            pets = fresh.pets
+        }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt

@@ -233,6 +233,7 @@ struct RenovationTests {
     @Test @MainActor func nextGoalWalksThroughTheRoom() {
         let store = GameStore(saveService: nil)
         store.claimWelcomeGift(from: nil)
+        store.choosePet(.cat)
         #expect(store.nextGoal.icon == "bubbles.and.sparkles.fill")
         for object in HouseObjectID.objects(in: .livingRoom) {
             clean(object, in: store)

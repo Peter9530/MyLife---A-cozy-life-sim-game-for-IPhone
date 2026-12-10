@@ -9,6 +9,8 @@ enum PopupKind: Equatable, Identifiable {
     case repair(HouseObjectID)
     case unlockRoom(RoomID)
     case roomComplete(RoomID)
+    case choosePet
+    case petArrived(PetKind)
 
     var id: String {
         switch self {
@@ -18,13 +20,15 @@ enum PopupKind: Equatable, Identifiable {
         case .repair(let object): "repair-\(object.rawValue)"
         case .unlockRoom(let room): "unlockRoom-\(room.rawValue)"
         case .roomComplete(let room): "roomComplete-\(room.rawValue)"
+        case .choosePet: "choosePet"
+        case .petArrived(let pet): "petArrived-\(pet.rawValue)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
         case .settings, .confirmReset, .repair, .unlockRoom: true
-        case .levelUp, .roomComplete: false
+        case .levelUp, .roomComplete, .choosePet, .petArrived: false
         }
     }
 }
@@ -95,6 +99,10 @@ final class GameStore {
         if loaded == nil {
             saveService?.save(initial)
         }
+        // A save from before pets existed (or the app closed before choosing): ask now.
+        if initial.flags.contains(.welcomeGiftClaimed) && initial.needsFirstPet {
+            popup = .choosePet
+        }
     }
 
     // MARK: - Derived values
@@ -123,7 +131,8 @@ final class GameStore {
             rooms: rooms,
             objects: objects,
             scrubs: scrubs,
-            showsWelcomeGift: !state.flags.contains(.welcomeGiftClaimed)
+            showsWelcomeGift: !state.flags.contains(.welcomeGiftClaimed),
+            pets: state.pets
         )
     }
 
@@ -131,6 +140,9 @@ final class GameStore {
     var nextGoal: NextGoal {
         if !state.flags.contains(.welcomeGiftClaimed) {
             return NextGoal(icon: "gift.fill", text: String(localized: "Åbn din velkomstgave i stuen"))
+        }
+        if state.needsFirstPet {
+            return NextGoal(icon: "pawprint.fill", text: String(localized: "Vælg dit første kæledyr"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -234,7 +246,35 @@ final class GameStore {
             }
         case .tappedLockedRoom(let room, let point):
             tapLockedRoom(room, at: point)
+        case .tappedPet(let pet):
+            petPet(pet)
         }
+    }
+
+    // MARK: - Pets
+
+    /// Picks the first pet (from the popup shown after the welcome gift).
+    func choosePet(_ pet: PetKind) {
+        guard state.adoptFirstPet(pet) else { return }
+        if popup == .choosePet { dismissPopup() }
+        feedback.play(.pet)
+        feedback.haptic(.success)
+        let name = String(localized: pet.petName)
+        showToast(String(localized: "\(name) er flyttet ind!"), icon: "heart.fill")
+        // Older saves may already have opened rooms: their pets arrive right away.
+        for newcomer in state.welcomeNewPets() {
+            presentAfterRewards(.petArrived(newcomer))
+        }
+        persist()
+    }
+
+    /// Petting is pure joy: hearts and a happy sound, no rewards.
+    func petPet(_ pet: PetKind) {
+        guard state.pets.contains(pet) else { return }
+        feedback.play(.pet)
+        feedback.haptic(.light)
+        let name = String(localized: pet.petName)
+        showToast(String(localized: "\(name) er glad for dig"), icon: "heart.fill")
     }
 
     // MARK: - Cleaning & repairing
@@ -338,11 +378,15 @@ final class GameStore {
             showToast(String(localized: "Du har åbnet \(name)!"), icon: "lock.open.fill")
             let origin = actionOrigin
             actionOrigin = nil
+            let newcomers = state.welcomeNewPets()
             let reward = GameBalance.unlockReward(for: room)
             if reward.isEmpty {
                 persist()
             } else {
                 grant(reward, from: origin)
+            }
+            for pet in newcomers {
+                presentAfterRewards(.petArrived(pet))
             }
         case .cannotAfford:
             notEnoughCoins()
@@ -356,6 +400,9 @@ final class GameStore {
         state.flags.insert(.welcomeGiftClaimed)
         feedback.haptic(.medium)
         grant(GameBalance.welcomeGift, from: point)
+        if state.needsFirstPet {
+            presentAfterRewards(.choosePet)
+        }
     }
 
     // MARK: - Menus
@@ -461,13 +508,25 @@ final class GameStore {
         }
     }
 
+    /// Shows a popup once the flying coins and XP have landed (right away if nothing is flying).
+    private func presentAfterRewards(_ kind: PopupKind) {
+        if flights.isEmpty {
+            present(kind)
+        } else {
+            pendingPopups.append(kind)
+        }
+    }
+
     private func show(_ kind: PopupKind) {
         popup = kind
         switch kind {
         case .levelUp, .roomComplete:
             feedback.play(.levelUp)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom:
+        case .petArrived:
+            feedback.play(.pet)
+            feedback.haptic(.success)
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet:
             break
         }
     }

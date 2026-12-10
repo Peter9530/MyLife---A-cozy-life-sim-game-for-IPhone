@@ -79,6 +79,49 @@ enum SceneEffects {
         }
     }
 
+    /// Little hearts floating up from a happy pet.
+    static func hearts(at point: CGPoint, in parent: SKNode, count: Int = 6) {
+        let emitter = SKEmitterNode()
+        emitter.particleTexture = HouseArt.heartParticle()
+        emitter.particleBirthRate = 30
+        emitter.numParticlesToEmit = count
+        emitter.particleLifetime = 1.3
+        emitter.particleLifetimeRange = 0.3
+        emitter.particlePositionRange = CGVector(dx: 40, dy: 10)
+        emitter.emissionAngle = .pi / 2
+        emitter.emissionAngleRange = .pi / 3
+        emitter.particleSpeed = 90
+        emitter.particleSpeedRange = 30
+        emitter.particleAlphaSequence = SKKeyframeSequence(keyframeValues: [0.0, 1.0, 1.0, 0.0], times: [0, 0.15, 0.7, 1])
+        emitter.particleScale = 0.55
+        emitter.particleScaleRange = 0.2
+        emitter.particleColor = PaletteUI.coral
+        emitter.particleColorBlendFactor = 1
+        emitter.position = point
+        emitter.zPosition = 60
+        parent.addChild(emitter)
+        emitter.run(.sequence([.wait(forDuration: 2.5), .removeFromParent()]))
+    }
+
+    /// One "z" drifting up from a sleeping pet.
+    static func sleepyZ(at point: CGPoint, in parent: SKNode) {
+        let label = SKLabelNode(text: "z")
+        label.fontName = "AvenirNext-Heavy"
+        label.fontSize = 30
+        label.fontColor = .white
+        label.position = point
+        label.zPosition = 60
+        label.alpha = 0
+        label.setScale(0.6)
+        parent.addChild(label)
+        let rise = SKAction.moveBy(x: 24, y: 50, duration: 1.8)
+        rise.timingMode = .easeOut
+        label.run(.sequence([
+            .group([rise, .scale(to: 1.2, duration: 1.8), .sequence([.fadeIn(withDuration: 0.3), .wait(forDuration: 0.9), .fadeOut(withDuration: 0.6)])]),
+            .removeFromParent(),
+        ]))
+    }
+
     /// Slow floating dust in run-down rooms.
     static func dustMotes(size: CGSize) -> SKEmitterNode {
         let emitter = SKEmitterNode()
