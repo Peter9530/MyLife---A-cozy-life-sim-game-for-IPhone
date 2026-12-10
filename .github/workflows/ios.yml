@@ -72,8 +72,20 @@ jobs:
           for node in data.get("testNodes", []):
               walk(node, [])
           EOF
+          mkdir -p crashes
           for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -3); do
-            echo "=== $f"; head -c 12000 "$f"; echo
+            cp "$f" crashes/
+            echo "=== $f"
+            python3 - "$f" <<'EOF'
+          import json, sys
+          text = open(sys.argv[1]).read()
+          report = json.loads(text[text.index("\n") + 1:])
+          print(report.get("exception"), report.get("termination", {}).get("indicator"))
+          thread = report["threads"][report.get("faultingThread", 0)]
+          for frame in thread["frames"][:40]:
+              where = f'{frame.get("sourceFile", "")}:{frame.get("sourceLine", "")}' if "sourceFile" in frame else ""
+              print("  ", frame.get("symbol", "?")[:200], where)
+          EOF
           done
 
       - name: Release archive (TestFlight readiness, unsigned)
@@ -99,4 +111,5 @@ jobs:
             test.log
             archive.log
             tests.json
+            crashes/
           if-no-files-found: ignore
