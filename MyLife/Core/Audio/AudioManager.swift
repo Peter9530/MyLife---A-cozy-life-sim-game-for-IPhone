@@ -1,7 +1,7 @@
 import AVFoundation
 
 enum SoundEffect: String, CaseIterable, Sendable {
-    case tap, pop, coin, sparkle, levelUp, error, unlock
+    case tap, pop, coin, sparkle, levelUp, error, unlock, scrub, repair
 }
 
 enum MusicTrack: String, Sendable {
@@ -168,6 +168,13 @@ final class AudioManager {
             [Note(frequency: 784.0, start: 0, duration: 0.14, volume: 0.25),
              Note(frequency: 1046.5, start: 0.09, duration: 0.14, volume: 0.25),
              Note(frequency: 1318.5, start: 0.18, duration: 0.4, volume: 0.27)]
+        case .scrub:
+            [Note(frequency: 1760.0, start: 0, duration: 0.05, volume: 0.14),
+             Note(frequency: 2093.0, start: 0.05, duration: 0.06, volume: 0.12)]
+        case .repair:
+            [Note(frequency: 392.0, start: 0, duration: 0.07, volume: 0.3),
+             Note(frequency: 392.0, start: 0.13, duration: 0.07, volume: 0.3),
+             Note(frequency: 1568.0, start: 0.26, duration: 0.35, volume: 0.22)]
         }
     }
 

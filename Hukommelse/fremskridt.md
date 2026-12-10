@@ -1,6 +1,31 @@
 # Fremskridt
 
-## Nuværende milepæl: 2 — Slidt hus: rengøring, reparation, oplåsning af rum
+## Nuværende milepæl: 3 — Kæledyr
+
+## Milepæl 2 — Slidt hus: rengøring, reparation, oplåsning af rum
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48576595832): build + 48/48 tests bestået (20 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Bemærk: heller ikke denne milepæl er set i simulatoren af et menneske endnu. Placeringer af møbler/bobler og den kodetegnede grafik kan trænge til finpudsning, når Peter har prøvet den.
+
+### Færdigt
+- 16 møbler fordelt på 5 rum, hver med trinene snavset → rent → repareret (`House/HouseObject.swift`, `Economy/Renovation.swift`)
+- Rengøring: 3 tryk pr. møbel med sæbebobler; snavset falmer for hvert tryk; giver mønter + XP
+- Reparation: popup med pris og XP; poof-effekt, og møblet skifter til renoveret grafik
+- Rum sat i stand: engangsbonus, fejrings-popup, og rummet cross-fader til renoveret interiør (støvet forsvinder)
+- Oplåsning: niveau + åbne rum sat i stand + mønter; låste rum viser "Niveau X" eller "Tryk for at åbne"; brædderne falder af
+- Popup-kø (fejring og level-up overskriver ikke hinanden)
+- "Næste mål" guider: gør rent i rummet (x/y) → reparér … → tryk på hængelåsen → nå niveau X
+- Kodetegnet grafik: alle 16 møbler i slidt + renoveret udgave, bobler med ikon, snavspletter, sæbebobler, havebed slidt/renoveret
+- Lyde: `scrub`, `repair` (syntetiserede pladsholdere)
+- Tests: regler, GameStore-flow, gem/indlæs af nye felter og en gennemspilning af hele huset (balance uden blindgyder)
+- `docs/ART_AND_AUDIO.md` opdateret med nye asset-navne og størrelser
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-3` fra `main`.
+2. Start milepæl 3: kæledyr. Afklar først med Peter, hvilke dyr og hvad man gør med dem (fodre, kæle, lege?). Ingen energi/timere, jf. beslutningerne.
+3. Overvej samtidig, om huset selv (facade/tag) skal have en renoveret udgave, når alle rum er sat i stand. Det er endnu ikke lavet.
+
 
 ## Milepæl 1 — Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
 
@@ -23,13 +48,9 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 - Tests: progression, økonomi, gem/indlæs (Swift Testing)
 - CI: `.github/workflows/ios.yml` (test + unsigned Release-arkiv)
 
-### Næste skridt (præcist)
-1. Opret branch `milestone-2` fra `main`.
-2. Start milepæl 2: rengøring + reparation + oplåsning af rum (gør møblerne i stue/køkken til interaktive objekter med "rundown → renovated"-tilstande; `RoomCondition` og asset-navne er allerede forberedt).
-
 ## Milepæle
 1. [x] Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
-2. [ ] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
+2. [x] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
 3. [ ] Kæledyr
 4. [ ] Madlavning + butik
 5. [ ] Gæster med ønsker

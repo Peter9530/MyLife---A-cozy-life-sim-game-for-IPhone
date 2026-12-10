@@ -18,6 +18,9 @@ struct SaveLoadTests {
         state.coins = 4_321
         state.totalXP = 777
         state.unlockedRooms.insert(.bathroom)
+        state.cleanedObjects = [.sofa, .rug, .bathtub]
+        state.repairedObjects = [.sofa]
+        state.completedRooms = [.kitchen]
         state.flags.insert(.welcomeGiftClaimed)
         state.settings.musicOn = false
         state.lastPlayedAt = Date(timeIntervalSinceReferenceDate: 2_000)
@@ -61,6 +64,27 @@ struct SaveLoadTests {
         #expect(state.unlockedRooms == GameBalance.startingRooms)
         #expect(state.flags == [.welcomeGiftClaimed])
         #expect(state.settings == GameSettings())
+        #expect(state.cleanedObjects.isEmpty)
+        #expect(state.repairedObjects.isEmpty)
+        #expect(state.completedRooms.isEmpty)
+    }
+
+    @Test func unknownObjectsFromNewerBuildsAreSkipped() throws {
+        let json = Data(#"{"cleanedObjects": ["sofa", "hotTub"], "repairedObjects": ["piano"], "completedRooms": ["attic", "kitchen"]}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.cleanedObjects == [.sofa])
+        #expect(state.repairedObjects.isEmpty)
+        #expect(state.completedRooms == [.kitchen])
+    }
+
+    @Test func renovationProgressSurvivesARelaunch() {
+        let store = GameStore(saveService: service)
+        for _ in 0..<GameBalance.scrubsToClean {
+            store.tapObject(.rug, at: nil)
+        }
+        store.repair(.rug)
+        let relaunched = GameStore(saveService: service)
+        #expect(relaunched.state.stage(of: .rug) == .repaired)
     }
 
     @Test func storeLoadsExistingSaveOnLaunch() {

@@ -7,11 +7,11 @@ import UIKit
 /// name to `Assets.xcassets` replaces the placeholder (see `docs/ART_AND_AUDIO.md`).
 @MainActor
 enum HouseArt {
-    private static var art: ArtProvider { ArtProvider.shared }
+    static var art: ArtProvider { ArtProvider.shared }
 
     /// Desaturating "dust" mixed into everything that is still run-down.
-    private static var grime: UIColor { UIColor(hex: 0x9C8B7E) }
-    private static var darkWood: UIColor { UIColor(hex: 0x6E4E38) }
+    static var grime: UIColor { UIColor(hex: 0x9C8B7E) }
+    static var darkWood: UIColor { UIColor(hex: 0x6E4E38) }
 
     // MARK: - Room styles
 
@@ -506,45 +506,15 @@ enum HouseArt {
 
     // MARK: - Garden
 
+    /// The garden plot: a dirt bed. The fence, bench and mailbox are separate objects (see `HouseArt+Props`).
     static func garden(condition: RoomCondition) -> SKTexture {
         art.texture("house_garden_\(condition.rawValue)", size: HouseLayout.gardenSize) { _, size in
             let rundown = condition == .rundown
             var rng = SeededRandom(seed: seed(for: .garden))
-            let wood = rundown ? UIColor(hex: 0xD9C2A3).mixed(with: grime, amount: 0.35) : UIColor(hex: 0xF5E6D0)
 
-            // Dirt bed.
             let bed = CGRect(x: 20, y: size.height - 96, width: size.width - 40, height: 80)
             box(bed, radius: 26, color: UIColor(hex: 0x9A7458).mixed(with: grime, amount: rundown ? 0.2 : 0))
 
-            // Fence.
-            let railY: [CGFloat] = [size.height - 170, size.height - 128]
-            for y in railY {
-                box(CGRect(x: 8, y: y, width: size.width - 16, height: 12), radius: 5, color: wood.darker(0.08))
-            }
-            var x: CGFloat = 16
-            var index = 0
-            while x < size.width - 30 {
-                let broken = rundown && (index == 3 || index == 7)
-                let height: CGFloat = broken ? 70 : 120
-                let picket = UIBezierPath()
-                let top = size.height - 90 - height
-                picket.move(to: CGPoint(x: x, y: size.height - 90))
-                picket.addLine(to: CGPoint(x: x, y: top + 12))
-                picket.addLine(to: CGPoint(x: x + 13, y: top))
-                picket.addLine(to: CGPoint(x: x + 26, y: top + 12))
-                picket.addLine(to: CGPoint(x: x + 26, y: size.height - 90))
-                picket.close()
-                if rundown && index == 5 {
-                    let tilt = CGAffineTransform(translationX: x + 13, y: size.height - 90).rotated(by: 0.3).translatedBy(x: -(x + 13), y: -(size.height - 90))
-                    picket.apply(tilt)
-                }
-                Draw.fill(picket, wood)
-                Draw.stroke(picket, wood.darker(0.35), width: 3)
-                x += 38
-                index += 1
-            }
-
-            // Weeds and stones.
             if rundown {
                 for _ in 0..<26 {
                     let point = CGPoint(x: rng.value(30...(size.width - 30)), y: rng.value((size.height - 90)...(size.height - 22)))
@@ -553,6 +523,25 @@ enum HouseArt {
                 for _ in 0..<5 {
                     let stone = CGRect(x: rng.value(30...(size.width - 60)), y: rng.value((size.height - 80)...(size.height - 30)), width: 26, height: 16)
                     box(stone, radius: 8, color: UIColor(hex: 0xAFA59A))
+                }
+            } else {
+                // Neat grass edge and rows of flowers.
+                Draw.stroke(UIBezierPath(roundedRect: bed.insetBy(dx: -2, dy: -2), cornerRadius: 28), PaletteUI.grassDeep, width: 6)
+                let colors = [UIColor(hex: 0xFFC2CF), PaletteUI.butter, PaletteUI.lavender, UIColor.white, PaletteUI.coral]
+                var index = 0
+                for row in 0..<2 {
+                    var x = bed.minX + 30 + CGFloat(row) * 22
+                    let y = bed.minY + 26 + CGFloat(row) * 30
+                    while x < bed.maxX - 24 {
+                        let stem = UIBezierPath()
+                        stem.move(to: CGPoint(x: x, y: y + 14))
+                        stem.addLine(to: CGPoint(x: x, y: y))
+                        Draw.stroke(stem, PaletteUI.grassDeep, width: 3)
+                        Draw.fill(UIBezierPath(ovalIn: CGRect(x: x - 9, y: y + 6, width: 9, height: 6)), PaletteUI.grass)
+                        flower(at: CGPoint(x: x, y: y), color: colors[index % colors.count])
+                        index += 1
+                        x += 44
+                    }
                 }
             }
         }
@@ -565,145 +554,6 @@ enum HouseArt {
             path.addQuadCurve(to: CGPoint(x: point.x + dx, y: point.y - height), controlPoint: CGPoint(x: point.x + dx * 0.2, y: point.y - height * 0.6))
         }
         Draw.stroke(path, UIColor(hex: 0x7F9A55), width: 3.5)
-    }
-
-    // MARK: - Props (run-down versions)
-
-    static func sofa() -> SKTexture {
-        art.texture("prop_sofa_rundown", size: CGSize(width: 240, height: 140)) { _, _ in
-            let fabric = UIColor(hex: 0xE59A8C).mixed(with: grime, amount: 0.4)
-            box(CGRect(x: 22, y: 10, width: 196, height: 72), radius: 24, color: fabric.darker(0.08))
-            box(CGRect(x: 16, y: 64, width: 208, height: 46), radius: 14, color: fabric)
-            Draw.fill(UIBezierPath(rect: CGRect(x: 119, y: 68, width: 2, height: 38)), fabric.darker(0.25))
-            box(CGRect(x: 0, y: 46, width: 44, height: 70), radius: 18, color: fabric.darker(0.04))
-            box(CGRect(x: 196, y: 46, width: 44, height: 70), radius: 18, color: fabric.darker(0.04))
-            box(CGRect(x: 10, y: 104, width: 220, height: 18), radius: 8, color: fabric.darker(0.22))
-            box(CGRect(x: 26, y: 120, width: 12, height: 18), radius: 3, color: darkWood)
-            box(CGRect(x: 202, y: 120, width: 12, height: 18), radius: 3, color: darkWood)
-            // Patch with stitches.
-            let patch = CGRect(x: 54, y: 26, width: 36, height: 28)
-            box(patch, radius: 4, color: UIColor(hex: 0x9FB8C9))
-            let stitch = UIBezierPath(roundedRect: patch.insetBy(dx: 4, dy: 4), cornerRadius: 2)
-            stitch.setLineDash([4, 3], count: 2, phase: 0)
-            Draw.stroke(stitch, UIColor(white: 1, alpha: 0.8), width: 1.5)
-            // Torn seat with stuffing.
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 150, y: 74, width: 36, height: 14)), UIColor(hex: 0xF4EEE6))
-            Draw.stroke(UIBezierPath(ovalIn: CGRect(x: 150, y: 74, width: 36, height: 14)), fabric.darker(0.3), width: 2)
-        }
-    }
-
-    static func rug() -> SKTexture {
-        art.texture("prop_rug_rundown", size: CGSize(width: 300, height: 70)) { _, size in
-            let color = UIColor(hex: 0xE7B7A9).mixed(with: grime, amount: 0.4)
-            let outer = CGRect(x: 4, y: 6, width: size.width - 8, height: size.height - 12)
-            Draw.fill(UIBezierPath(ovalIn: outer), color.darker(0.12))
-            Draw.fill(UIBezierPath(ovalIn: outer.insetBy(dx: 14, dy: 7)), color)
-            Draw.stroke(UIBezierPath(ovalIn: outer.insetBy(dx: 28, dy: 14)), color.lighter(0.25), width: 3)
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 180, y: 24, width: 50, height: 20)), UIColor(hex: 0x7A5A3A, alpha: 0.25))
-        }
-    }
-
-    static func floorLamp() -> SKTexture {
-        art.texture("prop_lamp_rundown", size: CGSize(width: 80, height: 200)) { ctx, _ in
-            box(CGRect(x: 18, y: 184, width: 44, height: 12), radius: 6, color: darkWood)
-            Draw.fill(UIBezierPath(rect: CGRect(x: 37, y: 58, width: 6, height: 128)), darkWood)
-            ctx.saveGState()
-            ctx.translateBy(x: 40, y: 40)
-            ctx.rotate(by: -0.18)
-            let shade = UIBezierPath()
-            shade.move(to: CGPoint(x: -18, y: -30))
-            shade.addLine(to: CGPoint(x: 18, y: -30))
-            shade.addLine(to: CGPoint(x: 32, y: 18))
-            shade.addLine(to: CGPoint(x: -32, y: 18))
-            shade.close()
-            let shadeColor = PaletteUI.butter.mixed(with: grime, amount: 0.45)
-            Draw.fill(shade, shadeColor)
-            Draw.stroke(shade, shadeColor.darker(0.35), width: 3)
-            let tear = UIBezierPath()
-            tear.move(to: CGPoint(x: 8, y: 18))
-            tear.addLine(to: CGPoint(x: 14, y: 2))
-            tear.addLine(to: CGPoint(x: 20, y: 18))
-            tear.close()
-            Draw.fill(tear, UIColor(hex: 0x4A3628, alpha: 0.7))
-            ctx.restoreGState()
-        }
-    }
-
-    static func pictureFrame() -> SKTexture {
-        art.texture("prop_picture_rundown", size: CGSize(width: 90, height: 74)) { ctx, _ in
-            let outer = CGRect(x: 4, y: 4, width: 82, height: 66)
-            box(outer, radius: 6, color: UIColor(hex: 0xB0855E).mixed(with: grime, amount: 0.3))
-            let inner = outer.insetBy(dx: 9, dy: 9)
-            Draw.linearGradient(ctx, in: inner, colors: [UIColor(hex: 0xBFD9E6), UIColor(hex: 0xE6D9C6)])
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: inner.minX - 10, y: inner.maxY - 18, width: inner.width + 20, height: 34)), PaletteUI.grass.mixed(with: grime, amount: 0.4))
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: inner.maxX - 22, y: inner.minY + 6, width: 14, height: 14)), PaletteUI.butter)
-            let crack = UIBezierPath()
-            crack.move(to: CGPoint(x: inner.minX + 8, y: inner.minY))
-            crack.addLine(to: CGPoint(x: inner.minX + 22, y: inner.midY))
-            crack.addLine(to: CGPoint(x: inner.minX + 14, y: inner.maxY))
-            Draw.stroke(crack, UIColor(white: 1, alpha: 0.85), width: 1.5)
-        }
-    }
-
-    static func fridge() -> SKTexture {
-        art.texture("prop_fridge_rundown", size: CGSize(width: 100, height: 210)) { _, _ in
-            let body = UIColor(hex: 0xF1E6D2).mixed(with: grime, amount: 0.35)
-            box(CGRect(x: 6, y: 4, width: 88, height: 202), radius: 18, color: body)
-            Draw.fill(UIBezierPath(rect: CGRect(x: 8, y: 74, width: 84, height: 3)), body.darker(0.3))
-            box(CGRect(x: 72, y: 26, width: 8, height: 34), radius: 4, color: body.darker(0.25))
-            box(CGRect(x: 72, y: 92, width: 8, height: 50), radius: 4, color: body.darker(0.25))
-            for spot in [CGRect(x: 18, y: 160, width: 16, height: 10), CGRect(x: 40, y: 182, width: 22, height: 9), CGRect(x: 20, y: 40, width: 10, height: 8)] {
-                Draw.fill(UIBezierPath(ovalIn: spot), UIColor(hex: 0xB0703F, alpha: 0.45))
-            }
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 30, y: 100, width: 16, height: 14)), PaletteUI.coral)
-        }
-    }
-
-    static func counter() -> SKTexture {
-        art.texture("prop_counter_rundown", size: CGSize(width: 210, height: 124)) { _, _ in
-            let wood = UIColor(hex: 0xA8D1C0).mixed(with: grime, amount: 0.4)
-            box(CGRect(x: 4, y: 30, width: 202, height: 92), radius: 10, color: wood)
-            for index in 0..<3 {
-                let door = CGRect(x: 12 + CGFloat(index) * 66, y: 40, width: 58, height: 74)
-                if index == 2 {
-                    Draw.fill(UIBezierPath(roundedRect: door, cornerRadius: 6), UIColor(hex: 0x3B2A20, alpha: 0.7))
-                    let ajar = UIBezierPath()
-                    ajar.move(to: CGPoint(x: door.maxX, y: door.minY))
-                    ajar.addLine(to: CGPoint(x: door.maxX + 8, y: door.minY + 6))
-                    ajar.addLine(to: CGPoint(x: door.maxX + 8, y: door.maxY - 6))
-                    ajar.addLine(to: CGPoint(x: door.maxX, y: door.maxY))
-                    ajar.close()
-                    Draw.fill(ajar, wood.darker(0.15))
-                } else {
-                    box(door, radius: 6, color: wood.lighter(0.08))
-                    box(CGRect(x: door.midX - 10, y: door.minY + 10, width: 20, height: 6), radius: 3, color: darkWood)
-                }
-            }
-            box(CGRect(x: 0, y: 18, width: 210, height: 18), radius: 6, color: UIColor(hex: 0xE9DCC6).mixed(with: grime, amount: 0.3))
-            // Stack of dirty plates.
-            for index in 0..<3 {
-                let plate = CGRect(x: 30 - CGFloat(index) * 2, y: 10 - CGFloat(index) * 6, width: 44 + CGFloat(index) * 4, height: 9)
-                box(plate, radius: 4, color: UIColor(hex: 0xF4F1EA))
-            }
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 40, y: 0, width: 14, height: 6)), UIColor(hex: 0x9C7A4A, alpha: 0.7))
-        }
-    }
-
-    static func stove() -> SKTexture {
-        art.texture("prop_stove_rundown", size: CGSize(width: 110, height: 128)) { ctx, _ in
-            let body = UIColor(hex: 0xE9E4DE).mixed(with: grime, amount: 0.35)
-            box(CGRect(x: 4, y: 16, width: 102, height: 110), radius: 12, color: body)
-            box(CGRect(x: 4, y: 8, width: 102, height: 14), radius: 5, color: body.darker(0.2))
-            for x in [24, 76] as [CGFloat] {
-                Draw.fill(UIBezierPath(ovalIn: CGRect(x: x - 16, y: 4, width: 32, height: 9)), UIColor(hex: 0x3B3B3B))
-            }
-            for index in 0..<4 {
-                Draw.fill(UIBezierPath(ovalIn: CGRect(x: 16 + CGFloat(index) * 22, y: 28, width: 12, height: 12)), body.darker(0.4))
-            }
-            let window = CGRect(x: 20, y: 56, width: 70, height: 46)
-            Draw.linearGradient(ctx, in: window, colors: [UIColor(hex: 0x4E4A46), UIColor(hex: 0x2C2926)], clip: UIBezierPath(roundedRect: window, cornerRadius: 8))
-            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 60, y: 90, width: 40, height: 26)), UIColor(hex: 0x2C2926, alpha: 0.35))
-        }
     }
 
     // MARK: - Locks, labels & items
@@ -807,7 +657,62 @@ enum HouseArt {
         }
     }
 
+    // MARK: - Hints
+
+    /// Speech-bubble hint floating over an object ("scrub me", "repair me").
+    static func actionBubble(icon: String, tint: UIColor) -> SKTexture {
+        art.texture("ui_bubble_\(icon)", size: CGSize(width: 76, height: 84)) { _, _ in
+            let circle = CGRect(x: 4, y: 2, width: 68, height: 68)
+            let tail = UIBezierPath()
+            tail.move(to: CGPoint(x: 26, y: 60))
+            tail.addLine(to: CGPoint(x: 38, y: 81))
+            tail.addLine(to: CGPoint(x: 50, y: 60))
+            tail.close()
+            Draw.fill(UIBezierPath(ovalIn: circle.offsetBy(dx: 0, dy: 3)), UIColor(white: 0, alpha: 0.18))
+            Draw.fill(tail, .white)
+            Draw.stroke(tail, tint, width: 4)
+            Draw.fill(UIBezierPath(ovalIn: circle), .white)
+            Draw.stroke(UIBezierPath(ovalIn: circle.insetBy(dx: 2, dy: 2)), tint, width: 4)
+            let configuration = UIImage.SymbolConfiguration(pointSize: 30, weight: .bold)
+            if let base = UIImage(systemName: icon, withConfiguration: configuration) {
+                let symbol = base.withTintColor(tint, renderingMode: .alwaysOriginal)
+                let symbolSize = symbol.size
+                symbol.draw(in: CGRect(x: circle.midX - symbolSize.width / 2, y: circle.midY - symbolSize.height / 2,
+                                       width: symbolSize.width, height: symbolSize.height))
+            }
+        }
+    }
+
     // MARK: - Effects
+
+    /// Tint mixed into dirty objects (fades away as they are scrubbed).
+    static var grimeTint: UIColor { UIColor(hex: 0x7A6450) }
+
+    /// A brown smudge laid over dirty objects.
+    static func grimeSplotch() -> SKTexture {
+        art.texture("fx_grime", size: CGSize(width: 64, height: 40)) { _, _ in
+            let blobs = [
+                CGRect(x: 4, y: 10, width: 34, height: 22),
+                CGRect(x: 22, y: 4, width: 30, height: 24),
+                CGRect(x: 30, y: 16, width: 30, height: 20),
+            ]
+            for blob in blobs {
+                Draw.fill(UIBezierPath(ovalIn: blob), UIColor(hex: 0x6B5039, alpha: 0.32))
+            }
+            for dot in [CGPoint(x: 8, y: 6), CGPoint(x: 56, y: 8), CGPoint(x: 14, y: 34), CGPoint(x: 50, y: 36)] {
+                Draw.fill(UIBezierPath(ovalIn: CGRect(x: dot.x - 2.5, y: dot.y - 2.5, width: 5, height: 5)), UIColor(hex: 0x5A4334, alpha: 0.45))
+            }
+        }
+    }
+
+    static func soapBubble() -> SKTexture {
+        art.texture("fx_bubble", size: CGSize(width: 48, height: 48)) { _, _ in
+            let circle = CGRect(x: 4, y: 4, width: 40, height: 40)
+            Draw.fill(UIBezierPath(ovalIn: circle), UIColor(hex: 0xDFF3FF, alpha: 0.35))
+            Draw.stroke(UIBezierPath(ovalIn: circle), UIColor(white: 1, alpha: 0.95), width: 3)
+            Draw.fill(UIBezierPath(ovalIn: CGRect(x: 13, y: 11, width: 10, height: 7)), UIColor(white: 1, alpha: 0.95))
+        }
+    }
 
     static func sparkle() -> SKTexture {
         art.texture("fx_sparkle", size: CGSize(width: 64, height: 64)) { ctx, _ in
@@ -852,7 +757,7 @@ enum HouseArt {
     // MARK: - Helpers
 
     /// Filled rounded rect with the darker cartoon outline used on all props.
-    private static func box(_ rect: CGRect, radius: CGFloat, color: UIColor) {
+    static func box(_ rect: CGRect, radius: CGFloat, color: UIColor) {
         let path = UIBezierPath(roundedRect: rect, cornerRadius: radius)
         Draw.fill(path, color)
         Draw.stroke(UIBezierPath(roundedRect: rect.insetBy(dx: 1.25, dy: 1.25), cornerRadius: max(0, radius - 1)), color.darker(0.32), width: 2.5)

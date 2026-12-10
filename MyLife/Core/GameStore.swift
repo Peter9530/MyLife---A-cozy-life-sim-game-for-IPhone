@@ -6,19 +6,25 @@ enum PopupKind: Equatable, Identifiable {
     case settings
     case levelUp(level: Int)
     case confirmReset
+    case repair(HouseObjectID)
+    case unlockRoom(RoomID)
+    case roomComplete(RoomID)
 
     var id: String {
         switch self {
         case .settings: "settings"
         case .levelUp(let level): "levelUp-\(level)"
         case .confirmReset: "confirmReset"
+        case .repair(let object): "repair-\(object.rawValue)"
+        case .unlockRoom(let room): "unlockRoom-\(room.rawValue)"
+        case .roomComplete(let room): "roomComplete-\(room.rawValue)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset: true
-        case .levelUp: false
+        case .settings, .confirmReset, .repair, .unlockRoom: true
+        case .levelUp, .roomComplete: false
         }
     }
 }
@@ -58,6 +64,8 @@ final class GameStore {
     var popup: PopupKind?
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
+    /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
+    private(set) var scrubs: [HouseObjectID: Int] = [:]
     var showsDesignGallery = false
 
     /// Window-space centers of the HUD's coin icon and level star (reported by the HUD).
@@ -68,7 +76,12 @@ final class GameStore {
     private let feedback: any FeedbackPlaying
     @ObservationIgnored private var toastTask: Task<Void, Never>?
     @ObservationIgnored private var safetySyncTask: Task<Void, Never>?
-    @ObservationIgnored private var pendingLevelUp: Int?
+    /// Popups waiting for the one on screen to close.
+    @ObservationIgnored private var popupQueue: [PopupKind] = []
+    /// Popups to show once the flying rewards have landed (level-ups, room celebrations).
+    @ObservationIgnored private var pendingPopups: [PopupKind] = []
+    /// Where the tap that opened a repair/unlock popup happened, so the reward flies from there.
+    @ObservationIgnored private var actionOrigin: CGPoint?
 
     init(saveService: SaveService?, feedback: any FeedbackPlaying = SilentFeedback()) {
         let loaded = saveService?.load()
@@ -91,9 +104,25 @@ final class GameStore {
     }
 
     var houseSnapshot: HouseSnapshot {
-        HouseSnapshot(
-            unlockedRooms: state.unlockedRooms,
-            level: state.level,
+        var rooms: [RoomID: RoomVisualState] = [:]
+        for room in RoomID.allCases {
+            switch state.unlockStatus(for: room) {
+            case .unlocked:
+                rooms[room] = .open(renovated: state.isRenovated(room))
+            case .available(let cost):
+                rooms[room] = .unlockable(cost: cost)
+            case .needsLevel, .needsRenovatedRooms:
+                rooms[room] = .locked(level: room.unlockLevel)
+            }
+        }
+        var objects: [HouseObjectID: ObjectStage] = [:]
+        for object in HouseObjectID.allCases {
+            objects[object] = state.stage(of: object)
+        }
+        return HouseSnapshot(
+            rooms: rooms,
+            objects: objects,
+            scrubs: scrubs,
             showsWelcomeGift: !state.flags.contains(.welcomeGiftClaimed)
         )
     }
@@ -103,13 +132,28 @@ final class GameStore {
         if !state.flags.contains(.welcomeGiftClaimed) {
             return NextGoal(icon: "gift.fill", text: String(localized: "Åbn din velkomstgave i stuen"))
         }
-        let level = state.level
-        let upcoming = RoomID.allCases
-            .filter { !state.unlockedRooms.contains($0) && $0.unlockLevel > level }
-            .min { $0.unlockLevel < $1.unlockLevel }
-        if let room = upcoming {
-            let name = String(localized: room.displayName)
-            return NextGoal(icon: "lock.open.fill", text: String(localized: "Nå niveau \(room.unlockLevel) for at åbne \(name)"))
+        // Work left in the open rooms, one room at a time: first clean, then repair.
+        for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
+            let objects = HouseObjectID.objects(in: room)
+            let dirty = objects.filter { state.stage(of: $0) == .dirty }
+            let roomName = String(localized: room.definiteName)
+            if !dirty.isEmpty {
+                let done = objects.count - dirty.count
+                return NextGoal(icon: "bubbles.and.sparkles.fill",
+                                text: String(localized: "Gør rent i \(roomName) (\(done)/\(objects.count))"))
+            }
+            if let object = objects.first(where: { state.stage(of: $0) == .clean }) {
+                let name = String(localized: object.definiteName)
+                return NextGoal(icon: "hammer.fill", text: String(localized: "Reparér \(name)"))
+            }
+        }
+        // Everything open is done: point at the next room.
+        if let room = state.nextLockedRoom {
+            let name = String(localized: room.definiteName)
+            if case .available = state.unlockStatus(for: room) {
+                return NextGoal(icon: "lock.open.fill", text: String(localized: "Tryk på hængelåsen og åbn \(name)"))
+            }
+            return NextGoal(icon: "lock.fill", text: String(localized: "Nå niveau \(room.unlockLevel) for at åbne \(name)"))
         }
         return NextGoal(icon: "heart.fill", text: String(localized: "Gør huset til dit drømmehjem"))
     }
@@ -123,11 +167,11 @@ final class GameStore {
         let result = state.apply(reward)
         persist()
         if result.didLevelUp {
-            pendingLevelUp = result.newLevel
+            pendingPopups.append(.levelUp(level: result.newLevel))
         }
         guard let origin else {
             syncDisplayed()
-            presentPendingLevelUp()
+            presentPendingPopups()
             return
         }
         if reward.coins > 0 {
@@ -146,12 +190,10 @@ final class GameStore {
     @discardableResult
     func spend(_ price: Int) -> Bool {
         guard state.spend(price) else {
-            feedback.play(.error)
-            feedback.haptic(.warning)
-            showToast(String(localized: "Du har ikke mønter nok"), icon: "exclamationmark.circle.fill")
+            notEnoughCoins()
             return false
         }
-        displayedCoins = state.coins
+        displayedCoins = max(0, displayedCoins - price)
         persist()
         return true
     }
@@ -171,7 +213,7 @@ final class GameStore {
         feedback.haptic(.light)
         if flights.isEmpty {
             syncDisplayed()
-            presentPendingLevelUp()
+            presentPendingPopups()
         }
     }
 
@@ -181,15 +223,131 @@ final class GameStore {
         switch event {
         case .tappedWelcomeGift(let point):
             claimWelcomeGift(from: point)
+        case .tappedObject(let object, let point):
+            tapObject(object, at: point)
         case .tappedRoom(let room):
             feedback.haptic(.selection)
-            let name = String(localized: room.displayName)
-            showToast(String(localized: "\(name) trænger til en kærlig hånd"), icon: "paintbrush.fill")
-        case .tappedLockedRoom(let room):
+            if state.isRenovated(room) {
+                showToast(String(localized: "Så hyggeligt her!"), icon: "heart.fill")
+            } else {
+                showToast(String(localized: "Tryk på tingene for at gøre rent og reparere"), icon: "hand.tap.fill")
+            }
+        case .tappedLockedRoom(let room, let point):
+            tapLockedRoom(room, at: point)
+        }
+    }
+
+    // MARK: - Cleaning & repairing
+
+    /// Scrubs a dirty object, or offers to repair a clean one.
+    func tapObject(_ object: HouseObjectID, at point: CGPoint?) {
+        guard state.unlockedRooms.contains(object.room) else { return }
+        switch state.stage(of: object) {
+        case .dirty:
+            scrub(object, at: point)
+        case .clean:
+            feedback.haptic(.selection)
+            actionOrigin = point
+            present(.repair(object))
+        case .repaired:
+            feedback.play(.pop)
+            feedback.haptic(.selection)
+        }
+    }
+
+    private func scrub(_ object: HouseObjectID, at point: CGPoint?) {
+        let count = (scrubs[object] ?? 0) + 1
+        feedback.play(.scrub)
+        guard count >= GameBalance.scrubsToClean else {
+            scrubs[object] = count
+            feedback.haptic(.light)
+            return
+        }
+        scrubs[object] = nil
+        guard let reward = state.clean(object) else { return }
+        feedback.haptic(.medium)
+        if reward.isEmpty {
+            persist()
+        } else {
+            grant(reward, from: point)
+        }
+    }
+
+    /// Pays for a repair (from the repair popup). Finishing a room adds its bonus and a celebration.
+    func repair(_ object: HouseObjectID) {
+        let cost = GameBalance.repairCost(for: object)
+        switch state.repair(object) {
+        case .repaired(let completedRoom):
+            if popup == .repair(object) { dismissPopup() }
+            displayedCoins = max(0, displayedCoins - cost)
+            feedback.play(.repair)
+            feedback.haptic(.success)
+            var reward = GameBalance.repairReward(for: object)
+            if let room = completedRoom {
+                reward = reward + GameBalance.completionBonus(for: room)
+                pendingPopups.append(.roomComplete(room))
+            }
+            let origin = actionOrigin
+            actionOrigin = nil
+            if reward.isEmpty {
+                persist()
+                presentPendingPopups()
+            } else {
+                grant(reward, from: origin)
+            }
+        case .cannotAfford:
+            notEnoughCoins()
+        case .notAvailable:
+            if popup == .repair(object) { dismissPopup() }
+        }
+    }
+
+    // MARK: - Opening rooms
+
+    func tapLockedRoom(_ room: RoomID, at point: CGPoint?) {
+        let name = String(localized: room.definiteName)
+        switch state.unlockStatus(for: room) {
+        case .unlocked:
+            return
+        case .needsLevel(let level):
             feedback.play(.error)
             feedback.haptic(.warning)
-            let name = String(localized: room.displayName)
-            showToast(String(localized: "\(name) låses op på niveau \(room.unlockLevel)"), icon: "lock.fill")
+            let title = String(localized: room.displayName)
+            showToast(String(localized: "\(title) låses op på niveau \(level)"), icon: "lock.fill")
+        case .needsRenovatedRooms:
+            feedback.play(.error)
+            feedback.haptic(.warning)
+            showToast(String(localized: "Sæt dine andre rum i stand, før du åbner \(name)"), icon: "hammer.fill")
+        case .available:
+            feedback.haptic(.selection)
+            actionOrigin = point
+            present(.unlockRoom(room))
+        }
+    }
+
+    /// Pays for and opens a room (from the unlock popup).
+    func unlockRoom(_ room: RoomID) {
+        let cost = GameBalance.unlockCost(for: room)
+        switch state.unlock(room) {
+        case .unlocked:
+            if popup == .unlockRoom(room) { dismissPopup() }
+            displayedCoins = max(0, displayedCoins - cost)
+            feedback.play(.unlock)
+            feedback.haptic(.success)
+            let name = String(localized: room.definiteName)
+            showToast(String(localized: "Du har åbnet \(name)!"), icon: "lock.open.fill")
+            let origin = actionOrigin
+            actionOrigin = nil
+            let reward = GameBalance.unlockReward(for: room)
+            if reward.isEmpty {
+                persist()
+            } else {
+                grant(reward, from: origin)
+            }
+        case .cannotAfford:
+            notEnoughCoins()
+        case .notAvailable:
+            if popup == .unlockRoom(room) { dismissPopup() }
         }
     }
 
@@ -206,8 +364,21 @@ final class GameStore {
         popup = .settings
     }
 
+    /// Shows a popup now, or right after the one on screen closes.
+    func present(_ kind: PopupKind) {
+        if popup == nil {
+            show(kind)
+        } else {
+            popupQueue.append(kind)
+        }
+    }
+
     func dismissPopup() {
-        popup = nil
+        if popupQueue.isEmpty {
+            popup = nil
+        } else {
+            show(popupQueue.removeFirst())
+        }
     }
 
     func showComingSoon(_ feature: LocalizedStringResource) {
@@ -235,7 +406,10 @@ final class GameStore {
     func resetGame() {
         state = GameState.newGame()
         flights.removeAll()
-        pendingLevelUp = nil
+        scrubs.removeAll()
+        popupQueue.removeAll()
+        pendingPopups.removeAll()
+        actionOrigin = nil
         syncDisplayed()
         popup = nil
         feedback.apply(state.settings)
@@ -279,12 +453,29 @@ final class GameStore {
         displayedXP = state.totalXP
     }
 
-    private func presentPendingLevelUp() {
-        guard let level = pendingLevelUp else { return }
-        pendingLevelUp = nil
-        popup = .levelUp(level: level)
-        feedback.play(.levelUp)
-        feedback.haptic(.success)
+    private func presentPendingPopups() {
+        let waiting = pendingPopups
+        pendingPopups.removeAll()
+        for kind in waiting {
+            present(kind)
+        }
+    }
+
+    private func show(_ kind: PopupKind) {
+        popup = kind
+        switch kind {
+        case .levelUp, .roomComplete:
+            feedback.play(.levelUp)
+            feedback.haptic(.success)
+        case .settings, .confirmReset, .repair, .unlockRoom:
+            break
+        }
+    }
+
+    private func notEnoughCoins() {
+        feedback.play(.error)
+        feedback.haptic(.warning)
+        showToast(String(localized: "Du har ikke mønter nok"), icon: "exclamationmark.circle.fill")
     }
 
     /// If the flight overlay is never shown (e.g. app backgrounded), make sure the HUD still catches up.
@@ -296,7 +487,7 @@ final class GameStore {
             if !self.flights.isEmpty {
                 self.flights.removeAll()
                 self.syncDisplayed()
-                self.presentPendingLevelUp()
+                self.presentPendingPopups()
             }
         }
     }
