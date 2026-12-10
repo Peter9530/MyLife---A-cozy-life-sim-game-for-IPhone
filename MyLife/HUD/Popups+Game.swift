@@ -38,6 +38,10 @@ struct PopupHost: View {
             UnlockRoomPopup(room: room)
         case .roomComplete(let room):
             RoomCompletePopup(room: room)
+        case .choosePet:
+            ChoosePetPopup()
+        case .petArrived(let pet):
+            PetArrivedPopup(pet: pet)
         }
     }
 }

@@ -8,6 +8,7 @@ enum HouseSceneEvent: Sendable {
     case tappedObject(HouseObjectID, screenPoint: CGPoint)
     case tappedRoom(RoomID)
     case tappedLockedRoom(RoomID, screenPoint: CGPoint)
+    case tappedPet(PetKind)
 }
 
 /// How a room looks from the outside.
@@ -25,6 +26,7 @@ struct HouseSnapshot: Equatable, Sendable {
     var objects: [HouseObjectID: ObjectStage]
     var scrubs: [HouseObjectID: Int]
     var showsWelcomeGift: Bool
+    var pets: [PetKind]
 }
 
 /// The player's house: a dollhouse cut-away on a grassy hill, with pan, pinch-zoom and taps.
@@ -39,6 +41,9 @@ final class HouseScene: SKScene {
     private var clouds: [SKSpriteNode] = []
     private var roomNodes: [RoomID: RoomNode] = [:]
     private var objectNodes: [HouseObjectID: ObjectNode] = [:]
+    private var petNodes: [PetKind: PetNode] = [:]
+    /// Rooms the pets may wander in, in house order.
+    private var openRooms: [RoomID] = []
     private var giftNode: SKNode?
     private var snapshot: HouseSnapshot?
     private var isBuilt = false
@@ -262,6 +267,44 @@ final class HouseScene: SKScene {
         } else {
             removeWelcomeGift(animated: animated)
         }
+        applyPets(snapshot, animated: animated)
+    }
+
+    // MARK: - Pets
+
+    private func applyPets(_ snapshot: HouseSnapshot, animated: Bool) {
+        openRooms = RoomID.allCases.filter { room in
+            if case .open? = snapshot.rooms[room] { return true }
+            return false
+        }
+        for (kind, node) in petNodes where !snapshot.pets.contains(kind) {
+            node.removeFromParent()
+            petNodes[kind] = nil
+        }
+        for kind in snapshot.pets where petNodes[kind] == nil {
+            let node = PetNode(kind: kind)
+            petNodes[kind] = node
+            // Newcomers show up in the living room; on launch everyone is spread over the open rooms.
+            let room = animated ? RoomID.livingRoom : (openRooms.randomElement() ?? .livingRoom)
+            place(node, in: room)
+            if animated { node.arrive() }
+        }
+        for node in petNodes.values where !openRooms.contains(node.room) {
+            place(node, in: openRooms.first ?? .livingRoom)
+        }
+    }
+
+    private func place(_ pet: PetNode, in room: RoomID, fromEdge: Bool = false) {
+        guard let roomNode = roomNodes[room] else { return }
+        pet.removeFromParent()
+        roomNode.addPet(pet)
+        pet.enter(room: room, walkway: roomNode.petWalkway, fromEdge: fromEdge)
+    }
+
+    /// A pet walked out of its room: it comes in at the edge of another open room.
+    private func relocate(_ pet: PetNode) {
+        let others = openRooms.filter { $0 != pet.room }
+        place(pet, in: others.randomElement() ?? pet.room, fromEdge: true)
     }
 
     private func addWelcomeGift() {
@@ -338,6 +381,15 @@ final class HouseScene: SKScene {
         if isBuilt, currentTime >= nextSmokeTime {
             SceneEffects.smokePuff(from: chimneyTop, in: world)
             nextSmokeTime = currentTime + Double.random(in: 1.0...1.7)
+        }
+
+        // Wandering pets.
+        let canChangeRoom = openRooms.count > 1
+        for pet in petNodes.values {
+            pet.step(dt, canChangeRoom: canChangeRoom)
+            if pet.wantsNewRoom {
+                relocate(pet)
+            }
         }
     }
 
@@ -457,10 +509,15 @@ final class HouseScene: SKScene {
         var lockedRoom: RoomID?
         var room: RoomID?
         var object: ObjectNode?
+        var pet: PetNode?
         for node in nodes(at: point) {
             guard let name = node.name else { continue }
             if name == "tap.gift" {
                 tappedGift = true
+            } else if name.hasPrefix("tap.pet.") {
+                if let kind = PetKind(rawValue: String(name.dropFirst("tap.pet.".count))) {
+                    pet = petNodes[kind]
+                }
             } else if name.hasPrefix("tap.locked.") {
                 lockedRoom = RoomID(rawValue: String(name.dropFirst("tap.locked.".count)))
             } else if name.hasPrefix("tap.object.") {
@@ -477,6 +534,9 @@ final class HouseScene: SKScene {
         if tappedGift, let giftNode {
             giftNode.run(SceneEffects.squash())
             onEvent?(.tappedWelcomeGift(screenPoint: screenPoint(of: giftNode, offsetY: 50)))
+        } else if let pet {
+            pet.petted()
+            onEvent?(.tappedPet(pet.kind))
         } else if let lockedRoom, let roomNode = roomNodes[lockedRoom] {
             roomNode.shakeLock()
             onEvent?(.tappedLockedRoom(lockedRoom, screenPoint: screenPoint(of: roomNode)))

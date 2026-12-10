@@ -36,7 +36,7 @@ extension HouseArt {
         rundown ? UIColor(hex: hex).mixed(with: grime, amount: amount) : UIColor(hex: hex)
     }
 
-    private static func heart(in rect: CGRect) -> UIBezierPath {
+    static func heart(in rect: CGRect) -> UIBezierPath {
         let path = UIBezierPath()
         let w = rect.width
         let h = rect.height

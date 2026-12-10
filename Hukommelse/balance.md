@@ -23,3 +23,6 @@ Indtil der kommer jobs (milepæl 6), er rengøring den eneste indtægt. Derfor s
 
 - Margenerne er små med vilje (10–30 mønter, 10–55 XP), så spilleren hele tiden bruger det, der tjenes. Når jobs, gæster og madlavning kommer, kan tallene løsnes (milepæl 9).
 - Hvis XP-kurven eller oplåsningsniveauerne ændres, så kør testen. Ellers kan et rum blive uopnåeligt.
+
+## 2026-12-10 — Kæledyr (milepæl 3)
+- Kæledyr koster intet og giver intet (ren dekoration). Antal = 1 + antal åbnede rum ud over stue/køkken (maks 4).

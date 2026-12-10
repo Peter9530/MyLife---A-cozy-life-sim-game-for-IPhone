@@ -1,6 +1,26 @@
 # Fremskridt
 
-## Nuværende milepæl: 3 — Kæledyr
+## Nuværende milepæl: 4 — Madlavning + butik
+
+## Milepæl 3 — Kæledyr
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48579154626): build + 58/58 tests bestået (10 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Bemærk: ikke set i simulatoren endnu. Dyrenes tempo, størrelse og tegninger kan trænge til justering.
+
+### Færdigt
+- 4 husdyr (kat Misse, hund Bølle, kanin Trampe, marsvin Pip), ren dekoration (Peters ønske: "fri roaming i huset som pynt")
+- Første dyr vælges lige efter velkomstgaven; et nyt flytter ind, hver gang et rum åbnes (alle 4, når haven er åben)
+- Dyrene går frit rundt i de åbne rum og haven: står, går, sover med z'er, går ud ad rummet og ind i et andet
+- Tryk på et dyr: hjerter, hop, lyd og en toast ("Misse er glad for dig"); ingen belønning
+- Kodetegnet grafik (stående + sovende) for hvert dyr, hjerte-partikler, `sfx_pet`, popups til at vælge dyr og byde nye velkommen
+- Tests: regler for adoption/indflytning, GameStore-flow, gem/indlæs af `pets`
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-4` fra `main`.
+2. Afklar med Peter, hvordan madlavning og butik skal fungere (hvad sælger butikken, hvordan laver man mad, hvad bruges retterne til). Retter skal senere bruges til gæster (milepæl 5).
+3. Madlavning bliver nok den første gentagelige indtægt. Så kan de stramme marginer fra milepæl 2 løsnes (se `balance.md`).
+
 
 ## Milepæl 2 — Slidt hus: rengøring, reparation, oplåsning af rum
 
@@ -21,10 +41,8 @@ Bemærk: heller ikke denne milepæl er set i simulatoren af et menneske endnu. P
 - Tests: regler, GameStore-flow, gem/indlæs af nye felter og en gennemspilning af hele huset (balance uden blindgyder)
 - `docs/ART_AND_AUDIO.md` opdateret med nye asset-navne og størrelser
 
-### Næste skridt (præcist)
-1. Opret branch `milestone-3` fra `main`.
-2. Start milepæl 3: kæledyr. Afklar først med Peter, hvilke dyr og hvad man gør med dem (fodre, kæle, lege?). Ingen energi/timere, jf. beslutningerne.
-3. Overvej samtidig, om huset selv (facade/tag) skal have en renoveret udgave, når alle rum er sat i stand. Det er endnu ikke lavet.
+### Åbent punkt
+- Huset selv (facade/tag) har endnu ingen renoveret udgave, når alle rum er sat i stand.
 
 
 ## Milepæl 1 — Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
@@ -51,7 +69,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 ## Milepæle
 1. [x] Projektopsætning, designsystem, HUD, gemmesystem, tom husscene
 2. [x] Slidt hus: rengøring + reparation + oplåsning af rum, mønter og XP
-3. [ ] Kæledyr
+3. [x] Kæledyr
 4. [ ] Madlavning + butik
 5. [ ] Gæster med ønsker
 6. [ ] Jobs: neglesalon, derefter makeup

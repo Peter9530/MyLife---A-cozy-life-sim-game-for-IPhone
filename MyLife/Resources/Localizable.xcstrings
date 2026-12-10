@@ -1,6 +1,30 @@
 {
   "sourceLanguage" : "da",
   "strings" : {
+    "%@ er flyttet ind!" : {
+      "comment" : "Toast/popup when a pet moves in (pet's name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er flyttet ind!"
+          }
+        }
+      }
+    },
+    "%@ er glad for dig" : {
+      "comment" : "Toast when petting a pet (pet's name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er glad for dig"
+          }
+        }
+      }
+    },
     "%@ låses op på niveau %lld" : {
       "comment" : "Toast when tapping a locked room",
       "extractionState" : "manual",
@@ -153,6 +177,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Byen"
+          }
+        }
+      }
+    },
+    "Bølle" : {
+      "comment" : "The dog's name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bølle"
           }
         }
       }
@@ -361,6 +397,42 @@
         }
       }
     },
+    "Hund" : {
+      "comment" : "Pet kind",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hund"
+          }
+        }
+      }
+    },
+    "Huset er blevet større, så der er plads til en ny ven." : {
+      "comment" : "Pet arrived popup text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huset er blevet større, så der er plads til en ny ven."
+          }
+        }
+      }
+    },
+    "Hvem skal flytte ind hos dig? De andre kommer, når huset bliver større." : {
+      "comment" : "Choose-pet popup text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvem skal flytte ind hos dig? De andre kommer, når huset bliver større."
+          }
+        }
+      }
+    },
     "Hyggeligt!" : {
       "comment" : "Room finished popup button",
       "extractionState" : "manual",
@@ -393,6 +465,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Indstillinger"
+          }
+        }
+      }
+    },
+    "Kanin" : {
+      "comment" : "Pet kind (rabbit)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanin"
+          }
+        }
+      }
+    },
+    "Kat" : {
+      "comment" : "Pet kind",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kat"
           }
         }
       }
@@ -541,6 +637,18 @@
         }
       }
     },
+    "Marsvin" : {
+      "comment" : "Pet kind (guinea pig)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marsvin"
+          }
+        }
+      }
+    },
     "Menu" : {
       "comment" : "HUD button: settings menu",
       "extractionState" : "manual",
@@ -549,6 +657,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menu"
+          }
+        }
+      }
+    },
+    "Misse" : {
+      "comment" : "The cat's name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misse"
           }
         }
       }
@@ -657,6 +777,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opgaver"
+          }
+        }
+      }
+    },
+    "Pip" : {
+      "comment" : "The guinea pig's name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pip"
           }
         }
       }
@@ -865,6 +997,18 @@
         }
       }
     },
+    "Trampe" : {
+      "comment" : "The rabbit's name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trampe"
+          }
+        }
+      }
+    },
     "Tryk for at åbne" : {
       "comment" : "Label on a locked room that can be opened now",
       "extractionState" : "manual",
@@ -913,6 +1057,18 @@
         }
       }
     },
+    "Velkommen!" : {
+      "comment" : "Pet arrived popup button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velkommen!"
+          }
+        }
+      }
+    },
     "Version %@" : {
       "comment" : "App version label",
       "extractionState" : "manual",
@@ -933,6 +1089,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "Vælg dit første kæledyr" : {
+      "comment" : "Next goal: pick the first pet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg dit første kæledyr"
+          }
+        }
+      }
+    },
+    "Vælg et kæledyr" : {
+      "comment" : "Choose-pet popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg et kæledyr"
           }
         }
       }

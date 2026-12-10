@@ -21,6 +21,7 @@ struct SaveLoadTests {
         state.cleanedObjects = [.sofa, .rug, .bathtub]
         state.repairedObjects = [.sofa]
         state.completedRooms = [.kitchen]
+        state.pets = [.dog, .cat]
         state.flags.insert(.welcomeGiftClaimed)
         state.settings.musicOn = false
         state.lastPlayedAt = Date(timeIntervalSinceReferenceDate: 2_000)
@@ -67,6 +68,21 @@ struct SaveLoadTests {
         #expect(state.cleanedObjects.isEmpty)
         #expect(state.repairedObjects.isEmpty)
         #expect(state.completedRooms.isEmpty)
+        #expect(state.pets.isEmpty)
+    }
+
+    @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
+        let json = Data(#"{"pets": ["rabbit", "dragon", "cat", "rabbit"]}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.pets == [.rabbit, .cat])
+    }
+
+    @Test func launchingWithoutAPetAsksForOne() {
+        var state = GameState.newGame()
+        state.flags.insert(.welcomeGiftClaimed)
+        service.save(state)
+        let store = GameStore(saveService: service)
+        #expect(store.popup == .choosePet)
     }
 
     @Test func unknownObjectsFromNewerBuildsAreSkipped() throws {

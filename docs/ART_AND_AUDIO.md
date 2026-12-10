@@ -29,7 +29,8 @@ If `Assets.xcassets` contains an image set with that exact name, it is used inst
 | `ui_bubble_<symbol>` | 76×84 | "Tap me" hint bubble over objects (`bubbles.and.sparkles.fill` = scrub, `hammer.fill` = repair) |
 | `item_welcome_gift` | 100×104 | First-launch gift box |
 | `ui_padlock` | 72×88 | Lock icon |
-| `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke`, `fx_bubble`, `fx_grime` | small | Particle textures, soap bubble, dirt smudge on dirty objects |
+| `pet_<kind>_stand`, `pet_<kind>_sleep` | cat 100×80, dog 116×92, rabbit 80×92, guineaPig 74×48 | Pets, side view **facing right** (flipped in code), feet on the bottom edge. `<kind>`: cat, dog, rabbit, guineaPig. The stand image is also used in the pet popups |
+| `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke`, `fx_bubble`, `fx_grime`, `fx_heart` | small | Particle textures, soap bubble, dirt smudge on dirty objects, heart (white, tinted in code) |
 
 Object sizes (points). Positions are in `HouseLayout.placement(for:)` (`MyLife/House/HouseObject.swift`):
 
@@ -64,6 +65,7 @@ Add a file anywhere inside the `MyLife/` folder (for example `MyLife/Resources/A
 | `sfx_unlock` | Room unlocked |
 | `sfx_scrub` | Scrubbing a dirty object |
 | `sfx_repair` | Object repaired |
+| `sfx_pet` | Petting a pet, a pet moving in |
 | `music_home` | Background music at home (loops) |
 
 Formats: `.caf`, `.wav`, `.m4a` or `.mp3`. Keep effects short (< 1 s) and music quiet (it plays at 45% volume and mixes with other audio).
