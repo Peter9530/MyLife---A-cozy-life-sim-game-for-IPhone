@@ -32,3 +32,6 @@
 ## 2026-12-10 — Milepæl 6
 - **Brug ikke key paths som funktioner inde i `#expect`** (fx `#expect(list.allSatisfy(\.isSticker))`). Makroen pakker kaldet ind, så det bliver et kast-kald uden `try` → "call can throw, but it is not marked with 'try'". Skriv en closure (`{ $0.isSticker }`), eller beregn værdien i en `let` først. `map(\.guest)` *inde i* et andet udtryk gik fint.
 - **Makro-fejl i CI-loggen** hedder fx `@__swiftmacro_11MyLifeTests0019JobTestsswift_…163_8_6expect…`. Tallet (163) peger cirka på linjen, men kan være én ved siden af — se på nabolinjerne også.
+
+## 2026-12-10 — Milepæl 7
+- **I `init(from:)` må en closure ikke røre `self`, før alle properties er sat** ("variable 'self.x' captured by a closure before being initialized"). Det gælder også `flatMap { ownedCarPaints.contains($0) }`. Læs ind i lokale `let`s først, og tildel properties til sidst.

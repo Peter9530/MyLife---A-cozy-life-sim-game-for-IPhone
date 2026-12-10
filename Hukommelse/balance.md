@@ -61,3 +61,7 @@ Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBal
 - En typisk neglevagt på niveau 1 (3 × 2★) giver 85 mønter / 37 XP. Det svarer omtrent til at lave pandekager 5 gange (overskud 17 pr. ret), men kræver ingen ingredienser.
 - Jobniveau: 2 / 5 / 9 / 14 vagter → niveau 2 / 3 / 4 / 5 (maks).
 - Farver: koral, rosa, himmelblå og mint fra start; lavendel niv. 2, citron niv. 3, guld niv. 4, kakao niv. 5. Pynt: prikker og hjerte fra start, stribe niv. 2, fransk spids niv. 3, stjerne niv. 4.
+
+## 2026-12-10 — Bil og garage (milepæl 7)
+- Billakker (pris / niveau / XP): rød 0 / 1 / 0, blå 120 / 1 / 15, grøn 160 / 3 / 20, gul 220 / 5 / 25, lilla 300 / 7 / 30, brun 380 / 9 / 35, guld 600 / 12 / 60. Rent kosmetisk — et sted at bruge mønter.
+- Bilen kører 260 kortpunkter i sekundet (`GameBalance.carSpeed`), så den længste tur tager ca. 2,5 s.
