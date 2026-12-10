@@ -17,6 +17,9 @@ enum PopupKind: Equatable, Identifiable {
     case dishReady(RecipeID, stars: Int)
     case guest(GuestID)
     case friendship(GuestID, level: Int)
+    case jobs
+    case jobLevelUp(JobID, level: Int)
+    case jobUnlocked(JobID)
 
     var id: String {
         switch self {
@@ -34,13 +37,16 @@ enum PopupKind: Equatable, Identifiable {
         case .dishReady(let recipe, let stars): "dishReady-\(recipe.rawValue)-\(stars)"
         case .guest(let guest): "guest-\(guest.rawValue)"
         case .friendship(let guest, let level): "friendship-\(guest.rawValue)-\(level)"
+        case .jobs: "jobs"
+        case .jobLevelUp(let job, let level): "jobLevelUp-\(job.rawValue)-\(level)"
+        case .jobUnlocked(let job): "jobUnlocked-\(job.rawValue)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest: true
-        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship: false
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobs: true
+        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked: false
         }
     }
 }
@@ -78,6 +84,8 @@ final class GameStore {
     private(set) var displayedCoins: Int
     private(set) var displayedXP: Int
     var popup: PopupKind?
+    /// The work shift on screen (not saved: closing the app ends it).
+    private(set) var activeShift: JobShift?
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
     /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
@@ -168,6 +176,9 @@ final class GameStore {
         }
         if !state.guests.isEmpty && state.friendship.isEmpty {
             return NextGoal(icon: "person.fill", text: String(localized: "Tryk på en gæst foran huset"))
+        }
+        if state.isRenovated(.livingRoom) && state.jobShifts.isEmpty && state.jobStatus(.nails) == .available {
+            return NextGoal(icon: "briefcase.fill", text: String(localized: "Tag en vagt i neglesalonen under Arbejde"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -275,6 +286,66 @@ final class GameStore {
             petPet(pet)
         case .tappedGuest(let guest):
             tapGuest(guest)
+        }
+    }
+
+    // MARK: - Jobs
+
+    func openJobs() {
+        feedback.haptic(.selection)
+        present(.jobs)
+    }
+
+    /// Starts a shift of customers (shown full screen until the pay is collected).
+    func startShift(_ job: JobID) {
+        var generator = SystemRandomNumberGenerator()
+        guard activeShift == nil, let shift = state.makeShift(job, using: &generator) else {
+            feedback.play(.error)
+            feedback.haptic(.warning)
+            return
+        }
+        if popup == .jobs { dismissPopup() }
+        feedback.play(.pop)
+        feedback.haptic(.medium)
+        activeShift = shift
+    }
+
+    /// A dab of polish or makeup.
+    func beautyBrush() {
+        feedback.play(.tap)
+        feedback.haptic(.light)
+    }
+
+    /// The current customer is done; their stars are kept until the pay is collected.
+    func finishCustomer(stars: Int) {
+        guard var shift = activeShift, !shift.isFinished else { return }
+        let stars = min(max(stars, 1), 3)
+        shift.stars.append(stars)
+        activeShift = shift
+        feedback.play(stars == 3 ? .sparkle : .pop)
+        feedback.haptic(stars == 3 ? .success : .medium)
+    }
+
+    /// Leaves the shift early: nothing is earned.
+    func quitShift() {
+        guard activeShift != nil else { return }
+        activeShift = nil
+        feedback.haptic(.selection)
+    }
+
+    /// Pays the finished shift and closes the job screen.
+    func collectShiftPay(from origin: CGPoint?) {
+        guard let shift = activeShift else { return }
+        activeShift = nil
+        guard let outcome = state.finishShift(shift) else { return }
+        feedback.play(.coin)
+        feedback.haptic(.success)
+        grant(outcome.reward, from: origin)
+        if let level = outcome.newJobLevel {
+            presentAfterRewards(.jobLevelUp(shift.job, level: level))
+        }
+        if let job = outcome.unlockedJob {
+            presentAfterRewards(.jobUnlocked(job))
         }
     }
 
@@ -655,6 +726,7 @@ final class GameStore {
 
     func resetGame() {
         state = GameState.newGame()
+        activeShift = nil
         flights.removeAll()
         scrubs.removeAll()
         popupQueue.removeAll()
@@ -731,13 +803,13 @@ final class GameStore {
     private func show(_ kind: PopupKind) {
         popup = kind
         switch kind {
-        case .levelUp, .roomComplete, .friendship:
+        case .levelUp, .roomComplete, .friendship, .jobLevelUp, .jobUnlocked:
             feedback.play(.levelUp)
             feedback.haptic(.success)
         case .petArrived:
             feedback.play(.pet)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest:
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobs:
             break
         }
     }

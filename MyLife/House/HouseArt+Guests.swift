@@ -38,7 +38,13 @@ extension HouseArt {
 
     // MARK: - Drawing
 
-    fileprivate struct GuestLook {
+    /// Skin and hair colours, so SwiftUI views (the makeup job) can match the guest.
+    static func guestColors(_ guest: GuestID) -> (skin: UIColor, hair: UIColor) {
+        let look = GuestLook.of(guest)
+        return (look.skin, look.hair)
+    }
+
+    struct GuestLook {
         enum Hair { case short, long, bun, cap }
 
         var skin: UIColor

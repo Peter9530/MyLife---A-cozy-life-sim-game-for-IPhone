@@ -85,6 +85,18 @@
         }
       }
     },
+    "%@ vil gerne have:" : {
+      "comment" : "Job screen: the customer's wish (customer name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vil gerne have:"
+          }
+        }
+      }
+    },
     "%@ åbner snart" : {
       "comment" : "Toast for features not built yet",
       "extractionState" : "manual",
@@ -109,6 +121,18 @@
         }
       }
     },
+    "%@: niveau %lld!" : {
+      "comment" : "Job level-up title (job name, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: niveau %lld!"
+          }
+        }
+      }
+    },
     "%lld besøg til næste hjerte" : {
       "comment" : "Visits until the next friendship heart",
       "extractionState" : "manual",
@@ -129,6 +153,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld stjerner"
+          }
+        }
+      }
+    },
+    "%lld vagter til næste niveau" : {
+      "comment" : "Shifts until the next job level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld vagter til næste niveau"
           }
         }
       }
@@ -201,6 +237,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuller"
+          }
+        }
+      }
+    },
+    "Arbejde" : {
+      "comment" : "HUD button and jobs popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbejde"
           }
         }
       }
@@ -373,6 +421,30 @@
         }
       }
     },
+    "Ca. pr. vagt:" : {
+      "comment" : "Typical pay per shift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ca. pr. vagt:"
+          }
+        }
+      }
+    },
+    "Citron" : {
+      "comment" : "Polish colour (yellow)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citron"
+          }
+        }
+      }
+    },
     "Designsystem" : {
       "comment" : "Debug-only button",
       "extractionState" : "manual",
@@ -405,6 +477,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Din bonus:"
+          }
+        }
+      }
+    },
+    "Din løn:" : {
+      "comment" : "Shift summary: total pay",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din løn:"
           }
         }
       }
@@ -481,6 +565,18 @@
         }
       }
     },
+    "En vagt er tre kunder. Lav det, de ønsker sig, og tjen mønter og XP." : {
+      "comment" : "Jobs popup intro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En vagt er tre kunder. Lav det, de ønsker sig, og tjen mønter og XP."
+          }
+        }
+      }
+    },
     "Fedt!" : {
       "comment" : "Level-up popup button",
       "extractionState" : "manual",
@@ -489,6 +585,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fedt!"
+          }
+        }
+      }
+    },
+    "Find det under Arbejde. Kunderne betaler mere end i neglesalonen." : {
+      "comment" : "New job unlocked: where to find it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find det under Arbejde. Kunderne betaler mere end i neglesalonen."
           }
         }
       }
@@ -517,6 +625,18 @@
         }
       }
     },
+    "Fransk spids" : {
+      "comment" : "Nail art (French tip)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fransk spids"
+          }
+        }
+      }
+    },
     "Freja" : {
       "comment" : "Guest name",
       "extractionState" : "manual",
@@ -541,6 +661,18 @@
         }
       }
     },
+    "Færdig" : {
+      "comment" : "Button: done with this customer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Færdig"
+          }
+        }
+      }
+    },
     "Godt!" : {
       "comment" : "Cooking step result",
       "extractionState" : "manual",
@@ -549,6 +681,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Godt!"
+          }
+        }
+      }
+    },
+    "Guld" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guld"
           }
         }
       }
@@ -681,6 +825,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hegn"
+          }
+        }
+      }
+    },
+    "Hent løn" : {
+      "comment" : "Button: collect pay",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent løn"
+          }
+        }
+      }
+    },
+    "Himmelblå" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Himmelblå"
+          }
+        }
+      }
+    },
+    "Hjerte" : {
+      "comment" : "Nail art / cheek sticker",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjerte"
           }
         }
       }
@@ -829,6 +1009,18 @@
         }
       }
     },
+    "Kakao" : {
+      "comment" : "Polish colour (brown)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kakao"
+          }
+        }
+      }
+    },
     "Kanin" : {
       "comment" : "Pet kind (rabbit)",
       "extractionState" : "manual",
@@ -877,6 +1069,18 @@
         }
       }
     },
+    "Kinder" : {
+      "comment" : "Accessibility: cheeks",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kinder"
+          }
+        }
+      }
+    },
     "Klædeskab" : {
       "comment" : "Object name (wardrobe)",
       "extractionState" : "manual",
@@ -913,6 +1117,18 @@
         }
       }
     },
+    "Koral" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koral"
+          }
+        }
+      }
+    },
     "Krydderurter" : {
       "comment" : "Decoration",
       "extractionState" : "manual",
@@ -925,6 +1141,18 @@
         }
       }
     },
+    "Kræver %@ niveau %lld" : {
+      "comment" : "Job needs another job's level (job name, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kræver %@ niveau %lld"
+          }
+        }
+      }
+    },
     "Kræver niveau %lld" : {
       "comment" : "Dish needs a higher level",
       "extractionState" : "manual",
@@ -933,6 +1161,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kræver niveau %lld"
+          }
+        }
+      }
+    },
+    "Kunde %lld af %lld" : {
+      "comment" : "Job screen: customer x of y",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunde %lld af %lld"
+          }
+        }
+      }
+    },
+    "Kunden er glad!" : {
+      "comment" : "Customer result, 2 stars",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunden er glad!"
+          }
+        }
+      }
+    },
+    "Kunderne betaler nu mere." : {
+      "comment" : "Job level-up: pay went up",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunderne betaler nu mere."
           }
         }
       }
@@ -1081,6 +1345,18 @@
         }
       }
     },
+    "Lavendel" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavendel"
+          }
+        }
+      }
+    },
     "Lidt skævt, men det går nok." : {
       "comment" : "Cooking step result (missed)",
       "extractionState" : "manual",
@@ -1117,6 +1393,18 @@
         }
       }
     },
+    "Læber" : {
+      "comment" : "Accessibility: lips",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læber"
+          }
+        }
+      }
+    },
     "Mads" : {
       "comment" : "Guest name",
       "extractionState" : "manual",
@@ -1125,6 +1413,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mads"
+          }
+        }
+      }
+    },
+    "Makeup-studie" : {
+      "comment" : "Job",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makeup-studie"
           }
         }
       }
@@ -1189,6 +1489,18 @@
         }
       }
     },
+    "Mint" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mint"
+          }
+        }
+      }
+    },
     "Misse" : {
       "comment" : "The cat's name",
       "extractionState" : "manual",
@@ -1249,6 +1561,30 @@
         }
       }
     },
+    "Negl %lld" : {
+      "comment" : "Accessibility: nail number",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negl %lld"
+          }
+        }
+      }
+    },
+    "Neglesalon" : {
+      "comment" : "Job",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neglesalon"
+          }
+        }
+      }
+    },
     "Niveau %lld" : {
       "comment" : "Player level (HUD, lock label)",
       "extractionState" : "manual",
@@ -1285,6 +1621,18 @@
         }
       }
     },
+    "Nyt job: %@" : {
+      "comment" : "New job unlocked (job name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyt job: %@"
+          }
+        }
+      }
+    },
     "Nyt spil startet" : {
       "comment" : "Toast after reset",
       "extractionState" : "manual",
@@ -1317,6 +1665,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nå niveau %lld for at åbne %@"
+          }
+        }
+      }
+    },
+    "Næste kunde" : {
+      "comment" : "Button: next customer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Næste kunde"
+          }
+        }
+      }
+    },
+    "Næsten. Kunden smiler alligevel." : {
+      "comment" : "Customer result, 1 star",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Næsten. Kunden smiler alligevel."
           }
         }
       }
@@ -1453,6 +1825,30 @@
         }
       }
     },
+    "Prikker" : {
+      "comment" : "Nail art",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prikker"
+          }
+        }
+      }
+    },
+    "Præcis som ønsket!" : {
+      "comment" : "Customer result, 3 stars",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Præcis som ønsket!"
+          }
+        }
+      }
+    },
     "Pynt" : {
       "comment" : "Shop tab: decorations",
       "extractionState" : "manual",
@@ -1501,6 +1897,30 @@
         }
       }
     },
+    "Rosa" : {
+      "comment" : "Polish colour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosa"
+          }
+        }
+      }
+    },
+    "Rouge" : {
+      "comment" : "Makeup tool: blush",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rouge"
+          }
+        }
+      }
+    },
     "Rummet er lukket" : {
       "comment" : "Decoration's room is still locked",
       "extractionState" : "manual",
@@ -1533,6 +1953,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sat op"
+          }
+        }
+      }
+    },
+    "Se lønnen" : {
+      "comment" : "Button: see the shift pay",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lønnen"
           }
         }
       }
@@ -1645,6 +2077,42 @@
         }
       }
     },
+    "Start vagt" : {
+      "comment" : "Button: start a shift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start vagt"
+          }
+        }
+      }
+    },
+    "Stjerne" : {
+      "comment" : "Nail art / cheek sticker",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stjerne"
+          }
+        }
+      }
+    },
+    "Stop vagten" : {
+      "comment" : "Accessibility: quit the shift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop vagten"
+          }
+        }
+      }
+    },
     "Stop!" : {
       "comment" : "Button: stop the marker",
       "extractionState" : "manual",
@@ -1653,6 +2121,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop!"
+          }
+        }
+      }
+    },
+    "Stribe" : {
+      "comment" : "Nail art",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stribe"
           }
         }
       }
@@ -1749,6 +2229,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sæt dine andre rum i stand, før du åbner %@"
+          }
+        }
+      }
+    },
+    "Tag en vagt i neglesalonen under Arbejde" : {
+      "comment" : "Next goal: first nail salon shift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag en vagt i neglesalonen under Arbejde"
           }
         }
       }
@@ -1897,6 +2389,30 @@
         }
       }
     },
+    "Vagtbonus" : {
+      "comment" : "Shift summary: bonus row",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vagtbonus"
+          }
+        }
+      }
+    },
+    "Vagten er slut" : {
+      "comment" : "Shift summary title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vagten er slut"
+          }
+        }
+      }
+    },
     "Velkommen!" : {
       "comment" : "Pet arrived popup button",
       "extractionState" : "manual",
@@ -1941,6 +2457,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "Viskelæder" : {
+      "comment" : "Tool: eraser",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viskelæder"
           }
         }
       }
@@ -2269,6 +2797,18 @@
         }
       }
     },
+    "Åbner på niveau %lld" : {
+      "comment" : "Job opens at player level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbner på niveau %lld"
+          }
+        }
+      }
+    },
     "Æble" : {
       "comment" : "Ingredient",
       "extractionState" : "manual",
@@ -2301,6 +2841,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Æg"
+          }
+        }
+      }
+    },
+    "Øjne" : {
+      "comment" : "Accessibility: eyes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Øjne"
           }
         }
       }
