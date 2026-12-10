@@ -107,3 +107,22 @@ Simuleret med en "typisk spiller" (Python-model under udviklingen, nu `BalanceTe
 - Salg: samme pris som markedet sælger for.
 - En fuld gård med æbler og alle dyr, set 3 gange om dagen, giver ca. 2.300 mønter om dagen — knap så meget som 25 minutters makeup-vagter på jobniveau 5 (`BalanceTests.aDayOnTheFarmIsABonusNextToPlaying`). Startgården (3 marker + høns) giver ca. 800 om dagen.
 - `BalanceTests` spiller nu også til niveau 40 med gården: den købes kort efter niveau 25, udvides undervejs, og der er mindst en fjerdedel af zoo-prisen ved niveau 40.
+
+## 2026-12-10 — Zoo'en (milepæl 11)
+Simuleret i `BalanceTests` (tallene ses nu i CI-loggen, se `læringer.md`): gården købes på niveau 25 og har 8 marker inden niveau 40. **Niveau 40 nås efter ca. 16½ times spil (dag 38) med ca. 85.000 mønter.** Gårdens XP gør det hurtigere end målet fra milepæl 9 (22–27 timer) — det er ok, for der er nu zoo'en efter niveau 40.
+
+- **Zoo'en: 150.000 → 90.000** (+400 XP), samme princip som gården: omtrent det, man har ved niveauet. Simulationen køber den på niveau 40, dag 40.
+
+| Dyr | Niveau | Pris | Mønter/t (glad) | Foder | XP pr. fodring |
+|---|---|---|---|---|---|
+| Pingviner | 40 | med zoo'en | 20 | 10 | 20 |
+| Aber | 41 | 2.500 | 30 | 15 | 25 |
+| Zebraer | 43 | 4.000 | 35 | 20 | 30 |
+| Giraffer | 45 | 6.000 | 40 | 25 | 35 |
+| Løver | 48 | 8.000 | 45 | 30 | 40 |
+| Elefanter | 50 | 12.000 | 50 | 35 | 50 |
+
+- Glad i 6 timer efter fodring; sulten giver 50 %. Kassen holder højst 8 timers billetter.
+- Med 3 besøg om dagen (kl. 0, 6, 12) er et dyr glad svarende til ca. 17 fulde timer om dagen. En fuld zoo giver ca. 3.300 mønter om dagen (en fuld gård ca. 2.300). Hvert dyr har tjent sig selv hjem på 5–16 dage. Zoo'en selv tager ca. 27 dage — den er et mål, ikke en investering (`BalanceTests.aDayAtTheZooIsAModestBonus`).
+- Simulationen: niveau 46 på dag 51 (ca. 22 timer) med 4 dyr og 14.000 billetmønter i alt.
+

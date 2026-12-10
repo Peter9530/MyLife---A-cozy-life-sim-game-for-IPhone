@@ -49,6 +49,18 @@
         }
       }
     },
+    "%@ er flyttet ind i zoo!" : {
+      "comment" : "Toast: zoo animal bought (animal)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er flyttet ind i zoo!"
+          }
+        }
+      }
+    },
     "%@ er flyttet ind på gården!" : {
       "comment" : "Toast: farm animal bought (animal)",
       "extractionState" : "manual",
@@ -277,6 +289,18 @@
         }
       }
     },
+    "%lld af %lld dyr" : {
+      "comment" : "Zoo header: animals owned of all",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld af %lld dyr"
+          }
+        }
+      }
+    },
     "%lld besøg til næste hjerte" : {
       "comment" : "Visits until the next friendship heart",
       "extractionState" : "manual",
@@ -309,6 +333,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld høstet i alt"
+          }
+        }
+      }
+    },
+    "%lld i timen" : {
+      "comment" : "Zoo animal: coins per hour",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld i timen"
           }
         }
       }
@@ -429,6 +465,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+%lld XP"
+          }
+        }
+      }
+    },
+    "Aber" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aber"
           }
         }
       }
@@ -633,6 +681,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bier"
+          }
+        }
+      }
+    },
+    "Billetkassen" : {
+      "comment" : "Zoo cash box title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Billetkassen"
           }
         }
       }
@@ -973,6 +1033,18 @@
         }
       }
     },
+    "Elefanter" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elefanter"
+          }
+        }
+      }
+    },
     "Elias" : {
       "comment" : "Friend name",
       "extractionState" : "manual",
@@ -1045,6 +1117,18 @@
         }
       }
     },
+    "Fodr %lld dyr i zoo" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fodr %lld dyr i zoo"
+          }
+        }
+      }
+    },
     "Fra" : {
       "comment" : "Toggle state off",
       "extractionState" : "manual",
@@ -1105,6 +1189,18 @@
         }
       }
     },
+    "Fuld efter %lld timer" : {
+      "comment" : "Zoo cash box: hours until full",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuld efter %lld timer"
+          }
+        }
+      }
+    },
     "Få %lld kæledyr" : {
       "comment" : "Goal (count)",
       "extractionState" : "manual",
@@ -1137,6 +1233,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Garage"
+          }
+        }
+      }
+    },
+    "Giraffer" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giraffer"
           }
         }
       }
@@ -1185,6 +1293,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giver %lld %@ på %@"
+          }
+        }
+      }
+    },
+    "Glad" : {
+      "comment" : "Accessibility: zoo animal is happy",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glad"
+          }
+        }
+      }
+    },
+    "Glad i %@" : {
+      "comment" : "Accessibility: zoo animal happy for (time)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glad i %@"
+          }
+        }
+      }
+    },
+    "Glade dyr lokker alle deres gæster. Sultne dyr kun halvdelen." : {
+      "comment" : "Zoo footer: how happiness works",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glade dyr lokker alle deres gæster. Sultne dyr kun halvdelen."
           }
         }
       }
@@ -1365,6 +1509,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hak!"
+          }
+        }
+      }
+    },
+    "Hav %lld dyr i zoo" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hav %lld dyr i zoo"
           }
         }
       }
@@ -1921,6 +2077,18 @@
         }
       }
     },
+    "Kassen er fuld. Tøm den!" : {
+      "comment" : "Zoo cash box is full",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kassen er fuld. Tøm den!"
+          }
+        }
+      }
+    },
     "Kat" : {
       "comment" : "Pet kind",
       "extractionState" : "manual",
@@ -2161,6 +2329,18 @@
         }
       }
     },
+    "Køb zoo'en" : {
+      "comment" : "Button: buy the zoo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køb zoo'en"
+          }
+        }
+      }
+    },
     "Køkken" : {
       "comment" : "Room name",
       "extractionState" : "manual",
@@ -2277,6 +2457,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kør til neglesalonen og tag en vagt"
+          }
+        }
+      }
+    },
+    "Kør til zoo og køb den" : {
+      "comment" : "Next goal: buy the zoo",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør til zoo og køb den"
           }
         }
       }
@@ -2469,6 +2661,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Læber"
+          }
+        }
+      }
+    },
+    "Løver" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Løver"
           }
         }
       }
@@ -2961,6 +3165,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perfekt!"
+          }
+        }
+      }
+    },
+    "Pingviner" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pingviner"
+          }
+        }
+      }
+    },
+    "Pingvinerne bor der allerede. Køb flere dyr, og giv dem mad, så de er glade. Glade dyr lokker flere gæster, og deres billetpenge samler sig i billetkassen." : {
+      "comment" : "Buy zoo popup text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pingvinerne bor der allerede. Køb flere dyr, og giv dem mad, så de er glade. Glade dyr lokker flere gæster, og deres billetpenge samler sig i billetkassen."
           }
         }
       }
@@ -3517,6 +3745,18 @@
         }
       }
     },
+    "Sulten" : {
+      "comment" : "Zoo animal is hungry",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulten"
+          }
+        }
+      }
+    },
     "Så" : {
       "comment" : "Button on an empty field: sow",
       "extractionState" : "manual",
@@ -3817,6 +4057,18 @@
         }
       }
     },
+    "Tøm" : {
+      "comment" : "Button: empty the cash box",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tøm"
+          }
+        }
+      }
+    },
     "Vagtbonus" : {
       "comment" : "Shift summary: bonus row",
       "extractionState" : "manual",
@@ -4009,6 +4261,18 @@
         }
       }
     },
+    "Zebraer" : {
+      "comment" : "Zoo animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zebraer"
+          }
+        }
+      }
+    },
     "Zoo" : {
       "comment" : "Town place: zoo",
       "extractionState" : "manual",
@@ -4029,6 +4293,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoo kan købes"
+          }
+        }
+      }
+    },
+    "Zoo'en er din!" : {
+      "comment" : "Toast: zoo bought",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoo'en er din!"
+          }
+        }
+      }
+    },
+    "Zoo'en er til salg" : {
+      "comment" : "Buy zoo popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoo'en er til salg"
           }
         }
       }

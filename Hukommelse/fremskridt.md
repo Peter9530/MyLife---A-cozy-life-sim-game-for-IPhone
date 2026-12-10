@@ -1,6 +1,26 @@
 # Fremskridt
 
-## Nuværende milepæl: 11 — Zoo
+## Nuværende milepæl: 12 — Polering + TestFlight-tjek
+
+## Milepæl 11 — Zoo
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48621006144): build + 196/196 tests bestået (15 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Første CI-forsøg: en compile-fejl (overlappende adgang) og to fejlede forventninger (zoo-prisen var for høj, og en test forventede udbetaling i `GameState`). Se `læringer.md`.
+Bemærk: ikke set i simulatoren endnu. Zoo-skærmen, billetkassen og dyrenes hop bør tjekkes.
+
+### Færdigt
+- "Zoo" på bykortet åbner på niveau 40 → popup "Zoo'en er til salg" (90.000) → zoo'en (fuld skærm)
+- Billetkassen: dyrenes gæster betaler i rigtig tid (højst 8 timer ad gangen) → "Tøm"
+- Dyr: pingviner fra start, 5 flere på niveau 41–50; "Fodr" gør dem glade i 6 timer (fuld pris), sultne giver det halve
+- Opgaver: daglig "Fodr 2 dyr i zoo" og målet "Hav 2/4/6 dyr i zoo"; "Næste mål": køb zoo'en
+- Balance: zoo-prisen sat efter simulationen med gården; `BalanceTests` spiller til niveau 46 med zoo'en, og tallene ses nu i CI-loggen
+- Tests: `ZooTests` (køb, billetter glad/sulten, kassens loft, ur stillet tilbage, dyr pr. niveau, opgaver, GameStore-flows), gem/indlæs af `zoo` (også beskadiget), bykortets zoo-status
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-12` fra `main`.
+2. Afklar med Peter, hvad polering skal dække (fx lyd/musik, animationer, tilgængelighed, app-ikon/launch screen, privatlivsmanifest, versionsnummer, bundle-id — det er stadig `com.YOURNAME.mylife`).
+3. TestFlight-tjek: arkivet bygger allerede unsigned i CI; signering og upload kræver Peters Apple-konto.
 
 ## Milepæl 10 — Gård
 
@@ -216,5 +236,5 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 8. [x] Besøg hos (simulerede) venner
 9. [x] Opgavesystem + balancering
 10. [x] Gård
-11. [ ] Zoo
+11. [x] Zoo
 12. [ ] Polering + TestFlight-tjek

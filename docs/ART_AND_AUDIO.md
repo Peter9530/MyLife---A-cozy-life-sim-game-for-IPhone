@@ -68,6 +68,8 @@ Ingredients and recipes (shop, kitchen and cooking popups) use **emoji as placeh
 
 The farm (`MyLife/Farm/FarmView.swift`) is SwiftUI with emoji placeholders: crops 🌾🍅🥔🍎 (`CropID.emoji`) and animals 🐔🐄🐝 (`FarmAnimal.emoji`); fields are drawn as brown soil with furrows. Planned asset names: `farm_crop_<id>_<stage>` (stage: sprout, growing, ripe; 128×128), `farm_animal_<id>` (128×128) and `farm_field` (soil, 180×120).
 
+The zoo (`MyLife/Zoo/ZooView.swift`) is SwiftUI with emoji placeholders: animals 🐧🐒🦓🦒🦁🐘 (`ZooAnimalID.emoji`) and the cash box 🎟️. Planned asset names: `zoo_animal_<id>` (128×128, a happy and a hungry pose: `zoo_animal_<id>_hungry`) and `zoo_cashbox` (128×128).
+
 - `ui_coin` — coin icon in the HUD and flying rewards (square)
 - `ui_xp` — XP star (square)
 

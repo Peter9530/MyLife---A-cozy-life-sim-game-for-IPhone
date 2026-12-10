@@ -407,7 +407,8 @@ private struct PantryRow: View {
     }
 }
 
-private struct SectionTitle: View {
+/// A section heading on the farm and zoo screens.
+struct SectionTitle: View {
     let text: LocalizedStringKey
 
     var body: some View {

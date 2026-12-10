@@ -29,3 +29,6 @@ build/
 __pycache__/
 .venv/
 venv/
+
+# Balance simulation output (BalanceTests)
+balance-report-*.txt

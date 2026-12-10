@@ -40,6 +40,8 @@ struct GameState: Codable, Equatable, Sendable {
     var dishesCooked: Int
     /// The farm (nil until bought).
     var farm: FarmState?
+    /// The zoo (nil until bought).
+    var zoo: ZooState?
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -70,6 +72,7 @@ extension GameState {
             achievementSteps: [:],
             dishesCooked: 0,
             farm: nil,
+            zoo: nil,
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -175,6 +178,7 @@ extension GameState {
         dishesCooked = max(0, (try? container.decodeIfPresent(Int.self, forKey: .dishesCooked)) ?? 0)
         // `FarmState` decodes leniently itself; `try?` only guards against a completely broken entry.
         farm = (try? container.decodeIfPresent(FarmState.self, forKey: .farm)) ?? nil
+        zoo = (try? container.decodeIfPresent(ZooState.self, forKey: .zoo)) ?? nil
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt

@@ -50,6 +50,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO > test.log 2>&1
           status=$?
           grep -E "error:|warning: .*(Sendable|actor|isolat)|Test run|✔|✘|passed|failed|\*\* (TEST|BUILD)" test.log | head -300
+          # The balance simulation writes its numbers to files (print from the test host doesn't reach test.log).
+          cat balance-report-*.txt 2>/dev/null || true
           exit $status
 
       - name: Crash details

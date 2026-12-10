@@ -70,6 +70,8 @@ struct PopupHost: View {
             TasksPopup()
         case .buyFarm:
             BuyFarmPopup()
+        case .buyZoo:
+            BuyZooPopup()
         }
     }
 }

@@ -45,3 +45,9 @@
 ## 2026-12-10 — Milepæl 10
 - **Når alle tests fejler på 0,000 s, er testprocessen gået ned** (en Swift-trap: indeks uden for listen, force-unwrap, overløb …). Én test vælter dem alle, og fejlen tilskrives en tilfældig test. `test.log` viser ikke hvorfor. Workflowet har derfor et trin "Crash details", der ved fejl udskriver xcresult-fejlbeskeder og den fejlende tråd fra crash-rapporten (`~/Library/Logs/DiagnosticReports/*.ips`) med fil og linje. Rapporterne lægges også i artefaktet `build-logs/crashes/`. Kig der først.
 - Fejlen her: `plant` stolede på `plotStage(...) == .empty`, men `plotStage` svarer også `.empty` for en mark, der ikke findes → `fields[99]` crashede. Tjek altid indekset selv, før du skriver i en liste.
+
+## 2026-12-10 — Milepæl 11
+- **`print` fra testene ses aldrig i CI** (testene kører i klonede simulatorer, og deres stdout kommer ikke i `test.log`). `BalanceTests` bruger derfor `reportBalance(_:)`, der også skriver linjen til en fil `balance-report-*.txt` i projektmappen (simulatoren kan skrive i værtens filsystem via `#filePath`). Workflowet udskriver filerne efter testene. De er i `.gitignore`.
+- **"overlapping accesses … requires exclusive access"**: `dict[key]?.x = max(dict[key]?.x ?? a, b)` læser og skriver den samme ordbog i én sætning. Læs værdien ind i en lokal `let` først.
+- **Spilregler på `GameState` returnerer belønningen; det er `GameStore`, der udbetaler den** (`grant`, så mønterne flyver til HUD'en). Tests på `GameState` skal altså ikke forvente, at mønterne allerede er lagt til (fx `collectZooCash`, `sellAll`, `buyFarm`).
+
