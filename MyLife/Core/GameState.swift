@@ -21,6 +21,10 @@ struct GameState: Codable, Equatable, Sendable {
     /// Ingredients in the pantry (missing key = none).
     var ingredients: [IngredientID: Int]
     var ownedDecor: Set<DecorID>
+    /// Guests waiting in front of the house, in arrival order.
+    var guests: [GuestVisit]
+    /// How many times each guest has been served.
+    var friendship: [GuestID: Int]
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -41,6 +45,8 @@ extension GameState {
             pets: [],
             ingredients: [:],
             ownedDecor: [],
+            guests: [],
+            friendship: [:],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -83,6 +89,28 @@ extension GameState {
             ingredients = fresh.ingredients
         }
         ownedDecor = try Self.decodeSet(container, .ownedDecor) ?? fresh.ownedDecor
+        // Waiting guests are easy to replace, so an unreadable list just starts empty.
+        if let rawGuests = (try? container.decodeIfPresent([[String: String]].self, forKey: .guests)) ?? nil {
+            var waiting: [GuestVisit] = []
+            for raw in rawGuests {
+                guard let guest = raw["guest"].flatMap(GuestID.init(rawValue:)),
+                      let wish = raw["wish"].flatMap(RecipeID.init(rawValue:)),
+                      !waiting.contains(where: { $0.guest == guest }) else { continue }
+                waiting.append(GuestVisit(guest: guest, wish: wish))
+            }
+            guests = waiting
+        } else {
+            guests = fresh.guests
+        }
+        if let rawFriendship = try container.decodeIfPresent([String: Int].self, forKey: .friendship) {
+            var serves: [GuestID: Int] = [:]
+            for (key, count) in rawFriendship {
+                if let guest = GuestID(rawValue: key), count > 0 { serves[guest] = count }
+            }
+            friendship = serves
+        } else {
+            friendship = fresh.friendship
+        }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
         lastPlayedAt = try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt) ?? fresh.lastPlayedAt

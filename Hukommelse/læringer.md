@@ -22,3 +22,9 @@
 - **Milepæl 4 kompilerede også i første CI-forsøg** (82 tests). Mønstre der virkede: `.task(id:)` til korte pauser i en SwiftUI-popup (annulleres automatisk, når popuppen lukker — undgå løse `Task { }`), `TimelineView(.animation(paused:))` til en bevægende markør, og `onGeometryChange` + `.global` til at finde knappens punkt, som belønninger flyver fra.
 - **Ordbøger med enum-nøgler i gemmefilen:** gør nøgletypen `CodingKeyRepresentable`, så den gemmes som et JSON-objekt, og dekod som `[String: Int]`, så ukendte navne fra nyere builds kan springes over.
 - **Python-scriptet til strengkataloget:** `json.dump(..., ensure_ascii=False, indent=2, separators=(",", " : "))` med sorterede nøgler giver præcis Xcodes format (diffen viser kun tilføjelser). Skriv scriptet til scratchpad og kør med `python -I`.
+
+## 2026-12-10 — Milepæl 5
+- **Kompilerede i første CI-forsøg** (99 tests).
+- **`gh run watch` kan afslutte med fejlkode, selv om kørslen lykkes,** hvis GitHubs API giver 503/504 undervejs. Tjek altid `gh run view <id> --json status,conclusion` bagefter, før en kørsel kaldes fejlet.
+- **Tilfældighed i spilregler:** tag en `inout RandomNumberGenerator` som parameter (`inviteGuests(using:)`), så testene kan bruge en seeded generator (`SeededGenerator` i `GuestTests.swift`), og butikken bruger `SystemRandomNumberGenerator`.
+- **En `@State private`-property gør memberwise-init privat** — derfor kan `SunburstView(color:)` ikke kaldes udefra; brug `SunburstView()`.

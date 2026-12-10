@@ -49,6 +49,18 @@
         }
       }
     },
+    "%@ har en gave til dig:" : {
+      "comment" : "Friendship popup (guest name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ har en gave til dig:"
+          }
+        }
+      }
+    },
     "%@ låses op på niveau %lld" : {
       "comment" : "Toast when tapping a locked room",
       "extractionState" : "manual",
@@ -61,6 +73,18 @@
         }
       }
     },
+    "%@ siger tak for maden!" : {
+      "comment" : "Toast after serving a guest (guest name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ siger tak for maden!"
+          }
+        }
+      }
+    },
     "%@ åbner snart" : {
       "comment" : "Toast for features not built yet",
       "extractionState" : "manual",
@@ -69,6 +93,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ åbner snart"
+          }
+        }
+      }
+    },
+    "%@ ønsker sig denne ret!" : {
+      "comment" : "Dish popup: a waiting guest wants this dish (guest name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ønsker sig denne ret!"
+          }
+        }
+      }
+    },
+    "%lld besøg til næste hjerte" : {
+      "comment" : "Visits until the next friendship heart",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld besøg til næste hjerte"
           }
         }
       }
@@ -129,6 +177,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alt dit fremskridt bliver slettet. Er du sikker?"
+          }
+        }
+      }
+    },
+    "Anna" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna"
           }
         }
       }
@@ -213,6 +273,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bamse"
+          }
+        }
+      }
+    },
+    "Bedste ven" : {
+      "comment" : "Friendship level 3",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedste ven"
+          }
+        }
+      }
+    },
+    "Bekendt" : {
+      "comment" : "Friendship level 1",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekendt"
+          }
+        }
+      }
+    },
+    "Betaler op til:" : {
+      "comment" : "Guest popup: the most the guest pays",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betaler op til:"
           }
         }
       }
@@ -417,6 +513,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fra"
+          }
+        }
+      }
+    },
+    "Freja" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freja"
           }
         }
       }
@@ -661,6 +769,18 @@
         }
       }
     },
+    "Ida" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ida"
+          }
+        }
+      }
+    },
     "Indstillinger" : {
       "comment" : "Settings title",
       "extractionState" : "manual",
@@ -717,6 +837,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kanin"
+          }
+        }
+      }
+    },
+    "Karl" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karl"
           }
         }
       }
@@ -789,6 +921,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Krydderurter"
+          }
+        }
+      }
+    },
+    "Kræver niveau %lld" : {
+      "comment" : "Dish needs a higher level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kræver niveau %lld"
           }
         }
       }
@@ -925,6 +1069,18 @@
         }
       }
     },
+    "Lav retten" : {
+      "comment" : "Button: cook the dish the guest wishes for",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lav retten"
+          }
+        }
+      }
+    },
     "Lidt skævt, men det går nok." : {
       "comment" : "Cooking step result (missed)",
       "extractionState" : "manual",
@@ -957,6 +1113,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lyd"
+          }
+        }
+      }
+    },
+    "Mads" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mads"
           }
         }
       }
@@ -1105,6 +1273,18 @@
         }
       }
     },
+    "Ny gæst" : {
+      "comment" : "Friendship level 0",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny gæst"
+          }
+        }
+      }
+    },
     "Nyt spil startet" : {
       "comment" : "Toast after reset",
       "extractionState" : "manual",
@@ -1161,6 +1341,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opskrifter"
+          }
+        }
+      }
+    },
+    "Oskar" : {
+      "comment" : "Guest name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oskar"
           }
         }
       }
@@ -1233,6 +1425,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pizza"
+          }
+        }
+      }
+    },
+    "Plads til en gæst mere" : {
+      "comment" : "Level-up unlock: one more guest can visit",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plads til en gæst mere"
           }
         }
       }
@@ -1341,6 +1545,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seng"
+          }
+        }
+      }
+    },
+    "Servér for %@" : {
+      "comment" : "Button: serve the dish to the guest (guest name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servér for %@"
           }
         }
       }
@@ -1501,6 +1717,18 @@
         }
       }
     },
+    "Sælg i stedet" : {
+      "comment" : "Button: sell the dish instead of serving it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sælg i stedet"
+          }
+        }
+      }
+    },
     "Sæt %@ i stand." : {
       "comment" : "Repair popup text",
       "extractionState" : "manual",
@@ -1521,6 +1749,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sæt dine andre rum i stand, før du åbner %@"
+          }
+        }
+      }
+    },
+    "Tak!" : {
+      "comment" : "Button: thanks",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak!"
           }
         }
       }
@@ -1597,6 +1837,18 @@
         }
       }
     },
+    "Tryk på en gæst foran huset" : {
+      "comment" : "Next goal: serve the first guest",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryk på en gæst foran huset"
+          }
+        }
+      }
+    },
     "Tryk på hængelåsen og åbn %@" : {
       "comment" : "Next goal: open the next room",
       "extractionState" : "manual",
@@ -1653,6 +1905,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Velkommen!"
+          }
+        }
+      }
+    },
+    "Ven" : {
+      "comment" : "Friendship level 2",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ven"
           }
         }
       }
@@ -2037,6 +2301,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Æg"
+          }
+        }
+      }
+    },
+    "Ønsker sig" : {
+      "comment" : "Guest popup: label above the wished-for dish",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ønsker sig"
           }
         }
       }

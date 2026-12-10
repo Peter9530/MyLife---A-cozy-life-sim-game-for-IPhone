@@ -51,3 +51,14 @@
 - **Gemmeformat:** `ingredients` (objekt navn → antal; ukendte navne og 0 springes over) og `ownedDecor` (sæt af strenge). Flaget `cookedFirstDish` styrer "næste mål" ("Lav mad på komfuret" kommer lige efter kæledyret, når komfuret virker).
 - **Ikoner:** ingredienser og retter bruger emoji som pladsholdere. Pynt er kodetegnet (`HouseArt+Decor.swift`).
 - **Toasts ligger nu over popups** (`RootView`), så "Du har ikke mønter nok" ses i butikken.
+
+## 2026-12-10 — Milepæl 5
+
+- **Peters valg:** gæster ønsker sig retter, de kommer som en "dørklokke-kø" uden timere, og de giver mønter + XP + venskabshjerter med gaver.
+- **Seks faste gæster** (`Guests/Guests.swift`): Anna, Mads, Freja, Oskar, Ida, Karl. Hver har en livret (ønskes i 50 % af besøgene, når spilleren kan lave den). Kodetegnet forfra (`HouseArt+Guests.swift`).
+- **Gæsterne står på græsplænen foran huset** (`HouseLayout.guestSpot`), ikke inde i rummene — dér er de synlige i startkameraet og dækker ikke møblerne. De går ind fra højre, har en taleboble med retten og går glade ud til højre, når de er serveret.
+- **Køen:** 1 plads, 2 fra niveau 4, 3 fra niveau 7 (`GameBalance.guestSlots`). Gæster kommer, så snart komfuret virker, og en ny gæst kommer straks, når en er serveret (den, der lige gik, kommer ikke igen med det samme). Ingen ventetid. Køen fyldes op i `GameStore.persist()` og ved opstart.
+- **Ønsker:** kun retter, spilleren kan lave på sit niveau, og aldrig den gratis havregrød.
+- **Servering:** tryk på gæsten → popup med ønsket → "Lav retten" / "Køb og lav" → minispil → popuppen med den færdige ret tilbyder "Servér for Anna" (1,5× markedspris) eller "Sælg i stedet". Laver man en ret fra køkkenet, som en gæst ønsker sig, tilbydes servering også.
+- **Venskab:** antal serveringer pr. gæst gemmes (`friendship`). Niveauer ved 2, 5 og 10 serveringer: Bekendt → Ven → Bedste ven. Hvert nyt niveau giver en gave (mønter + XP + to portioner ingredienser til gæstens livret) og en fejrings-popup.
+- **Gemmeformat:** `guests` (liste af `{guest, wish}`; læses lempeligt — fejler listen, starter køen bare tom igen) og `friendship` (objekt navn → antal).

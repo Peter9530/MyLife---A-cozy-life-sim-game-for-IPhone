@@ -30,6 +30,8 @@ If `Assets.xcassets` contains an image set with that exact name, it is used inst
 | `item_welcome_gift` | 100×104 | First-launch gift box |
 | `ui_padlock` | 72×88 | Lock icon |
 | `pet_<kind>_stand`, `pet_<kind>_sleep` | cat 100×80, dog 116×92, rabbit 80×92, guineaPig 74×48 | Pets, side view **facing right** (flipped in code), feet on the bottom edge. `<kind>`: cat, dog, rabbit, guineaPig. The stand image is also used in the pet popups |
+| `guest_<id>` | 76×132 | Guests, **front view**, feet on the bottom edge. `<id>`: anna, mads, freja, oskar, ida, karl. Also used in the guest popups |
+| `ui_wish_bubble` | 80×84 | Speech bubble over a waiting guest; the wished-for dish is drawn on top in code (tail points down to the guest) |
 | `decor_<id>` | see below | Shop decorations, drawn in their room once bought. Bottom edge = where they stand (wall items: centre) |
 | `fx_sparkle`, `fx_dot`, `fx_glow`, `fx_shadow`, `fx_smoke`, `fx_bubble`, `fx_grime`, `fx_heart` | small | Particle textures, soap bubble, dirt smudge on dirty objects, heart (white, tinted in code) |
 

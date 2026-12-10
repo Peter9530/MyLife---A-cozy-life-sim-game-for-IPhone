@@ -15,6 +15,8 @@ enum PopupKind: Equatable, Identifiable {
     case kitchen
     case cooking(RecipeID)
     case dishReady(RecipeID, stars: Int)
+    case guest(GuestID)
+    case friendship(GuestID, level: Int)
 
     var id: String {
         switch self {
@@ -30,13 +32,15 @@ enum PopupKind: Equatable, Identifiable {
         case .kitchen: "kitchen"
         case .cooking(let recipe): "cooking-\(recipe.rawValue)"
         case .dishReady(let recipe, let stars): "dishReady-\(recipe.rawValue)-\(stars)"
+        case .guest(let guest): "guest-\(guest.rawValue)"
+        case .friendship(let guest, let level): "friendship-\(guest.rawValue)-\(level)"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen: true
-        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady: false
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest: true
+        case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship: false
         }
     }
 }
@@ -107,6 +111,10 @@ final class GameStore {
         if loaded == nil {
             saveService?.save(initial)
         }
+        // Saves from before guests existed (or with free spots) get their guests now.
+        if !fillGuestQueue().isEmpty {
+            saveService?.save(state)
+        }
         // A save from before pets existed (or the app closed before choosing): ask now.
         if initial.flags.contains(.welcomeGiftClaimed) && initial.needsFirstPet {
             popup = .choosePet
@@ -142,7 +150,8 @@ final class GameStore {
             showsWelcomeGift: !state.flags.contains(.welcomeGiftClaimed),
             pets: state.pets,
             decor: state.ownedDecor,
-            kitchenIsOpen: state.kitchenIsOpen
+            kitchenIsOpen: state.kitchenIsOpen,
+            guests: state.guests
         )
     }
 
@@ -156,6 +165,9 @@ final class GameStore {
         }
         if state.kitchenIsOpen && !state.flags.contains(.cookedFirstDish) {
             return NextGoal(icon: "frying.pan.fill", text: String(localized: "Lav mad på komfuret"))
+        }
+        if !state.guests.isEmpty && state.friendship.isEmpty {
+            return NextGoal(icon: "person.fill", text: String(localized: "Tryk på en gæst foran huset"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -261,7 +273,51 @@ final class GameStore {
             tapLockedRoom(room, at: point)
         case .tappedPet(let pet):
             petPet(pet)
+        case .tappedGuest(let guest):
+            tapGuest(guest)
         }
+    }
+
+    // MARK: - Guests
+
+    /// Opens the guest's wish.
+    func tapGuest(_ guest: GuestID) {
+        guard state.visit(of: guest) != nil else { return }
+        feedback.play(.pop)
+        feedback.haptic(.selection)
+        present(.guest(guest))
+    }
+
+    /// Starts cooking what the guest wished for (buying missing ingredients first).
+    func cookForGuest(_ guest: GuestID) {
+        guard let visit = state.visit(of: guest) else { return }
+        switch state.cookStatus(for: visit.wish) {
+        case .missing:
+            buyMissingAndCook(visit.wish)
+        default:
+            startCooking(visit.wish)
+        }
+    }
+
+    /// Gives the finished dish to the guest who wished for it.
+    func serveGuest(_ guest: GuestID, stars: Int, from origin: CGPoint?) {
+        let recipe = state.visit(of: guest)?.wish
+        guard let outcome = state.serve(guest, stars: stars) else {
+            if let recipe, popup == .dishReady(recipe, stars: stars) { dismissPopup() }
+            return
+        }
+        if let recipe, popup == .dishReady(recipe, stars: stars) { dismissPopup() }
+        feedback.play(.pet)
+        feedback.haptic(.success)
+        let name = String(localized: guest.name)
+        showToast(String(localized: "\(name) siger tak for maden!"), icon: "heart.fill")
+        // The next guest is someone else, so the one leaving can walk off first.
+        fillGuestQueue(excluding: guest)
+        grant(outcome.reward, from: origin)
+        if let level = outcome.newFriendshipLevel {
+            presentAfterRewards(.friendship(guest, level: level))
+        }
+        persist()
     }
 
     // MARK: - Kitchen & shop
@@ -632,7 +688,15 @@ final class GameStore {
     }
 
     private func persist() {
+        fillGuestQueue()
         saveService?.save(state)
+    }
+
+    /// Lets new guests take any free spots on the lawn (after the stove works, after a level-up …).
+    @discardableResult
+    private func fillGuestQueue(excluding guest: GuestID? = nil) -> [GuestVisit] {
+        var generator = SystemRandomNumberGenerator()
+        return state.inviteGuests(excluding: guest, using: &generator)
     }
 
     // MARK: - Private
@@ -667,13 +731,13 @@ final class GameStore {
     private func show(_ kind: PopupKind) {
         popup = kind
         switch kind {
-        case .levelUp, .roomComplete:
+        case .levelUp, .roomComplete, .friendship:
             feedback.play(.levelUp)
             feedback.haptic(.success)
         case .petArrived:
             feedback.play(.pet)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady:
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest:
             break
         }
     }
