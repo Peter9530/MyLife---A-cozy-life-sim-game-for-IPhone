@@ -65,3 +65,11 @@ Madlavning er den første indtægt, der kan gentages. Alle tal ligger i `GameBal
 ## 2026-12-10 — Bil og garage (milepæl 7)
 - Billakker (pris / niveau / XP): rød 0 / 1 / 0, blå 120 / 1 / 15, grøn 160 / 3 / 20, gul 220 / 5 / 25, lilla 300 / 7 / 30, brun 380 / 9 / 35, guld 600 / 12 / 60. Rent kosmetisk — et sted at bruge mønter.
 - Bilen kører 260 kortpunkter i sekundet (`GameBalance.carSpeed`), så den længste tur tager ca. 2,5 s.
+
+## 2026-12-10 — Venner (milepæl 8)
+- Venner åbner på niveau 5 / 7 / 9 / 12 / 15 (Sofie, Viktor, Maja, Elias, Nora).
+- Hjælp (1×/dag): 30 + 5 × venskabsniveau mønter, 15 + 3 × niveau XP, + 1 hjerte.
+- Gave (1×/dag): 1 yndlingsingrediens (honning/mel/æble/ost/mælk, 4–10 mønter) → 10 XP + 1 hjerte.
+- Venskabsniveau 1/2/3 ved 3/7/12 hjerter. Tak-gaver: 50 + 25 XP, 100 + 50, 150 + 80. Med både hjælp og gave hver dag er man bedste ven efter 6 dage.
+- Gave-pynt: pris 0, 60 XP (gives når man bliver bedste ven).
+- Med alle fem venner giver de daglige besøg ca. 5 × 30–45 mønter — et lille, fast dagligt tilskud, ikke en hovedindtægt.

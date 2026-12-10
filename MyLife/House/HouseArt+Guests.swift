@@ -18,6 +18,17 @@ extension HouseArt {
         UIImage(cgImage: self.guest(guest).cgImage())
     }
 
+    /// A simulated friend (same figure as the guests). Asset name: `friend_<id>`.
+    static func friend(_ friend: FriendID) -> SKTexture {
+        art.texture("friend_\(friend.rawValue)", size: guestSize) { _, _ in
+            HouseArt.drawGuest(GuestLook.friend(friend))
+        }
+    }
+
+    static func friendImage(_ friend: FriendID) -> UIImage {
+        UIImage(cgImage: self.friend(friend).cgImage())
+    }
+
     /// Speech bubble above a waiting guest; the wished-for dish is drawn on top in code.
     static func wishBubble() -> SKTexture {
         art.texture("ui_wish_bubble", size: CGSize(width: 80, height: 84)) { _, _ in
@@ -75,6 +86,26 @@ extension HouseArt {
             case .karl:
                 GuestLook(skin: UIColor(hex: 0xF2C9A8), hair: UIColor(hex: 0xC4C4C4), style: .short,
                           shirt: UIColor(hex: 0x9FB7D9), pants: PaletteUI.cocoa, glasses: true)
+            }
+        }
+
+        static func friend(_ friend: FriendID) -> GuestLook {
+            switch friend {
+            case .sofie:
+                GuestLook(skin: UIColor(hex: 0xF6CFB4), hair: UIColor(hex: 0xD9A05B), style: .bun,
+                          shirt: PaletteUI.peach, pants: PaletteUI.lavenderDeep)
+            case .viktor:
+                GuestLook(skin: UIColor(hex: 0xD9A27A), hair: UIColor(hex: 0x4A3226), style: .short,
+                          shirt: PaletteUI.cream, pants: UIColor(hex: 0x6E7FA0), glasses: true)
+            case .maja:
+                GuestLook(skin: UIColor(hex: 0xA86E4C), hair: UIColor(hex: 0x2E211C), style: .long,
+                          shirt: PaletteUI.mint, pants: PaletteUI.coralDeep)
+            case .elias:
+                GuestLook(skin: UIColor(hex: 0xF2C9A8), hair: UIColor(hex: 0x1F1A17), style: .cap,
+                          shirt: PaletteUI.sky, pants: PaletteUI.cocoa, capColor: PaletteUI.coral)
+            case .nora:
+                GuestLook(skin: UIColor(hex: 0xF8D5BE), hair: UIColor(hex: 0xB8463A), style: .long,
+                          shirt: PaletteUI.rose, pants: PaletteUI.skyDeep)
             }
         }
     }

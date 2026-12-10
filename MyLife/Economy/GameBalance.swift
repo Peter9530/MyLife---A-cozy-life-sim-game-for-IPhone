@@ -204,6 +204,7 @@ enum GameBalance {
         case .teddy: 150
         case .birdbath: 220
         case .gnome: 260
+        case .gramophone, .copperPans, .rubberDuck, .fairyLights, .birdhouse: 0
         }
     }
 
@@ -218,6 +219,7 @@ enum GameBalance {
         case .teddy: 30
         case .birdbath: 40
         case .gnome: 50
+        case .gramophone, .copperPans, .rubberDuck, .fairyLights, .birdhouse: 60
         }
     }
 
@@ -228,6 +230,7 @@ enum GameBalance {
         case .clock: 3
         case .cakeStand: 4
         case .towels, .teddy, .birdbath, .gnome: 1
+        case .gramophone, .copperPans, .rubberDuck, .fairyLights, .birdhouse: 1
         }
     }
 
@@ -402,6 +405,44 @@ enum GameBalance {
         case .gold: 60
         }
     }
+
+    // MARK: - Friends
+
+    /// Player level at which the "Venner" place opens (the first friend's level).
+    static var friendsUnlockLevel: Int { FriendID.allCases.map(\.unlockLevel).min() ?? 5 }
+
+    /// Hearts needed for friendship level 1, 2, 3.
+    static let friendLevelThresholds = [3, 7, 12]
+
+    static var maxFriendLevel: Int { friendLevelThresholds.count }
+
+    static func friendLevel(hearts: Int) -> Int {
+        friendLevelThresholds.filter { hearts >= $0 }.count
+    }
+
+    static func heartsToNextFriendLevel(hearts: Int) -> Int? {
+        friendLevelThresholds.first { $0 > hearts }.map { $0 - hearts }
+    }
+
+    /// Pay for tidying up at a friend's home.
+    static func choreReward(friendLevel: Int) -> Reward {
+        Reward(coins: 30 + 5 * friendLevel, xp: 15 + 3 * friendLevel)
+    }
+
+    /// Giving a gift is mostly about the heart; a little XP too.
+    static let friendGiftReward = Reward(xp: 10)
+
+    /// Thank-you when a friendship level is reached (the top level also brings the friend's unique decoration).
+    static func friendLevelGift(level: Int) -> Reward {
+        switch level {
+        case ...1: Reward(coins: 50, xp: 25)
+        case 2: Reward(coins: 100, xp: 50)
+        default: Reward(coins: 150, xp: 80)
+        }
+    }
+
+    /// Things to tidy at a friend's home per visit.
+    static let choreItems = 5
 
     // MARK: - Expansions (long-term goals)
 

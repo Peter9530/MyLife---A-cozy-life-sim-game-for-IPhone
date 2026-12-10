@@ -62,6 +62,10 @@ struct PopupHost: View {
             JobLevelUpPopup(job: job, level: level)
         case .jobUnlocked(let job):
             JobUnlockedPopup(job: job)
+        case .friendsList:
+            FriendsListPopup()
+        case .friendLevel(let friend, let level):
+            FriendLevelPopup(friend: friend, level: level)
         }
     }
 }

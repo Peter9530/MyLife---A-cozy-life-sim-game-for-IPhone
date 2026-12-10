@@ -463,7 +463,7 @@ struct ShopPopup: View {
                             IngredientRow(ingredient: ingredient)
                         }
                     case .decor:
-                        ForEach(DecorID.allCases) { decor in
+                        ForEach(DecorID.shopItems) { decor in
                             DecorRow(decor: decor)
                         }
                     }
@@ -561,6 +561,8 @@ private struct DecorRow: View {
                     .foregroundStyle(Palette.mintDeep)
             case .needsRoom:
                 LockedLabel(text: "Rummet er lukket")
+            case .giftOnly:
+                LockedLabel(text: "Kun som gave")
             case .needsLevel(let level):
                 LockedLabel(text: "Niveau \(level)")
             case .available(let cost):

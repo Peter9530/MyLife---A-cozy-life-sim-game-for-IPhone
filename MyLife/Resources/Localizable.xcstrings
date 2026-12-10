@@ -1,6 +1,42 @@
 {
   "sourceLanguage" : "da",
   "strings" : {
+    "%@ Du har %lld" : {
+      "comment" : "Friend home: pantry count (emoji, count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Du har %lld"
+          }
+        }
+      }
+    },
+    "%@ bliver så glad for gaven!" : {
+      "comment" : "Toast: gift given (friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bliver så glad for gaven!"
+          }
+        }
+      }
+    },
+    "%@ elsker %@" : {
+      "comment" : "Friend home: gift card (friend, ingredient)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ elsker %@"
+          }
+        }
+      }
+    },
     "%@ er flyttet ind!" : {
       "comment" : "Toast/popup when a pet moves in (pet's name)",
       "extractionState" : "manual",
@@ -49,6 +85,18 @@
         }
       }
     },
+    "%@ fås på markedet" : {
+      "comment" : "Toast: decoration sold at the market (name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fås på markedet"
+          }
+        }
+      }
+    },
     "%@ har en gave til dig:" : {
       "comment" : "Friendship popup (guest name)",
       "extractionState" : "manual",
@@ -85,6 +133,18 @@
         }
       }
     },
+    "%@ siger tak for hjælpen!" : {
+      "comment" : "Toast: chore done (friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ siger tak for hjælpen!"
+          }
+        }
+      }
+    },
     "%@ siger tak for maden!" : {
       "comment" : "Toast after serving a guest (guest name)",
       "extractionState" : "manual",
@@ -105,6 +165,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ vil gerne have:"
+          }
+        }
+      }
+    },
+    "%@ · niveau %lld" : {
+      "comment" : "Friend home subtitle (handle, player level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · niveau %lld"
           }
         }
       }
@@ -157,6 +229,18 @@
         }
       }
     },
+    "%@: en gave til en bedste ven" : {
+      "comment" : "Toast: decoration only given by a best friend (name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: en gave til en bedste ven"
+          }
+        }
+      }
+    },
     "%@: niveau %lld!" : {
       "comment" : "Job level-up title (job name, level)",
       "extractionState" : "manual",
@@ -177,6 +261,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld besøg til næste hjerte"
+          }
+        }
+      }
+    },
+    "%lld hjerter til næste niveau" : {
+      "comment" : "Hearts left to the next friend level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hjerter til næste niveau"
           }
         }
       }
@@ -253,6 +349,18 @@
         }
       }
     },
+    "Alt er pænt. Kom igen i morgen!" : {
+      "comment" : "Friend home: chore done today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt er pænt. Kom igen i morgen!"
+          }
+        }
+      }
+    },
     "Anna" : {
       "comment" : "Guest name",
       "extractionState" : "manual",
@@ -273,6 +381,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuller"
+          }
+        }
+      }
+    },
+    "Badeand" : {
+      "comment" : "Decoration (gift from a friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badeand"
           }
         }
       }
@@ -369,6 +489,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bekendt"
+          }
+        }
+      }
+    },
+    "Besøg" : {
+      "comment" : "Button: visit a friend",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besøg"
+          }
+        }
+      }
+    },
+    "Besøg dine venner én gang om dagen. Hjælp til og giv en gave." : {
+      "comment" : "Friends list intro",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besøg dine venner én gang om dagen. Hjælp til og giv en gave."
           }
         }
       }
@@ -589,6 +733,18 @@
         }
       }
     },
+    "Du har også %@!" : {
+      "comment" : "Toast: player owns this decoration too (name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har også %@!"
+          }
+        }
+      }
+    },
     "Du har åbnet %@!" : {
       "comment" : "Toast after opening a room",
       "extractionState" : "manual",
@@ -601,6 +757,18 @@
         }
       }
     },
+    "Du kan blive ven med %@ på niveau %lld" : {
+      "comment" : "Toast: friend locked (name, level)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan blive ven med %@ på niveau %lld"
+          }
+        }
+      }
+    },
     "Du mangler %lld mønter" : {
       "comment" : "Shown under a buy button when the player can't afford it",
       "extractionState" : "manual",
@@ -609,6 +777,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Du mangler %lld mønter"
+          }
+        }
+      }
+    },
+    "Elias" : {
+      "comment" : "Friend name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elias"
           }
         }
       }
@@ -697,6 +877,18 @@
         }
       }
     },
+    "Fuglehus" : {
+      "comment" : "Decoration (gift from a friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuglehus"
+          }
+        }
+      }
+    },
     "Færdig" : {
       "comment" : "Button: done with this customer",
       "extractionState" : "manual",
@@ -721,6 +913,18 @@
         }
       }
     },
+    "Giv" : {
+      "comment" : "Button: give the gift",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giv"
+          }
+        }
+      }
+    },
     "Giv bilen en ny farve." : {
       "comment" : "Garage intro",
       "extractionState" : "manual",
@@ -733,6 +937,18 @@
         }
       }
     },
+    "God ven" : {
+      "comment" : "Friend level title 1",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "God ven"
+          }
+        }
+      }
+    },
     "Godt!" : {
       "comment" : "Cooking step result",
       "extractionState" : "manual",
@@ -741,6 +957,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Godt!"
+          }
+        }
+      }
+    },
+    "Grammofon" : {
+      "comment" : "Decoration (gift from a friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grammofon"
           }
         }
       }
@@ -925,6 +1153,42 @@
         }
       }
     },
+    "Hej med dig! Katten har vist leget lidt for vildt." : {
+      "comment" : "Friend greeting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hej med dig! Katten har vist leget lidt for vildt."
+          }
+        }
+      }
+    },
+    "Hej! Kig dig bare omkring." : {
+      "comment" : "Friend greeting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hej! Kig dig bare omkring."
+          }
+        }
+      }
+    },
+    "Hej! Sæt dig, jeg har lige lavet te." : {
+      "comment" : "Friend greeting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hej! Sæt dig, jeg har lige lavet te."
+          }
+        }
+      }
+    },
     "Hent løn" : {
       "comment" : "Button: collect pay",
       "extractionState" : "manual",
@@ -961,6 +1225,18 @@
         }
       }
     },
+    "Hjemme hos %@" : {
+      "comment" : "Friend home title (friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjemme hos %@"
+          }
+        }
+      }
+    },
     "Hjerte" : {
       "comment" : "Nail art / cheek sticker",
       "extractionState" : "manual",
@@ -969,6 +1245,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hjerte"
+          }
+        }
+      }
+    },
+    "Hjælp med at rydde op" : {
+      "comment" : "Friend home: chore card title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hjælp med at rydde op"
           }
         }
       }
@@ -1017,6 +1305,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hvem skal flytte ind hos dig? De andre kommer, når huset bliver større."
+          }
+        }
+      }
+    },
+    "Hvor er det dejligt, at du kom forbi!" : {
+      "comment" : "Friend greeting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvor er det dejligt, at du kom forbi!"
           }
         }
       }
@@ -1201,6 +1501,18 @@
         }
       }
     },
+    "Kobberpander" : {
+      "comment" : "Decoration (gift from a friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kobberpander"
+          }
+        }
+      }
+    },
     "Komfur" : {
       "comment" : "Object name (stove)",
       "extractionState" : "manual",
@@ -1273,6 +1585,18 @@
         }
       }
     },
+    "Kun som gave" : {
+      "comment" : "Shop: decoration only given by a best friend",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun som gave"
+          }
+        }
+      }
+    },
     "Kunde %lld af %lld" : {
       "comment" : "Job screen: customer x of y",
       "extractionState" : "manual",
@@ -1305,6 +1629,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kunderne betaler nu mere."
+          }
+        }
+      }
+    },
+    "Køb og giv" : {
+      "comment" : "Button: buy the ingredient and give it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køb og giv"
           }
         }
       }
@@ -1389,6 +1725,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kør derhen på bykortet. Kunderne betaler mere end i neglesalonen."
+          }
+        }
+      }
+    },
+    "Kør til Venner og besøg en ven" : {
+      "comment" : "Next goal: first friend visit",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør til Venner og besøg en ven"
           }
         }
       }
@@ -1537,6 +1885,18 @@
         }
       }
     },
+    "Lyskæde" : {
+      "comment" : "Decoration (gift from a friend)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lyskæde"
+          }
+        }
+      }
+    },
     "Læber" : {
       "comment" : "Accessibility: lips",
       "extractionState" : "manual",
@@ -1557,6 +1917,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mads"
+          }
+        }
+      }
+    },
+    "Maja" : {
+      "comment" : "Friend name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maja"
           }
         }
       }
@@ -1765,6 +2137,18 @@
         }
       }
     },
+    "Nora" : {
+      "comment" : "Friend name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nora"
+          }
+        }
+      }
+    },
     "Ny gæst" : {
       "comment" : "Friendship level 0",
       "extractionState" : "manual",
@@ -1773,6 +2157,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ny gæst"
+          }
+        }
+      }
+    },
+    "Ny ven" : {
+      "comment" : "Friend level title 0",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny ven"
           }
         }
       }
@@ -1821,6 +2217,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nå niveau %lld for at åbne %@"
+          }
+        }
+      }
+    },
+    "Nær ven" : {
+      "comment" : "Friend level title 2",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nær ven"
           }
         }
       }
@@ -2089,6 +2497,18 @@
         }
       }
     },
+    "Ryd op" : {
+      "comment" : "Accessibility: tidy this item",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ryd op"
+          }
+        }
+      }
+    },
     "Rød" : {
       "comment" : "Car paint",
       "extractionState" : "manual",
@@ -2113,6 +2533,18 @@
         }
       }
     },
+    "Saml rodet op (%lld/%lld)" : {
+      "comment" : "Friend home: chore progress",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saml rodet op (%lld/%lld)"
+          }
+        }
+      }
+    },
     "Sat op" : {
       "comment" : "Decoration already owned",
       "extractionState" : "manual",
@@ -2121,6 +2553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sat op"
+          }
+        }
+      }
+    },
+    "Sat op i %@" : {
+      "comment" : "Friend gift decoration placed in (room)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat op i %@"
           }
         }
       }
@@ -2185,6 +2629,18 @@
         }
       }
     },
+    "Sofie" : {
+      "comment" : "Friend name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofie"
+          }
+        }
+      }
+    },
     "Soveværelse" : {
       "comment" : "Room name",
       "extractionState" : "manual",
@@ -2217,6 +2673,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spejl"
+          }
+        }
+      }
+    },
+    "Spiller på niveau %lld" : {
+      "comment" : "Friends list: the friend's own player level",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiller på niveau %lld"
           }
         }
       }
@@ -2401,6 +2869,18 @@
         }
       }
     },
+    "Tak for gaven i dag!" : {
+      "comment" : "Friend home: gift given today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak for gaven i dag!"
+          }
+        }
+      }
+    },
     "Tak!" : {
       "comment" : "Button: thanks",
       "extractionState" : "manual",
@@ -2421,6 +2901,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Til"
+          }
+        }
+      }
+    },
+    "Tilbage" : {
+      "comment" : "Button: leave the friend's home",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilbage"
           }
         }
       }
@@ -2605,6 +3097,18 @@
         }
       }
     },
+    "Velkommen! Undskyld rodet, jeg har bagt hele dagen." : {
+      "comment" : "Friend greeting",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velkommen! Undskyld rodet, jeg har bagt hele dagen."
+          }
+        }
+      }
+    },
     "Ven" : {
       "comment" : "Friendship level 2",
       "extractionState" : "manual",
@@ -2649,6 +3153,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "Viktor" : {
+      "comment" : "Friend name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viktor"
           }
         }
       }
