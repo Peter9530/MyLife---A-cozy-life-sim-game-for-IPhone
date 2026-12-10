@@ -17,7 +17,8 @@ enum PopupKind: Equatable, Identifiable {
     case dishReady(RecipeID, stars: Int)
     case guest(GuestID)
     case friendship(GuestID, level: Int)
-    case jobs
+    case jobPlace(JobID)
+    case garage
     case jobLevelUp(JobID, level: Int)
     case jobUnlocked(JobID)
 
@@ -37,7 +38,8 @@ enum PopupKind: Equatable, Identifiable {
         case .dishReady(let recipe, let stars): "dishReady-\(recipe.rawValue)-\(stars)"
         case .guest(let guest): "guest-\(guest.rawValue)"
         case .friendship(let guest, let level): "friendship-\(guest.rawValue)-\(level)"
-        case .jobs: "jobs"
+        case .jobPlace(let job): "jobPlace-\(job.rawValue)"
+        case .garage: "garage"
         case .jobLevelUp(let job, let level): "jobLevelUp-\(job.rawValue)-\(level)"
         case .jobUnlocked(let job): "jobUnlocked-\(job.rawValue)"
         }
@@ -45,7 +47,7 @@ enum PopupKind: Equatable, Identifiable {
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
-        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobs: true
+        case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage: true
         case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked: false
         }
     }
@@ -86,6 +88,8 @@ final class GameStore {
     var popup: PopupKind?
     /// The work shift on screen (not saved: closing the app ends it).
     private(set) var activeShift: JobShift?
+    /// The town map is on screen.
+    private(set) var showsTown = false
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
     /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
@@ -178,7 +182,7 @@ final class GameStore {
             return NextGoal(icon: "person.fill", text: String(localized: "Tryk på en gæst foran huset"))
         }
         if state.isRenovated(.livingRoom) && state.jobShifts.isEmpty && state.jobStatus(.nails) == .available {
-            return NextGoal(icon: "briefcase.fill", text: String(localized: "Tag en vagt i neglesalonen under Arbejde"))
+            return NextGoal(icon: "car.fill", text: String(localized: "Kør til neglesalonen og tag en vagt"))
         }
         // Work left in the open rooms, one room at a time: first clean, then repair.
         for room in RoomID.allCases where state.unlockedRooms.contains(room) && !state.isRenovated(room) {
@@ -289,12 +293,88 @@ final class GameStore {
         }
     }
 
-    // MARK: - Jobs
+    // MARK: - Town
 
-    func openJobs() {
+    func openTown() {
+        feedback.play(.pop)
         feedback.haptic(.selection)
-        present(.jobs)
+        showsTown = true
     }
+
+    func closeTown() {
+        guard showsTown else { return }
+        feedback.haptic(.selection)
+        showsTown = false
+    }
+
+    /// The car sets off on the town map.
+    func startDriving() {
+        feedback.play(.tap)
+        feedback.haptic(.medium)
+    }
+
+    /// The car has arrived at a place (or the player tapped the place the car is already at).
+    func enterPlace(_ place: TownPlace) {
+        guard state.placeStatus(place) == .open else {
+            explainLockedPlace(place)
+            return
+        }
+        switch place {
+        case .home:
+            closeTown()
+        case .market:
+            openShop()
+        case .garage:
+            feedback.haptic(.selection)
+            present(.garage)
+        case .nailSalon, .makeupStudio:
+            guard let job = place.job else { return }
+            feedback.haptic(.selection)
+            present(.jobPlace(job))
+        case .friends, .farm, .zoo:
+            explainLockedPlace(place)
+        }
+    }
+
+    /// Tells the player why a place on the map is closed.
+    func explainLockedPlace(_ place: TownPlace) {
+        let name = String(localized: place.displayName)
+        feedback.play(.error)
+        feedback.haptic(.warning)
+        switch state.placeStatus(place) {
+        case .open:
+            return
+        case .needsLevel(let level):
+            showToast(String(localized: "\(name) åbner på niveau \(level)"), icon: "lock.fill")
+        case .needsJob(let job, let level):
+            let jobName = String(localized: job.displayName)
+            showToast(String(localized: "\(name) åbner, når \(jobName) når niveau \(level)"), icon: "lock.fill")
+        case .comingLater:
+            showToast(String(localized: "\(name) kommer senere"), icon: "hammer.fill")
+        }
+    }
+
+    func buyCarPaint(_ paint: CarPaint, from origin: CGPoint?) {
+        let price = GameBalance.carPaintPrice(paint)
+        guard let reward = state.buyCarPaint(paint) else {
+            if case .available = state.carPaintStatus(paint) { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        grant(reward, from: origin)
+        if reward.isEmpty { persist() }
+    }
+
+    func selectCarPaint(_ paint: CarPaint) {
+        guard paint != state.carPaint, state.selectCarPaint(paint) else { return }
+        feedback.play(.pop)
+        feedback.haptic(.selection)
+        persist()
+    }
+
+    // MARK: - Jobs
 
     /// Starts a shift of customers (shown full screen until the pay is collected).
     func startShift(_ job: JobID) {
@@ -304,7 +384,7 @@ final class GameStore {
             feedback.haptic(.warning)
             return
         }
-        if popup == .jobs { dismissPopup() }
+        if popup == .jobPlace(job) { dismissPopup() }
         feedback.play(.pop)
         feedback.haptic(.medium)
         activeShift = shift
@@ -727,6 +807,7 @@ final class GameStore {
     func resetGame() {
         state = GameState.newGame()
         activeShift = nil
+        showsTown = false
         flights.removeAll()
         scrubs.removeAll()
         popupQueue.removeAll()
@@ -809,7 +890,7 @@ final class GameStore {
         case .petArrived:
             feedback.play(.pet)
             feedback.haptic(.success)
-        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobs:
+        case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace, .garage:
             break
         }
     }

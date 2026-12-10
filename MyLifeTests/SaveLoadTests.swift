@@ -27,6 +27,8 @@ struct SaveLoadTests {
         state.guests = [GuestVisit(guest: .freja, wish: .pizza), GuestVisit(guest: .karl, wish: .pancakes)]
         state.friendship = [.freja: 3, .anna: 1]
         state.jobShifts = [.nails: 6, .makeup: 1]
+        state.ownedCarPaints = [.red, .green]
+        state.carPaint = .green
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -80,6 +82,8 @@ struct SaveLoadTests {
         #expect(state.guests.isEmpty)
         #expect(state.friendship.isEmpty)
         #expect(state.jobShifts.isEmpty)
+        #expect(state.carPaint == .red)
+        #expect(state.ownedCarPaints == [.red])
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
@@ -119,6 +123,18 @@ struct SaveLoadTests {
         let json = Data(#"{"jobShifts": {"nails": 4, "astronaut": 2, "makeup": 0}}"#.utf8)
         let state = try JSONDecoder().decode(GameState.self, from: json)
         #expect(state.jobShifts == [.nails: 4])
+    }
+
+    @Test func carPaintMustBeOwnedAndKnown() throws {
+        let unknown = try JSONDecoder().decode(GameState.self, from: Data(#"{"carPaint": "rainbow", "ownedCarPaints": ["rainbow", "blue"]}"#.utf8))
+        #expect(unknown.carPaint == .red)
+        #expect(unknown.ownedCarPaints == [.red, .blue])
+
+        let notOwned = try JSONDecoder().decode(GameState.self, from: Data(#"{"carPaint": "gold", "ownedCarPaints": ["blue"]}"#.utf8))
+        #expect(notOwned.carPaint == .red)
+
+        let owned = try JSONDecoder().decode(GameState.self, from: Data(#"{"carPaint": "blue", "ownedCarPaints": ["blue"]}"#.utf8))
+        #expect(owned.carPaint == .blue)
     }
 
     @Test func aSaveWithAWorkingStoveGetsGuestsOnLaunch() {

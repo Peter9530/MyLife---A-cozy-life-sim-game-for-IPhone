@@ -362,6 +362,47 @@ enum GameBalance {
         }
     }
 
+    // MARK: - Town & car
+
+    /// How fast the car drives on the town map (map points per second).
+    static let carSpeed: CGFloat = 260
+
+    static func carPaintPrice(_ paint: CarPaint) -> Int {
+        switch paint {
+        case .red: 0
+        case .blue: 120
+        case .green: 160
+        case .yellow: 220
+        case .purple: 300
+        case .brown: 380
+        case .gold: 600
+        }
+    }
+
+    static func carPaintLevel(_ paint: CarPaint) -> Int {
+        switch paint {
+        case .red, .blue: 1
+        case .green: 3
+        case .yellow: 5
+        case .purple: 7
+        case .brown: 9
+        case .gold: 12
+        }
+    }
+
+    /// One-time XP for buying a paint.
+    static func carPaintXP(_ paint: CarPaint) -> Int {
+        switch paint {
+        case .red: 0
+        case .blue: 15
+        case .green: 20
+        case .yellow: 25
+        case .purple: 30
+        case .brown: 35
+        case .gold: 60
+        }
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25

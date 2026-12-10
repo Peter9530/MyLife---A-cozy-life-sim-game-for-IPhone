@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// The "Arbejde" menu: each job with its level, typical pay and a button to start a shift.
-struct JobsPopup: View {
+/// Inside a job's building on the town map: its level, typical pay and a button to start a shift.
+struct JobPlacePopup: View {
+    let job: JobID
     @Environment(GameStore.self) private var store
 
     var body: some View {
-        PopupCard(title: "Arbejde", onClose: { store.dismissPopup() }) {
+        let name = String(localized: job.displayName)
+        PopupCard(title: "\(name)", onClose: { store.dismissPopup() }) {
             Text("En vagt er tre kunder. Lav det, de ønsker sig, og tjen mønter og XP.")
                 .font(.mlBody)
                 .foregroundStyle(Palette.cocoa)
                 .multilineTextAlignment(.center)
 
-            ForEach(JobID.allCases) { job in
-                JobRow(job: job)
-            }
+            JobRow(job: job)
         }
     }
 }
@@ -173,7 +173,7 @@ struct JobUnlockedPopup: View {
                 .font(.mlTitle)
                 .foregroundStyle(Palette.cocoa)
                 .multilineTextAlignment(.center)
-            Text("Find det under Arbejde. Kunderne betaler mere end i neglesalonen.")
+            Text("Kør derhen på bykortet. Kunderne betaler mere end i neglesalonen.")
                 .font(.mlBody)
                 .foregroundStyle(Palette.cocoaSoft)
                 .multilineTextAlignment(.center)

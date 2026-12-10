@@ -585,7 +585,7 @@ private struct DecorRow: View {
 // MARK: - Pieces
 
 /// White list row: icon, a column of text, and an action on the right.
-private struct ShopRow<Icon: View, Info: View, Action: View>: View {
+struct ShopRow<Icon: View, Info: View, Action: View>: View {
     @ViewBuilder var icon: Icon
     @ViewBuilder var info: Info
     @ViewBuilder var action: Action
@@ -621,7 +621,7 @@ private struct EmojiBadge: View {
     }
 }
 
-private struct PriceLabel: View {
+struct PriceLabel: View {
     let cost: Int
     var iconSize: CGFloat = 20
 
@@ -634,7 +634,7 @@ private struct PriceLabel: View {
     }
 }
 
-private struct LockedLabel: View {
+struct LockedLabel: View {
     let text: LocalizedStringKey
 
     var body: some View {
@@ -646,7 +646,7 @@ private struct LockedLabel: View {
 }
 
 /// A smaller version of the cozy button for list rows.
-private struct MiniButtonStyle: ButtonStyle {
+struct MiniButtonStyle: ButtonStyle {
     var kind: CozyButtonStyle.Kind = .success
 
     func makeBody(configuration: Configuration) -> some View {
@@ -654,7 +654,7 @@ private struct MiniButtonStyle: ButtonStyle {
     }
 }
 
-private struct MiniButtonBody: View {
+struct MiniButtonBody: View {
     let configuration: ButtonStyleConfiguration
     let kind: CozyButtonStyle.Kind
     @Environment(\.isEnabled) private var isEnabled
