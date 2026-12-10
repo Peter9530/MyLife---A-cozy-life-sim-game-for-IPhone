@@ -9,6 +9,7 @@ enum HouseSceneEvent: Sendable {
     case tappedRoom(RoomID)
     case tappedLockedRoom(RoomID, screenPoint: CGPoint)
     case tappedPet(PetKind)
+    case tappedGuest(GuestID)
 }
 
 /// How a room looks from the outside.
@@ -30,6 +31,8 @@ struct HouseSnapshot: Equatable, Sendable {
     var decor: Set<DecorID>
     /// The repaired stove shows a "cook here" bubble.
     var kitchenIsOpen: Bool
+    /// Guests waiting on the lawn, in queue order.
+    var guests: [GuestVisit]
 }
 
 /// The player's house: a dollhouse cut-away on a grassy hill, with pan, pinch-zoom and taps.
@@ -46,6 +49,7 @@ final class HouseScene: SKScene {
     private var objectNodes: [HouseObjectID: ObjectNode] = [:]
     private var petNodes: [PetKind: PetNode] = [:]
     private var decorNodes: [DecorID: SKSpriteNode] = [:]
+    private var guestNodes: [GuestID: GuestNode] = [:]
     /// Rooms the pets may wander in, in house order.
     private var openRooms: [RoomID] = []
     private var giftNode: SKNode?
@@ -274,6 +278,48 @@ final class HouseScene: SKScene {
         objectNodes[.stove]?.setCookHint(snapshot.kitchenIsOpen, animated: animated)
         applyDecor(snapshot, animated: animated)
         applyPets(snapshot, animated: animated)
+        applyGuests(snapshot, animated: animated)
+    }
+
+    // MARK: - Guests
+
+    private func applyGuests(_ snapshot: HouseSnapshot, animated: Bool) {
+        let waiting = Set(snapshot.guests.map(\.guest))
+        for (guest, node) in guestNodes where !waiting.contains(guest) || node.wish != snapshot.guests.first(where: { $0.guest == guest })?.wish {
+            // Gone from the queue: served (happy exit) or the game was reset.
+            if animated && snapshot.kitchenIsOpen {
+                node.leaveHappily()
+            } else {
+                node.vanish()
+            }
+            guestNodes[guest] = nil
+        }
+        for (index, visit) in snapshot.guests.enumerated() {
+            let spot = HouseLayout.guestSpot(index)
+            if let node = guestNodes[visit.guest] {
+                if animated {
+                    node.move(to: spot)
+                } else {
+                    node.place(at: spot)
+                }
+                node.zPosition = Self.guestZ(for: spot)
+                continue
+            }
+            let node = GuestNode(visit: visit)
+            node.zPosition = Self.guestZ(for: spot)
+            world.addChild(node)
+            guestNodes[visit.guest] = node
+            if animated {
+                node.walkIn(to: spot)
+            } else {
+                node.place(at: spot)
+            }
+        }
+    }
+
+    /// Guests lower on the lawn stand in front of those further back.
+    private static func guestZ(for spot: CGPoint) -> CGFloat {
+        20 - spot.y / 100
     }
 
     // MARK: - Decorations
@@ -541,10 +587,15 @@ final class HouseScene: SKScene {
         var room: RoomID?
         var object: ObjectNode?
         var pet: PetNode?
+        var guest: GuestNode?
         for node in nodes(at: point) {
             guard let name = node.name else { continue }
             if name == "tap.gift" {
                 tappedGift = true
+            } else if name.hasPrefix("tap.guest.") {
+                if let id = GuestID(rawValue: String(name.dropFirst("tap.guest.".count))) {
+                    guest = guestNodes[id]
+                }
             } else if name.hasPrefix("tap.pet.") {
                 if let kind = PetKind(rawValue: String(name.dropFirst("tap.pet.".count))) {
                     pet = petNodes[kind]
@@ -565,6 +616,9 @@ final class HouseScene: SKScene {
         if tappedGift, let giftNode {
             giftNode.run(SceneEffects.squash())
             onEvent?(.tappedWelcomeGift(screenPoint: screenPoint(of: giftNode, offsetY: 50)))
+        } else if let guest {
+            guest.tapped()
+            onEvent?(.tappedGuest(guest.guest))
         } else if let pet {
             pet.petted()
             onEvent?(.tappedPet(pet.kind))

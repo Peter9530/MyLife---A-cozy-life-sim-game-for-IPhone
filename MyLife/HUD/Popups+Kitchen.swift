@@ -375,19 +375,47 @@ struct DishReadyPopup: View {
                 .font(.mlBody)
                 .foregroundStyle(Palette.cocoaSoft)
 
-            RewardChips(reward: GameBalance.dishReward(recipe, stars: stars))
+            if let visit = store.state.guestWishing(recipe) {
+                let guestName = String(localized: visit.guest.name)
+                HStack(spacing: Spacing.s) {
+                    GuestPortrait(guest: visit.guest, height: 48)
+                    Text("\(guestName) ønsker sig denne ret!")
+                        .font(.mlHeadline)
+                        .foregroundStyle(Palette.cocoa)
+                }
+                RewardChips(reward: GameBalance.guestReward(recipe, stars: stars))
 
-            Button {
-                let origin = buttonFrame == .zero ? nil : CGPoint(x: buttonFrame.midX, y: buttonFrame.midY)
-                store.sellDish(recipe, stars: stars, from: origin)
-            } label: {
-                Label("Sælg", systemImage: "basket.fill")
-            }
-            .buttonStyle(.cozy(.gold, fullWidth: true))
-            .onGeometryChange(for: CGRect.self) { proxy in
-                proxy.frame(in: .global)
-            } action: { frame in
-                buttonFrame = frame
+                Button {
+                    store.serveGuest(visit.guest, stars: stars, from: origin)
+                } label: {
+                    Label("Servér for \(guestName)", systemImage: "heart.fill")
+                }
+                .buttonStyle(.cozy(.gold, fullWidth: true))
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { frame in
+                    buttonFrame = frame
+                }
+
+                Button("Sælg i stedet") {
+                    store.sellDish(recipe, stars: stars, from: origin)
+                }
+                .font(.mlHeadline)
+                .foregroundStyle(Palette.cocoaSoft)
+            } else {
+                RewardChips(reward: GameBalance.dishReward(recipe, stars: stars))
+
+                Button {
+                    store.sellDish(recipe, stars: stars, from: origin)
+                } label: {
+                    Label("Sælg", systemImage: "basket.fill")
+                }
+                .buttonStyle(.cozy(.gold, fullWidth: true))
+                .onGeometryChange(for: CGRect.self) { proxy in
+                    proxy.frame(in: .global)
+                } action: { frame in
+                    buttonFrame = frame
+                }
             }
         }
         .onAppear {
@@ -395,6 +423,11 @@ struct DishReadyPopup: View {
                 appeared = true
             }
         }
+    }
+
+    /// Where the coins fly from: the main button.
+    private var origin: CGPoint? {
+        buttonFrame == .zero ? nil : CGPoint(x: buttonFrame.midX, y: buttonFrame.midY)
     }
 
     private var verdict: LocalizedStringKey {

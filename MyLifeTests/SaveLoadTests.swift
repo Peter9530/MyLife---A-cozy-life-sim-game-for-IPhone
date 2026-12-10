@@ -24,6 +24,8 @@ struct SaveLoadTests {
         state.pets = [.dog, .cat]
         state.ingredients = [.flour: 2, .honey: 1]
         state.ownedDecor = [.plant, .herbs]
+        state.guests = [GuestVisit(guest: .freja, wish: .pizza), GuestVisit(guest: .karl, wish: .pancakes)]
+        state.friendship = [.freja: 3, .anna: 1]
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -74,6 +76,8 @@ struct SaveLoadTests {
         #expect(state.pets.isEmpty)
         #expect(state.ingredients.isEmpty)
         #expect(state.ownedDecor.isEmpty)
+        #expect(state.guests.isEmpty)
+        #expect(state.friendship.isEmpty)
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
@@ -96,6 +100,27 @@ struct SaveLoadTests {
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let pantry = object?["ingredients"] as? [String: Int]
         #expect(pantry == ["cheese": 4])
+    }
+
+    @Test func guestsSkipUnknownOrDuplicateEntries() throws {
+        let json = Data(#"""
+        {"guests": [{"guest": "anna", "wish": "pizza"}, {"guest": "santa", "wish": "pizza"},
+                    {"guest": "mads", "wish": "sushi"}, {"guest": "anna", "wish": "pancakes"}],
+         "friendship": {"anna": 2, "santa": 9, "mads": 0}}
+        """#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.guests == [GuestVisit(guest: .anna, wish: .pizza)])
+        #expect(state.friendship == [.anna: 2])
+    }
+
+    @Test func aSaveWithAWorkingStoveGetsGuestsOnLaunch() {
+        var state = GameState.newGame()
+        state.cleanedObjects.insert(.stove)
+        state.repairedObjects.insert(.stove)
+        service.save(state)
+        let store = GameStore(saveService: service)
+        #expect(!store.state.guests.isEmpty)
+        #expect(service.load()?.guests == store.state.guests)
     }
 
     @Test func launchingWithoutAPetAsksForOne() {

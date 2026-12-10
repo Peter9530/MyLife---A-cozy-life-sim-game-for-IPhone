@@ -231,6 +231,53 @@ enum GameBalance {
         }
     }
 
+    // MARK: - Guests
+
+    /// How many guests can wait in front of the house at once.
+    static func guestSlots(level: Int) -> Int {
+        1 + (level >= 4 ? 1 : 0) + (level >= 7 ? 1 : 0)
+    }
+
+    /// Chance that a guest wishes for their favourite dish (when the player can cook it).
+    static let favoriteWishChance = 0.5
+
+    /// Serving a guest pays this much more than selling the dish.
+    static let guestBonus = 1.5
+
+    static func guestReward(_ recipe: RecipeID, stars: Int) -> Reward {
+        let dish = dishReward(recipe, stars: stars)
+        return Reward(coins: Int((Double(dish.coins) * guestBonus).rounded()),
+                      xp: Int((Double(dish.xp) * guestBonus).rounded()))
+    }
+
+    /// Times a guest must be served to reach friendship level 1, 2, 3.
+    static let friendshipThresholds = [2, 5, 10]
+
+    static var maxFriendshipLevel: Int { friendshipThresholds.count }
+
+    static func friendshipLevel(serves: Int) -> Int {
+        friendshipThresholds.filter { serves >= $0 }.count
+    }
+
+    /// Serves still needed for the next friendship level (nil at the top level).
+    static func servesToNextFriendshipLevel(serves: Int) -> Int? {
+        friendshipThresholds.first { $0 > serves }.map { $0 - serves }
+    }
+
+    /// The thank-you gift when a guest reaches a new friendship level.
+    static func friendshipGift(level: Int) -> Reward {
+        switch level {
+        case ...1: Reward(coins: 40, xp: 20)
+        case 2: Reward(coins: 90, xp: 45)
+        default: Reward(coins: 200, xp: 100)
+        }
+    }
+
+    /// Each friendship gift also holds two portions of ingredients for the guest's favourite dish.
+    static func friendshipGiftIngredients(for guest: GuestID) -> [IngredientID: Int] {
+        recipe(guest.favorite).ingredients.mapValues { $0 * 2 }
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25
@@ -254,6 +301,9 @@ enum GameBalance {
         result += RecipeID.allCases
             .filter { level > 1 && recipe($0).level == level }
             .map { UnlockInfo(icon: "frying.pan.fill", title: $0.displayName) }
+        if level > 1 && guestSlots(level: level) > guestSlots(level: level - 1) {
+            result.append(UnlockInfo(icon: "person.2.fill", title: "Plads til en gæst mere"))
+        }
         if level == farmUnlockLevel { result.append(UnlockInfo(icon: "leaf.fill", title: "Gården kan købes")) }
         if level == zooUnlockLevel { result.append(UnlockInfo(icon: "pawprint.fill", title: "Zoo kan købes")) }
         return result

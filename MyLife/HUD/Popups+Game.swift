@@ -50,6 +50,10 @@ struct PopupHost: View {
             CookingPopup(recipe: recipe)
         case .dishReady(let recipe, let stars):
             DishReadyPopup(recipe: recipe, stars: stars)
+        case .guest(let guest):
+            GuestPopup(guest: guest)
+        case .friendship(let guest, let level):
+            FriendshipPopup(guest: guest, level: level)
         }
     }
 }
