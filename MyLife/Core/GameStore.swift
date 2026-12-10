@@ -24,6 +24,7 @@ enum PopupKind: Equatable, Identifiable {
     case friendsList
     case friendLevel(FriendID, level: Int)
     case tasks
+    case buyFarm
 
     var id: String {
         switch self {
@@ -48,13 +49,14 @@ enum PopupKind: Equatable, Identifiable {
         case .friendsList: "friendsList"
         case .friendLevel(let friend, let level): "friendLevel-\(friend.rawValue)-\(level)"
         case .tasks: "tasks"
+        case .buyFarm: "buyFarm"
         }
     }
 
     var dismissesOnBackgroundTap: Bool {
         switch self {
         case .settings, .confirmReset, .repair, .unlockRoom, .shop, .kitchen, .guest, .jobPlace, .garage, .friendsList,
-             .tasks: true
+             .tasks, .buyFarm: true
         case .levelUp, .roomComplete, .choosePet, .petArrived, .cooking, .dishReady, .friendship, .jobLevelUp, .jobUnlocked,
              .friendLevel: false
         }
@@ -100,6 +102,8 @@ final class GameStore {
     private(set) var showsTown = false
     /// The friend whose home is on screen (not saved).
     private(set) var visitingFriend: FriendID?
+    /// The farm is on screen.
+    private(set) var showsFarm = false
     private(set) var toast: ToastMessage?
     private(set) var flights: [RewardFlight] = []
     /// Scrub taps on dirty objects so far. Not saved: a half-scrubbed object simply starts over.
@@ -201,6 +205,9 @@ final class GameStore {
             return NextGoal(icon: "person.2.fill", text: String(localized: "Kør til Venner og besøg en ven"))
         }
         // Not during the first rooms: the tutorial steps come first.
+        if state.farm == nil, case .available(let cost) = state.farmStatus, state.coins >= cost {
+            return NextGoal(icon: "leaf.fill", text: String(localized: "Kør til gården og køb den"))
+        }
         if hasClaimableTasks && GameBalance.startingRooms.allSatisfy({ state.isRenovated($0) }) {
             return NextGoal(icon: "checklist", text: String(localized: "Hent din belønning under Opgaver"))
         }
@@ -355,7 +362,14 @@ final class GameStore {
         case .friends:
             feedback.haptic(.selection)
             present(.friendsList)
-        case .farm, .zoo:
+        case .farm:
+            feedback.haptic(.selection)
+            if state.farm == nil {
+                present(.buyFarm)
+            } else {
+                showsFarm = true
+            }
+        case .zoo:
             explainLockedPlace(place)
         }
     }
@@ -474,6 +488,107 @@ final class GameStore {
             presentAfterRewards(.friendLevel(friend, level: level))
         }
         persist()
+    }
+
+    // MARK: - Farm
+
+    func buyFarm(from origin: CGPoint?) {
+        let price = GameBalance.farmPrice
+        guard let reward = state.buyFarm() else {
+            if case .available = state.farmStatus { notEnoughCoins() }
+            return
+        }
+        if popup == .buyFarm { dismissPopup() }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        showToast(String(localized: "Gården er din!"), icon: "leaf.fill")
+        grant(reward, from: origin)
+        showsFarm = true
+    }
+
+    func closeFarm() {
+        guard showsFarm else { return }
+        feedback.haptic(.selection)
+        showsFarm = false
+    }
+
+    func plant(_ crop: CropID, in field: Int) {
+        let cost = GameBalance.crop(crop).seedCost
+        guard state.plant(crop, in: field, now: now()) else {
+            if state.plotStage(field, now: now()) == .empty { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - cost)
+        feedback.play(.pop)
+        feedback.haptic(.light)
+        persist()
+    }
+
+    func harvest(_ field: Int, from origin: CGPoint?) {
+        guard let harvest = state.harvest(field, now: now()) else { return }
+        receive(harvest, from: origin)
+    }
+
+    func feed(_ animal: FarmAnimal) {
+        let cost = GameBalance.animal(animal).feedCost
+        guard state.feed(animal, now: now()) else {
+            if state.penStage(animal, now: now()) == .hungry { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - cost)
+        feedback.play(.pet)
+        feedback.haptic(.light)
+        persist()
+    }
+
+    func collect(_ animal: FarmAnimal, from origin: CGPoint?) {
+        guard let harvest = state.collect(animal, now: now()) else { return }
+        receive(harvest, from: origin)
+    }
+
+    func buyField() {
+        guard let price = state.nextFieldPrice else { return }
+        guard state.buyField() else {
+            notEnoughCoins()
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.unlock)
+        feedback.haptic(.success)
+        showToast(String(localized: "En ny mark er klar"), icon: "leaf.fill")
+        persist()
+    }
+
+    func buyAnimal(_ animal: FarmAnimal) {
+        let price = GameBalance.animal(animal).price
+        guard state.buyAnimal(animal) else {
+            if state.farm?.animals[animal] == nil { notEnoughCoins() }
+            return
+        }
+        displayedCoins = max(0, displayedCoins - price)
+        feedback.play(.pet)
+        feedback.haptic(.success)
+        let name = String(localized: animal.displayName)
+        showToast(String(localized: "\(name) er flyttet ind på gården!"), icon: "heart.fill")
+        persist()
+    }
+
+    /// Sells everything of one ingredient from the pantry at the market price.
+    func sellAll(_ ingredient: IngredientID, from origin: CGPoint?) {
+        guard let reward = state.sellAll(ingredient) else { return }
+        feedback.play(.coin)
+        feedback.haptic(.medium)
+        grant(reward, from: origin)
+    }
+
+    private func receive(_ harvest: FarmHarvest, from origin: CGPoint?) {
+        track(.harvest)
+        feedback.play(.sparkle)
+        feedback.haptic(.medium)
+        let name = String(localized: harvest.ingredient.displayName)
+        showToast(String(localized: "\(harvest.ingredient.emoji) +\(harvest.amount) \(name)"), icon: "basket.fill")
+        grant(harvest.reward, from: origin)
     }
 
     // MARK: - Tasks
@@ -965,6 +1080,7 @@ final class GameStore {
         activeShift = nil
         showsTown = false
         visitingFriend = nil
+        showsFarm = false
         flights.removeAll()
         scrubs.removeAll()
         popupQueue.removeAll()
@@ -1048,7 +1164,7 @@ final class GameStore {
             feedback.play(.pet)
             feedback.haptic(.success)
         case .settings, .confirmReset, .repair, .unlockRoom, .choosePet, .shop, .kitchen, .cooking, .dishReady, .guest, .jobPlace,
-             .garage, .friendsList, .tasks:
+             .garage, .friendsList, .tasks, .buyFarm:
             break
         }
     }

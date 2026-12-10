@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "da",
   "strings" : {
+    "%@ +%lld %@" : {
+      "comment" : "Toast: harvest (emoji, amount, ingredient)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ +%lld %@"
+          }
+        }
+      }
+    },
     "%@ Du har %lld" : {
       "comment" : "Friend home: pantry count (emoji, count)",
       "extractionState" : "manual",
@@ -33,6 +45,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ elsker %@"
+          }
+        }
+      }
+    },
+    "%@ er flyttet ind på gården!" : {
+      "comment" : "Toast: farm animal bought (animal)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er flyttet ind på gården!"
           }
         }
       }
@@ -169,6 +193,18 @@
         }
       }
     },
+    "%@ · %lld %@" : {
+      "comment" : "Seed info (time, amount, product)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld %@"
+          }
+        }
+      }
+    },
     "%@ · niveau %lld" : {
       "comment" : "Friend home subtitle (handle, player level)",
       "extractionState" : "manual",
@@ -265,6 +301,42 @@
         }
       }
     },
+    "%lld høstet i alt" : {
+      "comment" : "Farm header: harvests so far",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld høstet i alt"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "comment" : "Time left: minutes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "comment" : "Time left: seconds",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        }
+      }
+    },
     "%lld stjerner" : {
       "comment" : "Accessibility: number of stars for a dish",
       "extractionState" : "manual",
@@ -273,6 +345,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld stjerner"
+          }
+        }
+      }
+    },
+    "%lld t" : {
+      "comment" : "Time left: hours",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld t"
+          }
+        }
+      }
+    },
+    "%lld t %lld min" : {
+      "comment" : "Time left: hours and minutes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld t %lld min"
           }
         }
       }
@@ -525,6 +621,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Betaler op til:"
+          }
+        }
+      }
+    },
+    "Bier" : {
+      "comment" : "Farm animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bier"
           }
         }
       }
@@ -829,6 +937,30 @@
         }
       }
     },
+    "Dyr" : {
+      "comment" : "Farm section: animals",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyr"
+          }
+        }
+      }
+    },
+    "Dyrk hvede, tomater, kartofler og æbler, og pas høns, en ko og bier. Høsten kommer i dit spisekammer, og resten kan sælges." : {
+      "comment" : "Buy farm popup text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dyrk hvede, tomater, kartofler og æbler, og pas høns, en ko og bier. Høsten kommer i dit spisekammer, og resten kan sælges."
+          }
+        }
+      }
+    },
     "Ej %lld billakker" : {
       "comment" : "Goal (count)",
       "extractionState" : "manual",
@@ -849,6 +981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elias"
+          }
+        }
+      }
+    },
+    "En ny mark er klar" : {
+      "comment" : "Toast: field bought",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ny mark er klar"
           }
         }
       }
@@ -885,6 +1029,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fjern brædderne og åbn %@."
+          }
+        }
+      }
+    },
+    "Fodr" : {
+      "comment" : "Button: feed the animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fodr"
           }
         }
       }
@@ -1021,6 +1177,18 @@
         }
       }
     },
+    "Giver %lld %@ på %@" : {
+      "comment" : "Animal info (amount, product, time)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giver %lld %@ på %@"
+          }
+        }
+      }
+    },
     "God ven" : {
       "comment" : "Friend level title 1",
       "extractionState" : "manual",
@@ -1101,6 +1269,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gården"
+          }
+        }
+      }
+    },
+    "Gården er din!" : {
+      "comment" : "Toast: farm bought",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gården er din!"
+          }
+        }
+      }
+    },
+    "Gården er til salg" : {
+      "comment" : "Buy farm popup title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gården er til salg"
           }
         }
       }
@@ -1453,6 +1645,30 @@
         }
       }
     },
+    "Hvad vil du så?" : {
+      "comment" : "Seed picker title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvad vil du så?"
+          }
+        }
+      }
+    },
+    "Hvede" : {
+      "comment" : "Crop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvede"
+          }
+        }
+      }
+    },
     "Hvem skal flytte ind hos dig? De andre kommer, når huset bliver større." : {
       "comment" : "Choose-pet popup text",
       "extractionState" : "manual",
@@ -1509,6 +1725,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Håndvask"
+          }
+        }
+      }
+    },
+    "Høns" : {
+      "comment" : "Farm animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Høns"
+          }
+        }
+      }
+    },
+    "Høst" : {
+      "comment" : "Button on a ripe field: harvest",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Høst"
+          }
+        }
+      }
+    },
+    "Høst %lld gange" : {
+      "comment" : "Goal (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Høst %lld gange"
+          }
+        }
+      }
+    },
+    "Høst %lld gange på gården" : {
+      "comment" : "Daily task (count)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Høst %lld gange på gården"
           }
         }
       }
@@ -1645,6 +1909,18 @@
         }
       }
     },
+    "Kartofler" : {
+      "comment" : "Crop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartofler"
+          }
+        }
+      }
+    },
     "Kat" : {
       "comment" : "Pet kind",
       "extractionState" : "manual",
@@ -1701,6 +1977,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klædeskab"
+          }
+        }
+      }
+    },
+    "Ko" : {
+      "comment" : "Farm animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ko"
           }
         }
       }
@@ -1837,6 +2125,18 @@
         }
       }
     },
+    "Køb gården" : {
+      "comment" : "Button: buy the farm",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køb gården"
+          }
+        }
+      }
+    },
     "Køb og giv" : {
       "comment" : "Button: buy the ingredient and give it",
       "extractionState" : "manual",
@@ -1953,6 +2253,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kør til Venner og besøg en ven"
+          }
+        }
+      }
+    },
+    "Kør til gården og køb den" : {
+      "comment" : "Next goal: buy the farm",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kør til gården og køb den"
           }
         }
       }
@@ -2233,6 +2545,18 @@
         }
       }
     },
+    "Marker" : {
+      "comment" : "Farm section: fields",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker"
+          }
+        }
+      }
+    },
     "Marsvin" : {
       "comment" : "Pet kind (guinea pig)",
       "extractionState" : "manual",
@@ -2433,6 +2757,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ny gæst"
+          }
+        }
+      }
+    },
+    "Ny mark" : {
+      "comment" : "Buy another field",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny mark"
           }
         }
       }
@@ -2845,6 +3181,18 @@
         }
       }
     },
+    "Saml ind" : {
+      "comment" : "Button: collect from an animal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saml ind"
+          }
+        }
+      }
+    },
     "Saml rodet op (%lld/%lld)" : {
       "comment" : "Friend home: chore progress",
       "extractionState" : "manual",
@@ -3025,6 +3373,30 @@
         }
       }
     },
+    "Spisekammer" : {
+      "comment" : "Farm section: pantry",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spisekammer"
+          }
+        }
+      }
+    },
+    "Spisekammeret er tomt. Høst noget!" : {
+      "comment" : "Empty pantry on the farm",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spisekammeret er tomt. Høst noget!"
+          }
+        }
+      }
+    },
     "Start forfra" : {
       "comment" : "Button: reset game",
       "extractionState" : "manual",
@@ -3141,6 +3513,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stueplante"
+          }
+        }
+      }
+    },
+    "Så" : {
+      "comment" : "Button on an empty field: sow",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Så"
           }
         }
       }
@@ -3297,6 +3681,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tomat"
+          }
+        }
+      }
+    },
+    "Tomatplanter" : {
+      "comment" : "Crop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomatplanter"
           }
         }
       }
@@ -3501,6 +3897,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Venner"
+          }
+        }
+      }
+    },
+    "Venter" : {
+      "comment" : "Accessibility: animal is busy",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter"
           }
         }
       }
@@ -3937,6 +4345,18 @@
         }
       }
     },
+    "Æbletræ" : {
+      "comment" : "Crop",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Æbletræ"
+          }
+        }
+      }
+    },
     "Æbletærte" : {
       "comment" : "Recipe",
       "extractionState" : "manual",
@@ -3957,6 +4377,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Æg"
+          }
+        }
+      }
+    },
+    "×%lld" : {
+      "comment" : "Amount in the pantry",
+      "extractionState" : "manual",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "×%lld"
           }
         }
       }

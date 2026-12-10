@@ -66,6 +66,8 @@ Naming rule for new art: `<area>_<thing>_<variant>`, lowercase area (`world`, `h
 
 Ingredients and recipes (shop, kitchen and cooking popups) use **emoji as placeholders** (`IngredientID.emoji`, `RecipeID.emoji` in `MyLife/Kitchen/Cooking.swift`). Planned asset names when real icons arrive: `item_ingredient_<id>` and `item_dish_<id>` (square, 128×128).
 
+The farm (`MyLife/Farm/FarmView.swift`) is SwiftUI with emoji placeholders: crops 🌾🍅🥔🍎 (`CropID.emoji`) and animals 🐔🐄🐝 (`FarmAnimal.emoji`); fields are drawn as brown soil with furrows. Planned asset names: `farm_crop_<id>_<stage>` (stage: sprout, growing, ripe; 128×128), `farm_animal_<id>` (128×128) and `farm_field` (soil, 180×120).
+
 - `ui_coin` — coin icon in the HUD and flying rewards (square)
 - `ui_xp` — XP star (square)
 

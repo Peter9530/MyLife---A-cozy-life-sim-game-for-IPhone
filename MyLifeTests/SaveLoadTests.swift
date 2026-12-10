@@ -34,6 +34,10 @@ struct SaveLoadTests {
                                                           DailyTask(kind: .drive, target: 1, progress: 1, claimed: true)])
         state.achievementSteps = [.renovateRooms: 1]
         state.dishesCooked = 12
+        state.farm = FarmState(fields: [FieldPlot(crop: .apple, plantedAt: Date(timeIntervalSinceReferenceDate: 1_500)),
+                                        FieldPlot(), FieldPlot(), FieldPlot()],
+                               animals: [.hens: AnimalPen(fedAt: Date(timeIntervalSinceReferenceDate: 1_600)), .cow: AnimalPen()],
+                               harvests: 7)
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -93,6 +97,20 @@ struct SaveLoadTests {
         #expect(state.dailyTasks == nil)
         #expect(state.achievementSteps.isEmpty)
         #expect(state.dishesCooked == 0)
+        #expect(state.farm == nil)
+    }
+
+    @Test func aDamagedFarmIsRepairedNotLost() throws {
+        let json = Data(#"{"farm": {"fields": [{"crop": "banana", "plantedAt": 10}, {"crop": "apple", "plantedAt": 20}], "animals": {"dragon": {}, "cow": {"fedAt": 30}}, "harvests": 4}}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        let farm = try #require(state.farm)
+        #expect(farm.fields.count == GameBalance.farmStartFields)
+        #expect(farm.fields[0] == FieldPlot())
+        #expect(farm.fields[1] == FieldPlot(crop: .apple, plantedAt: Date(timeIntervalSinceReferenceDate: 20)))
+        #expect(farm.animals[.cow] == AnimalPen(fedAt: Date(timeIntervalSinceReferenceDate: 30)))
+        #expect(farm.animals[.hens] == AnimalPen())
+        #expect(farm.animals.count == 2)
+        #expect(farm.harvests == 4)
     }
 
     @Test func unreadableTasksAreDrawnAgainAndUnknownGoalsSkipped() throws {

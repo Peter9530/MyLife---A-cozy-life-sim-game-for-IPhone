@@ -457,6 +457,7 @@ enum GameBalance {
         case .clean: 3
         case .petPets: 5
         case .cook, .serveGuest: 2
+        case .harvest: 3
         case .repair, .drive, .perfectDish, .workShift, .helpFriend, .giveGift: 1
         }
     }
@@ -486,12 +487,69 @@ enum GameBalance {
         case .decorate: [2, 5, 10]
         case .pets: [2, 3, 4]
         case .carPaints: [2, 4, 7]
+        case .harvests: [10, 100, 400]
         }
     }
 
     /// Reward for reaching step 1, 2, 3 … of a long-term goal.
     static func achievementReward(step: Int) -> Reward {
         Reward(coins: 100 * step, xp: 50 * step)
+    }
+
+    // MARK: - Farm
+
+    struct CropEconomy: Sendable {
+        let seedCost: Int
+        let growTime: TimeInterval
+        /// Units of the product per harvest.
+        let yield: Int
+        let xp: Int
+    }
+
+    /// Short crops for while you play, long ones for while you're away.
+    /// Profit per harvest (selling at market price): wheat 10, tomatoes 25, potatoes 34, apples 80.
+    static func crop(_ crop: CropID) -> CropEconomy {
+        switch crop {
+        case .wheat: CropEconomy(seedCost: 2, growTime: 3 * 60, yield: 3, xp: 3)
+        case .tomato: CropEconomy(seedCost: 5, growTime: 15 * 60, yield: 6, xp: 8)
+        case .potato: CropEconomy(seedCost: 6, growTime: 60 * 60, yield: 10, xp: 15)
+        case .apple: CropEconomy(seedCost: 10, growTime: 4 * 60 * 60, yield: 15, xp: 40)
+        }
+    }
+
+    struct AnimalEconomy: Sendable {
+        let price: Int
+        let feedCost: Int
+        let time: TimeInterval
+        let yield: Int
+        let xp: Int
+    }
+
+    static func animal(_ animal: FarmAnimal) -> AnimalEconomy {
+        switch animal {
+        case .hens: AnimalEconomy(price: 0, feedCost: 5, time: 20 * 60, yield: 6, xp: 8)
+        case .cow: AnimalEconomy(price: 3_000, feedCost: 10, time: 60 * 60, yield: 10, xp: 15)
+        case .bees: AnimalEconomy(price: 6_000, feedCost: 10, time: 3 * 60 * 60, yield: 10, xp: 30)
+        }
+    }
+
+    static let farmStartFields = 3
+    static let farmMaxFields = 8
+    static let farmStartAnimals: [FarmAnimal] = [.hens]
+
+    /// The next field's price when `owned` fields are owned (nil when the farm is full).
+    static func fieldPrice(owned: Int) -> Int? {
+        let prices = [1_500, 2_500, 4_000, 6_000, 9_000]
+        let index = owned - farmStartFields
+        return prices.indices.contains(index) ? prices[index] : nil
+    }
+
+    /// XP for buying the farm.
+    static let farmPurchaseReward = Reward(xp: 250)
+
+    /// The market buys anything from the pantry at the price it sells it for (so buying to sell earns nothing).
+    static func sellPrice(of ingredient: IngredientID) -> Int {
+        price(of: ingredient)
     }
 
     // MARK: - Expansions (long-term goals)

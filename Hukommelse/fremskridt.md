@@ -2,6 +2,19 @@
 
 ## Nuværende milepæl: 10 — Gård
 
+## Milepæl 10 — Gård
+
+### Status (2026-12-10)
+**I gang.** Kode skubbet til branch `milestone-10`; venter på CI.
+
+### Færdigt
+- "Gården" på bykortet åbner på niveau 25 → popup "Gården er til salg" (40.000) → gården (fuld skærm)
+- Marker: så (4 afgrøder) → vokser i rigtig tid → høst i spisekammeret; køb op til 8 marker
+- Dyr: høns fra start, ko og bier kan købes; fodr → vent → saml ind
+- Spisekammer med "Sælg" på gården
+- Opgaver: daglig høst-opgave og høst-mål; "Næste mål": køb gården
+- Tests: `FarmTests` (køb, vækst i tid, dyr, udvidelser, salg, balance, ur stillet tilbage, GameStore-flows), gem/indlæs af `farm` (også beskadiget), `BalanceTests` til niveau 40 med gården
+
 ## Milepæl 9 — Opgavesystem + balancering
 
 ### Status (2026-12-10)

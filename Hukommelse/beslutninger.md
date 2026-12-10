@@ -110,3 +110,16 @@
 - **"Næste mål"** viser "Hent din belønning under Opgaver", når noget venter — men først når stue og køkken er sat i stand, så introduktionen ikke afbrydes.
 - **"Åbner snart"-toasten er fjernet** — alle HUD-knapper virker nu.
 - **Balance-ændringer** (se `balance.md`): XP-kurvens eksponent 1,35 → 1,5; jobløn op; gården 250.000 → 40.000; zoo 1.500.000 → 150.000 (foreløbigt).
+
+## 2026-12-10 — Milepæl 10
+
+- **Peters valg:** afgrøder + dyr, rigtig ventetid (vokser mens man er væk), høsten kommer i spisekammeret og kan sælges, gården er en egen skærm, der kan udvides.
+- **Købes** for 40.000 mønter fra niveau 25: kør til "Gården" på bykortet → popup "Gården er til salg". Stedet er åbent på kortet fra niveau 25, også før den er købt.
+- **Gården** (`Farm/Farm.swift`, `Farm/FarmView.swift`, fuld skærm over bykortet): 3 marker + høns fra start; op til 8 marker (1.500 → 9.000 mønter) og ko (3.000) og bier (6.000) kan købes.
+  - **Marker:** vælg frø (hvede 3 min, tomater 15 min, kartofler 1 t, æbletræ 4 t) → vokser i rigtig tid → "Høst" lægger mel/tomater/kartofler/æbler i spisekammeret + XP.
+  - **Dyr:** "Fodr" (lidt mønter) → venter (høns 20 min, ko 1 t, bier 3 t) → "Saml ind" giver æg/mælk/honning + XP.
+  - **Spisekammer:** alle ingredienser vises med "Sælg" — markedet køber til samme pris, som det sælger (så det giver intet at købe for at sælge).
+- **Tid:** plantet/fodret-tidspunkt gemmes som `Date`; resten beregnes ud fra `GameStore.now()`. Et ur stillet tilbage giver bare 0 % vækst, ikke fejl. Skærmen opdateres hvert sekund (`TimelineView`).
+- **Opgaver:** ny daglig opgave "Høst 3 gange på gården" (når gården er købt) og nyt mål "Høst 10/100/400 gange". Høst og indsamling tæller begge.
+- **"Næste mål":** "Kør til gården og køb den", når man har råd og niveauet.
+- **Gemmeformat:** `farm` (nil = ikke købt) med `fields` (liste af `{crop, plantedAt}`), `animals` (objekt dyr → `{fedAt}`) og `harvests`. Læses lempeligt: ukendte afgrøder giver en tom mark, ukendte dyr springes over, og der er altid mindst 3 marker og høns — en købt gård må aldrig gå tabt.
