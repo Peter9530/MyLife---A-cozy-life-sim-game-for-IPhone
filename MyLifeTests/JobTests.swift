@@ -161,7 +161,8 @@ struct JobTests {
         let master = state(level: 2, nailShifts: 1_000)
         #expect(master.colors(in: .nails) == BeautyColor.allCases)
         #expect(master.arts(in: .nails) == NailArt.allCases)
-        #expect(master.arts(in: .makeup).allSatisfy(\.isSticker))
+        let makeupArts = master.arts(in: .makeup)
+        #expect(makeupArts.allSatisfy { $0.isSticker })
         #expect(state(level: 2).colors(in: .nails).count >= 3)
     }
 
