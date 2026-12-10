@@ -68,6 +68,8 @@ struct PopupHost: View {
             FriendLevelPopup(friend: friend, level: level)
         case .tasks:
             TasksPopup()
+        case .buyFarm:
+            BuyFarmPopup()
         }
     }
 }

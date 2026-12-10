@@ -20,6 +20,11 @@ struct RootView: View {
                     .transition(.move(edge: .trailing))
             }
 
+            if store.showsFarm {
+                FarmView()
+                    .transition(.move(edge: .trailing))
+            }
+
             if let friend = store.visitingFriend {
                 FriendHouseView(friend: friend)
                     .transition(.move(edge: .trailing))
@@ -41,6 +46,7 @@ struct RootView: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.activeShift == nil)
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.showsTown)
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.visitingFriend)
+        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: store.showsFarm)
         .onAppear {
             AudioManager.shared.playMusic(.home)
         }

@@ -52,6 +52,42 @@ jobs:
           grep -E "error:|warning: .*(Sendable|actor|isolat)|Test run|✔|✘|passed|failed|\*\* (TEST|BUILD)" test.log | head -300
           exit $status
 
+      - name: Crash details
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results tests --path TestResults.xcresult > tests.json 2>&1 || true
+          python3 - <<'EOF'
+          import json
+          try:
+              data = json.load(open("tests.json"))
+          except Exception as e:
+              print("no test results:", e); raise SystemExit
+          seen = set()
+          def walk(node, path):
+              name = node.get("name", "")
+              if node.get("nodeType") == "Failure Message" and name not in seen:
+                  seen.add(name); print("FAIL", " / ".join(path[-2:]), "->", name[:2000])
+              for child in node.get("children", []):
+                  walk(child, path + [name])
+          for node in data.get("testNodes", []):
+              walk(node, [])
+          EOF
+          mkdir -p crashes
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -3); do
+            cp "$f" crashes/
+            echo "=== $f"
+            python3 - "$f" <<'EOF'
+          import json, sys
+          text = open(sys.argv[1]).read()
+          report = json.loads(text[text.index("\n") + 1:])
+          print(report.get("exception"), report.get("termination", {}).get("indicator"))
+          thread = report["threads"][report.get("faultingThread", 0)]
+          for frame in thread["frames"][:40]:
+              where = f'{frame.get("sourceFile", "")}:{frame.get("sourceLine", "")}' if "sourceFile" in frame else ""
+              print("  ", frame.get("symbol", "?")[:200], where)
+          EOF
+          done
+
       - name: Release archive (TestFlight readiness, unsigned)
         run: |
           set +e
@@ -74,4 +110,6 @@ jobs:
           path: |
             test.log
             archive.log
+            tests.json
+            crashes/
           if-no-files-found: ignore

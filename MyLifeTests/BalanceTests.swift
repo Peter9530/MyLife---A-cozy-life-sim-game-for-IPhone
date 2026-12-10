@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import MyLife
 
@@ -13,9 +14,9 @@ struct BalanceTests {
         let level15 = sim.hoursAt[15] ?? 99
         let level25 = sim.hoursAt[25] ?? 99
         let houseDone = sim.houseDoneHours ?? 99
-        let coinsAt25 = sim.coinsAt25 ?? 0
+        let coinsAt25 = sim.coinsAtLevel[25] ?? 0
         print("Balance: level 5 after \(level5) h, house done after \(houseDone) h, level 15 after \(level15) h, "
-              + "level 25 after \(level25) h on day \(sim.dayAt25 ?? 0) with \(coinsAt25) coins")
+              + "level 25 after \(level25) h on day \(sim.dayAtLevel[25] ?? 0) with \(coinsAt25) coins")
 
         #expect(!sim.gotStuck)
         #expect(sim.state.level >= 25)
@@ -28,6 +29,40 @@ struct BalanceTests {
         // The farm is about affordable when it unlocks: not free, not out of reach.
         #expect(coinsAt25 >= GameBalance.farmPrice / 2)
         #expect(coinsAt25 <= GameBalance.farmPrice * 3)
+    }
+
+    @Test func theFarmIsBoughtSoonAfterItOpensAndHelpsTowardsTheZoo() {
+        let sim = BalanceSimulation()
+        sim.play(untilLevel: 40, maxDays: 300)
+
+        let level40 = sim.hoursAt[40] ?? 99
+        let coinsAt40 = sim.coinsAtLevel[40] ?? 0
+        print("Balance: farm bought at level \(sim.farmBoughtAtLevel ?? 0), \(sim.state.farm?.fields.count ?? 0) fields, "
+              + "level 40 after \(level40) h on day \(sim.dayAtLevel[40] ?? 0) with \(coinsAt40) coins")
+
+        #expect(!sim.gotStuck)
+        let boughtAt = sim.farmBoughtAtLevel ?? 99
+        #expect(boughtAt >= GameBalance.farmUnlockLevel && boughtAt <= GameBalance.farmUnlockLevel + 5)
+        #expect(level40 >= 12 && level40 <= 45)
+        // Growing the farm is part of the road to the zoo.
+        #expect((sim.state.farm?.fields.count ?? 0) > GameBalance.farmStartFields)
+        #expect(coinsAt40 >= GameBalance.zooPrice / 4)
+    }
+
+    @Test func aDayOnTheFarmIsABonusNextToPlaying() {
+        // Three visits a day with apples in every field and every animal busy.
+        var farmDay = 0
+        let apples = GameBalance.crop(.apple)
+        farmDay += GameBalance.farmMaxFields * 3 * (apples.yield * GameBalance.sellPrice(of: .apple) - apples.seedCost)
+        for animal in FarmAnimal.allCases {
+            let economy = GameBalance.animal(animal)
+            farmDay += 3 * (economy.yield * GameBalance.sellPrice(of: animal.product) - economy.feedCost)
+        }
+        // 25 minutes of makeup shifts at job level 5 (2 stars), 150 s each.
+        let shift = GameBalance.shiftBonus(.makeup, jobLevel: 5).coins + 3 * GameBalance.customerPay(.makeup, jobLevel: 5, stars: 2).coins
+        let playDay = shift * 10
+        #expect(farmDay > playDay / 5)
+        #expect(farmDay < playDay)
     }
 
     @Test func theHouseAloneDoesNotReachTheGarden() {
@@ -83,8 +118,10 @@ final class BalanceSimulation {
     private(set) var day = 0
     private(set) var hoursAt: [Int: Double] = [:]
     private(set) var houseDoneHours: Double?
-    private(set) var coinsAt25: Int?
-    private(set) var dayAt25: Int?
+    private(set) var coinsAtLevel: [Int: Int] = [:]
+    private(set) var dayAtLevel: [Int: Int] = [:]
+    private(set) var farmBoughtAtLevel: Int?
+    private let clockStart = Date(timeIntervalSinceReferenceDate: 800_000_000)
     private(set) var gotStuck = false
     private var dishes = 0
 
@@ -109,6 +146,10 @@ final class BalanceSimulation {
         day += 1
         let end = seconds + Self.secondsPerDay
         state.refreshDailyTasks(today: day, using: &generator)
+        // Three looks at the farm a day, six hours apart.
+        for hour in [0.0, 6.0, 12.0] {
+            farmCheckIn(at: clockStart.addingTimeInterval(Double(day) * 86_400 + hour * 3_600))
+        }
         visitFriends()
         if !state.pets.isEmpty {
             state.recordTask(.petPets, today: day, count: GameBalance.dailyTaskTarget(.petPets))
@@ -236,6 +277,44 @@ final class BalanceSimulation {
         }
     }
 
+    /// Harvests and replants every field with apples, collects from and feeds the animals,
+    /// sells the produce, and buys the farm or more of it when coins allow.
+    private func farmCheckIn(at date: Date) {
+        if state.farm == nil, case .available(let cost) = state.farmStatus, state.coins >= cost,
+           let reward = state.buyFarm() {
+            earn(reward)
+            farmBoughtAtLevel = state.level
+        }
+        guard let farm = state.farm else { return }
+        for index in farm.fields.indices {
+            if let harvest = state.harvest(index, now: date) {
+                earn(harvest.reward)
+                state.recordTask(.harvest, today: day)
+            }
+            _ = state.plant(.apple, in: index, now: date)
+        }
+        for animal in FarmAnimal.allCases {
+            if let harvest = state.collect(animal, now: date) {
+                earn(harvest.reward)
+                state.recordTask(.harvest, today: day)
+            }
+            _ = state.feed(animal, now: date)
+        }
+        for ingredient in IngredientID.allCases {
+            if let reward = state.sellAll(ingredient) { earn(reward) }
+        }
+        // Spare coins go into the farm (a small reserve stays for ingredients).
+        if let price = state.nextFieldPrice, state.coins >= price + 2_000 {
+            _ = state.buyField()
+        }
+        for animal in FarmAnimal.allCases where state.farm?.animals[animal] == nil {
+            if state.coins >= GameBalance.animal(animal).price + 2_000 {
+                _ = state.buyAnimal(animal)
+            }
+        }
+        seconds += 20
+    }
+
     private func collectTasks() {
         for task in state.todaysTasks(today: day) where task.isDone {
             if let reward = state.claimDailyTask(task.kind, today: day) { earn(reward) }
@@ -256,9 +335,9 @@ final class BalanceSimulation {
                 hoursAt[reached] = hours
             }
         }
-        if level >= 25 && coinsAt25 == nil {
-            coinsAt25 = state.coins
-            dayAt25 = day
+        for mark in [25, 40] where level >= mark && coinsAtLevel[mark] == nil {
+            coinsAtLevel[mark] = state.coins
+            dayAtLevel[mark] = day
         }
     }
 }

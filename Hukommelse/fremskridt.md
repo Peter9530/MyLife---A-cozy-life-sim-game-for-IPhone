@@ -1,6 +1,26 @@
 # Fremskridt
 
-## Nuværende milepæl: 10 — Gård
+## Nuværende milepæl: 11 — Zoo
+
+## Milepæl 10 — Gård
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48608429713): build + 181/181 tests bestået (17 nye) + unsigned Release-arkiv OK. Merget til `main`.
+De første CI-forsøg crashede testprocessen (alle tests fejlede på 0,000 s): `plant` skrev i en mark uden for listen. CI udskriver nu crash-rapporter (se `læringer.md`).
+Bemærk: ikke set i simulatoren endnu. Gårdens layout, frø-vælgeren og nedtællingerne bør tjekkes.
+
+### Færdigt
+- "Gården" på bykortet åbner på niveau 25 → popup "Gården er til salg" (40.000) → gården (fuld skærm)
+- Marker: så (4 afgrøder) → vokser i rigtig tid → høst i spisekammeret; køb op til 8 marker
+- Dyr: høns fra start, ko og bier kan købes; fodr → vent → saml ind
+- Spisekammer med "Sælg" på gården
+- Opgaver: daglig høst-opgave og høst-mål; "Næste mål": køb gården
+- Tests: `FarmTests` (køb, vækst i tid, dyr, udvidelser, salg, balance, ur stillet tilbage, GameStore-flows), gem/indlæs af `farm` (også beskadiget), `BalanceTests` til niveau 40 med gården
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-11` fra `main`.
+2. Afklar med Peter, hvad zoo'en skal være (købes for `GameBalance.zooPrice` fra `zooUnlockLevel`; "Zoo" er `.comingLater` på bykortet).
+3. Balancér zoo-prisen efter gårdens indtægt, og udvid `BalanceTests`.
 
 ## Milepæl 9 — Opgavesystem + balancering
 
@@ -195,6 +215,6 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 7. [x] Kørsel + bykort
 8. [x] Besøg hos (simulerede) venner
 9. [x] Opgavesystem + balancering
-10. [ ] Gård
+10. [x] Gård
 11. [ ] Zoo
 12. [ ] Polering + TestFlight-tjek

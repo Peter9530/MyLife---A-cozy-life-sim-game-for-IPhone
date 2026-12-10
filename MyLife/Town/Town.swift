@@ -80,7 +80,10 @@ extension GameState {
         case .home, .market, .garage, .nailSalon, .makeupStudio: return .open
         case .friends:
             return level < GameBalance.friendsUnlockLevel ? .needsLevel(GameBalance.friendsUnlockLevel) : .open
-        case .farm, .zoo: return .comingLater
+        case .farm:
+            // At the level it opens: the first visit offers to buy it.
+            return farm == nil && level < GameBalance.farmUnlockLevel ? .needsLevel(GameBalance.farmUnlockLevel) : .open
+        case .zoo: return .comingLater
         }
     }
 }

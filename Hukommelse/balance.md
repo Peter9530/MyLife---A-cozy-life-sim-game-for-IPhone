@@ -88,3 +88,22 @@ Simuleret med en "typisk spiller" (Python-model under udviklingen, nu `BalanceTe
 - Daglige opgaver: hver `10 + 3·niveau` mønter / `8 + 2·niveau` XP; kisten `40 + 6·niveau` / `20 + 4·niveau` + 2 mel/æg/mælk. Ca. 10 % oven i en dags indtægt.
 - Langsigtede mål: trin 1/2/3 giver 100/200/300 mønter + 50/100/150 XP.
 - Stue og køkken giver nu 65 XP i bonus (før 60), så de to startrum lander præcis på niveau 6 — badeværelset kan åbnes lige bagefter, som før.
+
+## 2026-12-10 — Gården (milepæl 10)
+| Afgrøde | Frø | Tid | Høst | Overskud pr. høst | XP |
+|---|---|---|---|---|---|
+| Hvede | 2 | 3 min | 3 mel | 10 | 3 |
+| Tomater | 5 | 15 min | 6 tomater | 25 | 8 |
+| Kartofler | 6 | 1 t | 10 kartofler | 34 | 15 |
+| Æbletræ | 10 | 4 t | 15 æbler | 80 | 40 |
+
+| Dyr | Pris | Foder | Tid | Giver | Overskud | XP |
+|---|---|---|---|---|---|---|
+| Høns | gratis | 5 | 20 min | 6 æg | 25 | 8 |
+| Ko | 3.000 | 10 | 1 t | 10 mælk | 30 | 15 |
+| Bier | 6.000 | 10 | 3 t | 10 honning | 70 | 30 |
+
+- Gården 40.000 (+250 XP). Marker 4–8: 1.500 / 2.500 / 4.000 / 6.000 / 9.000. Alt i alt 32.000 i udvidelser — et mål mellem niveau 25 og 40.
+- Salg: samme pris som markedet sælger for.
+- En fuld gård med æbler og alle dyr, set 3 gange om dagen, giver ca. 2.300 mønter om dagen — knap så meget som 25 minutters makeup-vagter på jobniveau 5 (`BalanceTests.aDayOnTheFarmIsABonusNextToPlaying`). Startgården (3 marker + høns) giver ca. 800 om dagen.
+- `BalanceTests` spiller nu også til niveau 40 med gården: den købes kort efter niveau 25, udvides undervejs, og der er mindst en fjerdedel af zoo-prisen ved niveau 40.
