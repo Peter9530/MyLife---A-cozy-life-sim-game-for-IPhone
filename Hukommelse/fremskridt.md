@@ -1,6 +1,26 @@
 # Fremskridt
 
-## Nuværende milepæl: 6 — Jobs: neglesalon, derefter makeup
+## Nuværende milepæl: 7 — Kørsel + bykort
+
+## Milepæl 6 — Jobs: neglesalon, derefter makeup
+
+### Status (2026-12-10)
+**Færdig.** CI grøn (run 48588110214): build + 117/117 tests bestået (18 nye) + unsigned Release-arkiv OK. Merget til `main`.
+Første CI-forsøg fejlede kun på en test (key path i `#expect`, se `læringer.md`).
+Bemærk: ikke set i simulatoren endnu. Hånd/ansigt-tegningerne, trykflader og skærmens højde på små iPhones bør tjekkes.
+
+### Færdigt
+- "Arbejde"-knap i HUD'en (erstatter "Kør" indtil bykortet) → jobmenu med jobniveau, typisk løn og "Start vagt"
+- Neglesalon (fra niveau 2) og makeup-studie (neglesalon jobniveau 3)
+- Fuldskærms-vagt: 3 kunder (byens gæster) viser det ønskede design; kopiér med farver, pynt/rouge/klistermærker og viskelæder; 1–3 stjerner
+- Løn pr. kunde + vagtbonus; jobniveauer lærer nye farver/mønstre; popups for nyt jobniveau og nyt job
+- "Næste mål": første neglevagt, når stuen er sat i stand
+- Gemmes: `jobShifts`. Tests: oplåsning, vagter, point, værktøjer, løn, GameStore-flow, gem/indlæs
+
+### Næste skridt (præcist)
+1. Opret branch `milestone-7` fra `main`.
+2. Afklar med Peter, hvordan kørsel og bykort skal fungere (et kort med steder at trykke på? en lille køre-animation? et minispil?), og hvilke steder byen har (neglesalon, makeup-studie, butik, venner …).
+3. Bring "Kør"-knappen tilbage i HUD'en. Så skal jobbene nås via kortet — overvej at beholde "Arbejde" som genvej, hvis HUD'en kan rumme det.
 
 ## Milepæl 5 — Gæster med ønsker
 
@@ -113,7 +133,7 @@ Bemærk: endnu ikke kørt og set i simulatoren af et menneske — visuel finpuds
 3. [x] Kæledyr
 4. [x] Madlavning + butik
 5. [x] Gæster med ønsker
-6. [ ] Jobs: neglesalon, derefter makeup
+6. [x] Jobs: neglesalon, derefter makeup
 7. [ ] Kørsel + bykort
 8. [ ] Besøg hos (simulerede) venner
 9. [ ] Opgavesystem + balancering

@@ -62,3 +62,17 @@
 - **Servering:** tryk på gæsten → popup med ønsket → "Lav retten" / "Køb og lav" → minispil → popuppen med den færdige ret tilbyder "Servér for Anna" (1,5× markedspris) eller "Sælg i stedet". Laver man en ret fra køkkenet, som en gæst ønsker sig, tilbydes servering også.
 - **Venskab:** antal serveringer pr. gæst gemmes (`friendship`). Niveauer ved 2, 5 og 10 serveringer: Bekendt → Ven → Bedste ven. Hvert nyt niveau giver en gave (mønter + XP + to portioner ingredienser til gæstens livret) og en fejrings-popup.
 - **Gemmeformat:** `guests` (liste af `{guest, wish}`; læses lempeligt — fejler listen, starter køen bare tom igen) og `friendship` (objekt navn → antal).
+
+## 2026-12-10 — Milepæl 6
+
+- **Peters valg:** jobs nås fra en "Arbejde"-knap i HUD'en (indtil bykortet i milepæl 7), kunderne viser et design, som spilleren kopierer, og en vagt er 3 kunder med vagtbonus.
+- **"Arbejde" har midlertidigt erstattet "Kør"-knappen** i HUD'en. Milepæl 7 skal bringe "Kør" tilbage (bykortet), og jobbene nås så ved at køre derhen.
+- **To jobs** (`Jobs/Jobs.swift`): neglesalon (fra spillerniveau 2 — vises i level-up-popuppen efter velkomstgaven) og makeup-studie (kræver neglesalon jobniveau 3).
+- **Kunderne er byens gæster** (de samme 6 personer som i milepæl 5), så verden føles sammenhængende.
+- **Neglesalon:** kunden ønsker én lakfarve på alle negle og evt. pynt (prikker, hjerte, stribe, fransk spids, stjerne) på alle / ringfingeren / hver anden negl. Point: 1 pr. rigtig farve + 1 pr. rigtig pynt (10 i alt).
+- **Makeup:** øjenskygge + læbestift (2 point hver), rouge og evt. klistermærke (hjerte/stjerne) på kinden (1 point hver).
+- **Stjerner:** 3 for perfekt, 2 fra 60 %, ellers 1. Løn pr. kunde ganges med 0,75 / 1 / 1,3.
+- **Jobniveau** stiger med antal vagter (2/5/9/14 vagter → niveau 2–5). Det lærer nye farver og mønstre og hæver lønnen.
+- **Værktøjer:** farver, pynt/rouge/klistermærker og et viskelæder (fjerner pynt først, så lak). Samme pynt-værktøj trykket igen fjerner pynten. Logikken er rene funktioner (`NailDesign.applying`, `MakeupLook.applying`).
+- **En vagt gemmes ikke.** Lukker man appen eller trykker ✕, er vagten tabt (intet tjent). Kun antal vagter pr. job gemmes (`jobShifts`).
+- **Tegningerne (hånd, ansigt, negle) er SwiftUI-figurer** (`Jobs/BeautyViews.swift`), ikke SpriteKit — de skal ikke erstattes af assets.

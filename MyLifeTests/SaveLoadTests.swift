@@ -26,6 +26,7 @@ struct SaveLoadTests {
         state.ownedDecor = [.plant, .herbs]
         state.guests = [GuestVisit(guest: .freja, wish: .pizza), GuestVisit(guest: .karl, wish: .pancakes)]
         state.friendship = [.freja: 3, .anna: 1]
+        state.jobShifts = [.nails: 6, .makeup: 1]
         state.flags.insert(.welcomeGiftClaimed)
         state.flags.insert(.cookedFirstDish)
         state.settings.musicOn = false
@@ -78,6 +79,7 @@ struct SaveLoadTests {
         #expect(state.ownedDecor.isEmpty)
         #expect(state.guests.isEmpty)
         #expect(state.friendship.isEmpty)
+        #expect(state.jobShifts.isEmpty)
     }
 
     @Test func petsKeepTheirOrderAndSkipUnknownOrDuplicateValues() throws {
@@ -111,6 +113,12 @@ struct SaveLoadTests {
         let state = try JSONDecoder().decode(GameState.self, from: json)
         #expect(state.guests == [GuestVisit(guest: .anna, wish: .pizza)])
         #expect(state.friendship == [.anna: 2])
+    }
+
+    @Test func jobShiftsSkipUnknownJobs() throws {
+        let json = Data(#"{"jobShifts": {"nails": 4, "astronaut": 2, "makeup": 0}}"#.utf8)
+        let state = try JSONDecoder().decode(GameState.self, from: json)
+        #expect(state.jobShifts == [.nails: 4])
     }
 
     @Test func aSaveWithAWorkingStoveGetsGuestsOnLaunch() {

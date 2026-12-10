@@ -27,4 +27,8 @@
 - **Kompilerede i første CI-forsøg** (99 tests).
 - **`gh run watch` kan afslutte med fejlkode, selv om kørslen lykkes,** hvis GitHubs API giver 503/504 undervejs. Tjek altid `gh run view <id> --json status,conclusion` bagefter, før en kørsel kaldes fejlet.
 - **Tilfældighed i spilregler:** tag en `inout RandomNumberGenerator` som parameter (`inviteGuests(using:)`), så testene kan bruge en seeded generator (`SeededGenerator` i `GuestTests.swift`), og butikken bruger `SystemRandomNumberGenerator`.
-- **En `@State private`-property gør memberwise-init privat** — derfor kan `SunburstView(color:)` ikke kaldes udefra; brug `SunburstView()`.
+- **Memberwise-init og `private`:** `@State private var x = …` *med* startværdi gør ikke init'en privat (fx kaldes `CookingPopup(recipe:)` fra en anden fil). Det er kun private properties *uden* startværdi, der gør. `SunburstView()` bruges stadig uden `color:` — det er aldrig afprøvet.
+
+## 2026-12-10 — Milepæl 6
+- **Brug ikke key paths som funktioner inde i `#expect`** (fx `#expect(list.allSatisfy(\.isSticker))`). Makroen pakker kaldet ind, så det bliver et kast-kald uden `try` → "call can throw, but it is not marked with 'try'". Skriv en closure (`{ $0.isSticker }`), eller beregn værdien i en `let` først. `map(\.guest)` *inde i* et andet udtryk gik fint.
+- **Makro-fejl i CI-loggen** hedder fx `@__swiftmacro_11MyLifeTests0019JobTestsswift_…163_8_6expect…`. Tallet (163) peger cirka på linjen, men kan være én ved siden af — se på nabolinjerne også.

@@ -278,6 +278,90 @@ enum GameBalance {
         recipe(guest.favorite).ingredients.mapValues { $0 * 2 }
     }
 
+    // MARK: - Jobs
+
+    /// Player level a job needs.
+    static func jobUnlockLevel(_ job: JobID) -> Int {
+        switch job {
+        case .nails: 2
+        case .makeup: 2
+        }
+    }
+
+    /// Another job that must reach a job level first.
+    static func jobPrerequisite(_ job: JobID) -> (job: JobID, level: Int)? {
+        switch job {
+        case .nails: nil
+        case .makeup: (.nails, 3)
+        }
+    }
+
+    static let customersPerShift = 3
+
+    /// Chance that a customer wants an art (or sticker) on top of the colour.
+    static let artWishChance = 0.7
+
+    /// Shifts needed for job level 2, 3, 4, 5.
+    static let jobLevelThresholds = [2, 5, 9, 14]
+
+    static var maxJobLevel: Int { jobLevelThresholds.count + 1 }
+
+    static func jobLevel(shifts: Int) -> Int {
+        1 + jobLevelThresholds.filter { shifts >= $0 }.count
+    }
+
+    /// Shifts still needed for the next job level (nil at the top level).
+    static func shiftsToNextJobLevel(shifts: Int) -> Int? {
+        jobLevelThresholds.first { $0 > shifts }.map { $0 - shifts }
+    }
+
+    /// Job level at which a colour is learned (same in both jobs).
+    static func colorJobLevel(_ color: BeautyColor) -> Int {
+        switch color {
+        case .coral, .rose, .sky, .mint: 1
+        case .lavender: 2
+        case .butter: 3
+        case .gold: 4
+        case .cocoa: 5
+        }
+    }
+
+    /// Job level at which a nail art (or cheek sticker) is learned.
+    static func artJobLevel(_ art: NailArt) -> Int {
+        switch art {
+        case .dots, .heart: 1
+        case .stripe: 2
+        case .tip: 3
+        case .star: 4
+        }
+    }
+
+    /// Pay for one customer; stars scale it like dishes (0.75× / 1× / 1.3×).
+    static func customerPay(_ job: JobID, jobLevel: Int, stars: Int) -> Reward {
+        let step = max(0, jobLevel - 1)
+        let base: Reward
+        switch job {
+        case .nails: base = Reward(coins: 20 + 4 * step, xp: 9 + 2 * step)
+        case .makeup: base = Reward(coins: 32 + 5 * step, xp: 14 + 3 * step)
+        }
+        let factor: Double
+        switch stars {
+        case ...1: factor = 0.75
+        case 2: factor = 1.0
+        default: factor = 1.3
+        }
+        return Reward(coins: Int((Double(base.coins) * factor).rounded()), xp: Int((Double(base.xp) * factor).rounded()))
+    }
+
+    /// Extra pay for finishing all customers in a shift.
+    static func shiftBonus(_ job: JobID, jobLevel: Int) -> Reward {
+        let step = max(0, jobLevel - 1)
+        switch job {
+        case .nails: return Reward(coins: 25 + 5 * step, xp: 10 + 2 * step)
+        case .makeup: return Reward(coins: 40 + 6 * step, xp: 16 + 3 * step)
+        }
+    }
+
     // MARK: - Expansions (long-term goals)
 
     static let farmUnlockLevel = 25
@@ -301,6 +385,9 @@ enum GameBalance {
         result += RecipeID.allCases
             .filter { level > 1 && recipe($0).level == level }
             .map { UnlockInfo(icon: "frying.pan.fill", title: $0.displayName) }
+        result += JobID.allCases
+            .filter { level > 1 && jobUnlockLevel($0) == level && jobPrerequisite($0) == nil }
+            .map { UnlockInfo(icon: $0.icon, title: $0.displayName) }
         if level > 1 && guestSlots(level: level) > guestSlots(level: level - 1) {
             result.append(UnlockInfo(icon: "person.2.fill", title: "Plads til en gæst mere"))
         }

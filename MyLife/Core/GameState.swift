@@ -25,6 +25,8 @@ struct GameState: Codable, Equatable, Sendable {
     var guests: [GuestVisit]
     /// How many times each guest has been served.
     var friendship: [GuestID: Int]
+    /// Shifts finished in each job (drives the job level).
+    var jobShifts: [JobID: Int]
     var flags: Set<GameFlag>
     var settings: GameSettings
     var createdAt: Date
@@ -47,6 +49,7 @@ extension GameState {
             ownedDecor: [],
             guests: [],
             friendship: [:],
+            jobShifts: [:],
             flags: [],
             settings: GameSettings(),
             createdAt: now,
@@ -110,6 +113,15 @@ extension GameState {
             friendship = serves
         } else {
             friendship = fresh.friendship
+        }
+        if let rawShifts = try container.decodeIfPresent([String: Int].self, forKey: .jobShifts) {
+            var shifts: [JobID: Int] = [:]
+            for (key, count) in rawShifts {
+                if let job = JobID(rawValue: key), count > 0 { shifts[job] = count }
+            }
+            jobShifts = shifts
+        } else {
+            jobShifts = fresh.jobShifts
         }
         settings = try container.decodeIfPresent(GameSettings.self, forKey: .settings) ?? fresh.settings
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? fresh.createdAt
