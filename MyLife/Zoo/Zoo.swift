@@ -157,9 +157,10 @@ extension GameState {
     mutating func collectZooCash(now: Date) -> Reward? {
         let coins = zooCash(now: now)
         guard coins > 0, var zoo else { return nil }
-        for animal in zoo.enclosures.keys {
+        for (animal, enclosure) in zoo.enclosures {
             // Never back in time: a clock set back mustn't pay the same visitors twice.
-            zoo.enclosures[animal]?.collectedAt = max(zoo.enclosures[animal]?.collectedAt ?? now, now)
+            let collectedAt = max(enclosure.collectedAt, now)
+            zoo.enclosures[animal]?.collectedAt = collectedAt
         }
         zoo.ticketCoins += coins
         self.zoo = zoo

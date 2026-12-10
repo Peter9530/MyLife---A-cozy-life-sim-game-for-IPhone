@@ -123,3 +123,17 @@
 - **Opgaver:** ny daglig opgave "Høst 3 gange på gården" (når gården er købt) og nyt mål "Høst 10/100/400 gange". Høst og indsamling tæller begge.
 - **"Næste mål":** "Kør til gården og køb den", når man har råd og niveauet.
 - **Gemmeformat:** `farm` (nil = ikke købt) med `fields` (liste af `{crop, plantedAt}`), `animals` (objekt dyr → `{fedAt}`) og `harvests`. Læses lempeligt: ukendte afgrøder giver en tom mark, ukendte dyr springes over, og der er altid mindst 3 marker og høns — en købt gård må aldrig gå tabt.
+
+## 2026-12-10 — Milepæl 11
+
+- **Peters valg:** indhegninger + gæster (dyr lokker gæster, billetpenge samler sig i rigtig tid), en beskeden indtægt (zoo'en er mest et mål og en samling), egen skærm som gården.
+- **Købes** fra niveau 40 (pris: se `balance.md`): kør til "Zoo" på bykortet → popup "Zoo'en er til salg". Stedet er åbent fra niveau 40, også før det er købt. `PlaceStatus.comingLater` bruges ikke længere, men er beholdt.
+- **Zoo'en** (`Zoo/Zoo.swift`, `Zoo/ZooView.swift`, fuld skærm over bykortet): pingviner fra start; aber, zebraer, giraffer, løver og elefanter kommer på niveau 41/43/45/48/50 og købes.
+  - **Billetkassen:** hvert dyr giver mønter i timen. Pengene samler sig i kassen (højst 8 timers billetter — så skal den tømmes) og hentes med "Tøm".
+  - **Glad/sulten:** "Fodr" (lidt mønter, giver XP) gør dyret glad i 6 timer: fuld billetpris. Et sultent dyr giver det halve. Man kan kun fodre et sultent dyr.
+  - Et tryk på et dyr får det til at hoppe (kun for hyggens skyld).
+- **Udregning:** hvert dyr gemmer `collectedAt` (sidst tømt / ankomst) og `fedAt`. Kassen = for hvert dyr: timer i vinduet [max(collectedAt, nu − 8 t), nu], glade timer fuldt og resten halvt. Tømning sætter `collectedAt = max(collectedAt, nu)`, så et ur stillet tilbage aldrig betaler de samme gæster to gange.
+- **Opgaver:** ny daglig opgave "Fodr 2 dyr i zoo" (når zoo'en er købt) og nyt mål "Hav 2/4/6 dyr i zoo".
+- **"Næste mål":** "Kør til zoo og køb den", når man har råd og niveauet.
+- **`FarmStatus` hedder nu `ExpansionStatus`** og bruges af både gården og zoo'en.
+- **Gemmeformat:** `zoo` (nil = ikke købt) med `enclosures` (objekt dyr → `{collectedAt, fedAt}`) og `ticketCoins` (mønter taget fra kassen i alt). Læses lempeligt: ukendte dyr springes over, mangler `collectedAt`, bruges `.distantPast` (kassen er alligevel højst 8 timer), og pingvinerne er der altid.
