@@ -204,7 +204,8 @@ extension GameState {
 
     /// Sows a crop in an empty field (pays for the seeds).
     mutating func plant(_ crop: CropID, in index: Int, now: Date) -> Bool {
-        guard plotStage(index, now: now) == .empty, farm != nil, spend(GameBalance.crop(crop).seedCost) else { return false }
+        guard farm?.fields.indices.contains(index) == true, plotStage(index, now: now) == .empty,
+              spend(GameBalance.crop(crop).seedCost) else { return false }
         farm?.fields[index] = FieldPlot(crop: crop, plantedAt: now)
         return true
     }
