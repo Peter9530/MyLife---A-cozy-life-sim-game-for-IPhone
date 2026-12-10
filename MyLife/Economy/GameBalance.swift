@@ -597,8 +597,8 @@ enum GameBalance {
     /// Balanced (milestone 9) so a player who doesn't save on purpose has about this much at the unlock level.
     static let farmPrice = 40_000
     static let zooUnlockLevel = 40
-    /// Provisional: retune in milestone 11, once the farm earns coins.
-    static let zooPrice = 150_000
+    /// Balanced (milestone 11) like the farm: about what a player has at the unlock level (with the farm, ~85.000).
+    static let zooPrice = 90_000
 
     // MARK: - Rewards
 

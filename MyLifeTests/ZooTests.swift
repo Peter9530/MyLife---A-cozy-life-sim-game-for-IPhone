@@ -72,7 +72,8 @@ struct ZooTests {
         let coins = state.coins
         let cash = state.collectZooCash(now: start.addingTimeInterval(2 * hour))
         #expect(cash == Reward(coins: Int(2 * penguinRate)))
-        #expect(state.coins == coins + Int(2 * penguinRate))
+        // The reward is paid by the store (with coins flying to the HUD).
+        #expect(state.coins == coins)
         #expect(state.zooCash(now: start.addingTimeInterval(2 * hour)) == 0)
         #expect(state.zoo?.ticketCoins == Int(2 * penguinRate))
         let again = state.collectZooCash(now: start.addingTimeInterval(2 * hour))

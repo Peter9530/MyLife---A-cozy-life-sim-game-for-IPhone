@@ -46,7 +46,8 @@ struct BalanceTests {
         #expect(level40 >= 12 && level40 <= 45)
         // Growing the farm is part of the road to the zoo.
         #expect((sim.state.farm?.fields.count ?? 0) > GameBalance.farmStartFields)
-        #expect(coinsAt40 >= GameBalance.zooPrice / 4)
+        // The zoo is about affordable when it unlocks, like the farm at level 25.
+        #expect(coinsAt40 >= GameBalance.zooPrice / 2)
     }
 
     @Test func theZooIsBoughtSoonAfterItOpens() {
